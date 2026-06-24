@@ -1,0 +1,28 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.nav
+*.snm
+*.fls
+*.fdb_latexmk
+*.vrb
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS
+.DS_Store
+
+# Scratch / temp
+*~
+scratch/
+
+# NOTE: we intentionally KEEP results/, tasks/, and generated artifacts
+# under version control for full reproducibility / traceability.
