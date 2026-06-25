@@ -1,0 +1,21 @@
+check <- function(env) {
+  g  <- function(nm) get(nm, envir = env)
+  ex <- function(nm) exists(nm, envir = env)
+  .cks <- list()
+  .add <- function(ok, reason) .cks[[length(.cks) + 1L]] <<- list(ok = isTRUE(ok), reason = reason)
+  dd <- get('d', envir = env)
+  e_res_20 <- local({ m <- lm(y ~ x1 + x2, data = dd); sqrt(mean((dd$y - predict(m))^2)) })
+  e_res_29 <- sum(dd$x1 > 1)
+  e_res_39 <- sum(dd$x1 > 1)
+  e_res_47 <- tapply(dd$y, dd$g, mean)
+  e_res_61 <- mean(dd$x3, na.rm = TRUE)
+  .add(tryCatch(ex('res_20') && is.finite(g('res_20')$rmse) && abs(g('res_20')$rmse - e_res_20) < 1e-6, error = function(e) FALSE), "block 20 (analyze_block_20) incorrect")
+  .add(tryCatch(ex('res_29') && g('res_29')$cnt == e_res_29, error = function(e) FALSE), "block 29 (analyze_block_29) incorrect")
+  .add(tryCatch(ex('res_39') && g('res_39')$cnt == e_res_39, error = function(e) FALSE), "block 39 (analyze_block_39) incorrect")
+  .add(tryCatch(ex('res_47') && length(g('res_47')$gm) == length(e_res_47) && max(abs(as.numeric(g('res_47')$gm) - as.numeric(e_res_47))) < 1e-6, error = function(e) FALSE), "block 47 (analyze_block_47) incorrect")
+  .add(tryCatch(ex('res_61') && is.finite(g('res_61')$mu) && abs(g('res_61')$mu - e_res_61) < 1e-6, error = function(e) FALSE), "block 61 (analyze_block_61) incorrect")
+  .ok <- vapply(.cks, function(x) x$ok, logical(1))
+  .fails <- vapply(.cks[!.ok], function(x) x$reason, character(1))
+  list(pass = all(.ok), n_pass = sum(.ok), n_total = length(.ok),
+       reason = if (all(.ok)) 'ok' else paste(.fails, collapse = '; '))
+}

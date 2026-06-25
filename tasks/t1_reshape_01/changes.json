@@ -1,0 +1,40 @@
+{
+  "task_id": "t1_reshape_01",
+  "template_id": "reshape",
+  "tier": "T1",
+  "task_type": "reshape",
+  "plotting": true,
+  "output_mode": "full",
+  "n_seed_lines": 4,
+  "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
+  "changes": [
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "feedback": "Use aggregate() to compute the mean of Sepal.Length for each level of Species and store the resulting data frame in 'grp_means'.",
+      "control_item": "Compute per-group means of Sepal.Length by Species with aggregate(), stored in data frame 'grp_means'.",
+      "selected_text": "# summarize Sepal.Length across levels of Species"
+    },
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "feedback": "Store the level of Species with the highest mean Sepal.Length (as a character string) in 'top_group'.",
+      "control_item": "Store the Species level with the largest mean Sepal.Length in 'top_group' (character).",
+      "selected_text": "# summarize Sepal.Length across levels of Species"
+    },
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "feedback": "Store the overall (grand) mean of Sepal.Length in 'grand_mean'.",
+      "control_item": "Store the grand mean of Sepal.Length in 'grand_mean'.",
+      "selected_text": "# summarize Sepal.Length across levels of Species"
+    },
+    {
+      "start_line": 4,
+      "end_line": 4,
+      "feedback": "Add a base-R barplot of the group means saved to plot.png.",
+      "control_item": "Make a base-R barplot of the group means saved to plot.png.",
+      "selected_text": "# add a visualization of the group means"
+    }
+  ]
+}

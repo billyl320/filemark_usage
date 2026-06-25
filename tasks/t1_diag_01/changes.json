@@ -1,0 +1,47 @@
+{
+  "task_id": "t1_diag_01",
+  "template_id": "diag",
+  "tier": "T1",
+  "task_type": "diag",
+  "plotting": true,
+  "output_mode": "full",
+  "n_seed_lines": 5,
+  "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
+  "changes": [
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "feedback": "Store the residual standard error (the model's sigma) in a variable named 'rse'.",
+      "control_item": "Store the residual standard error (sigma) in 'rse'.",
+      "selected_text": "# add diagnostics below"
+    },
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "feedback": "Using Cook's distance, store the row index of the single most influential observation in 'infl_idx'.",
+      "control_item": "Store the index of the most influential observation (by Cook's distance) in 'infl_idx'.",
+      "selected_text": "# add diagnostics below"
+    },
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "feedback": "Count observations whose Cook's distance exceeds 4/n (n = number of observations) and store that count in 'n_influential'.",
+      "control_item": "Store in 'n_influential' the number of points with Cook's distance > 4/n.",
+      "selected_text": "# add diagnostics below"
+    },
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "feedback": "Run a Shapiro-Wilk normality test on the residuals and store its p-value in 'shapiro_p'.",
+      "control_item": "Store the Shapiro-Wilk p-value of the residuals in 'shapiro_p'.",
+      "selected_text": "# add diagnostics below"
+    },
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "feedback": "Create a residuals-vs-fitted plot using base graphics and save it to plot.png.",
+      "control_item": "Make a base-R residuals-vs-fitted plot saved to plot.png.",
+      "selected_text": "# add diagnostics below"
+    }
+  ]
+}

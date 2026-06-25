@@ -1,0 +1,6 @@
+Please make the following changes to the script:
+
+1. Include x2 in the linear model (y ~ x1 + x2) for this block.
+2. Standardize x1 by dividing by sd(x1) (so sdz == 1).
+3. Compute the mean of x3 with na.rm = TRUE so it is not NA.
+4. Standardize x1 by dividing by sd(x1) (so sdz == 1).

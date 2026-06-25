@@ -1,0 +1,69 @@
+# apply_patch.R — splice model-returned named functions into a seed script.
+#
+# For large tiers (T4-T6) the model returns ONLY the corrected top-level
+# function definitions. We parse them, then replace the matching functions in
+# the seed by name (preserving the seed's driver and untouched functions), and
+# return the spliced script. Base R only (parse + srcref); no packages.
+
+# Is a parsed top-level expression a `name <- function(...) {...}` assignment?
+.is_fun_assign <- function(e) {
+  is.call(e) && length(e) == 3 &&
+    as.character(e[[1]]) %in% c("<-", "=", "<<-") &&
+    is.call(e[[3]]) && identical(e[[3]][[1]], as.name("function"))
+}
+.fun_name <- function(e) as.character(e[[2]])
+
+# Extract named function definitions (name -> source text) from R code text.
+extract_functions <- function(code_text) {
+  exprs <- tryCatch(parse(text = code_text, keep.source = TRUE), error = function(e) NULL)
+  if (is.null(exprs)) return(NULL)
+  out <- list()
+  for (k in seq_along(exprs)) {
+    e <- exprs[[k]]
+    if (.is_fun_assign(e)) {
+      nm <- .fun_name(e)
+      out[[nm]] <- paste(deparse(e), collapse = "\n")
+    }
+  }
+  out
+}
+
+# Splice corrected functions (from model output) into the seed.
+# Returns list(ok, lines, n_replaced, reason).
+apply_patch <- function(seed_lines, patch_code_text) {
+  patch_funs <- extract_functions(patch_code_text)
+  if (is.null(patch_funs)) return(list(ok = FALSE, reason = "patch did not parse"))
+  if (length(patch_funs) == 0L) return(list(ok = FALSE, reason = "patch contained no function definitions"))
+
+  seed_text <- paste(seed_lines, collapse = "\n")
+  seed_exprs <- tryCatch(parse(text = seed_text, keep.source = TRUE), error = function(e) NULL)
+  if (is.null(seed_exprs)) return(list(ok = FALSE, reason = "seed did not parse"))
+  srcrefs <- attr(seed_exprs, "srcref")
+
+  # collect line spans of seed's named functions that the patch overrides
+  repl <- list()
+  for (k in seq_along(seed_exprs)) {
+    e <- seed_exprs[[k]]
+    if (.is_fun_assign(e)) {
+      nm <- .fun_name(e)
+      if (!is.null(patch_funs[[nm]])) {
+        sr <- srcrefs[[k]]
+        repl[[length(repl) + 1L]] <- list(start = sr[1], end = sr[3],
+                                          text = patch_funs[[nm]], name = nm)
+      }
+    }
+  }
+  if (length(repl) == 0L)
+    return(list(ok = FALSE, reason = "no patched function matched a seed function"))
+
+  # splice from the bottom up so earlier line indices stay valid
+  repl <- repl[order(vapply(repl, function(r) r$start, numeric(1)), decreasing = TRUE)]
+  lines <- seed_lines
+  for (r in repl) {
+    new_block <- strsplit(r$text, "\n", fixed = TRUE)[[1]]
+    lines <- c(if (r$start > 1) lines[1:(r$start - 1)] else character(0),
+               new_block,
+               if (r$end < length(lines)) lines[(r$end + 1):length(lines)] else character(0))
+  }
+  list(ok = TRUE, lines = lines, n_replaced = length(repl), reason = "ok")
+}

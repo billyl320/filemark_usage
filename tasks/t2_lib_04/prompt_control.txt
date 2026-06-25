@@ -1,0 +1,4 @@
+Please make the following changes to the script:
+
+1. Standardize x1 by dividing by sd(x1) (so sdz == 1).
+2. Count observations with x1 > 1 (not > 0).

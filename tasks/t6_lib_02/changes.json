@@ -1,0 +1,47 @@
+{
+  "task_id": "t6_lib_02",
+  "template_id": "t6_lib",
+  "tier": "T6",
+  "task_type": "library",
+  "plotting": false,
+  "output_mode": "patch",
+  "n_seed_lines": 1010,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 304,
+      "end_line": 304,
+      "feedback": "This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.",
+      "control_item": "Include x2 in the linear model (y ~ x1 + x2) for this block.",
+      "selected_text": "m <- lm(y ~ x1, data = d)            # [block 20]"
+    },
+    {
+      "start_line": 377,
+      "end_line": 377,
+      "feedback": "The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).",
+      "control_item": "Count observations with x1 > 1 (not > 0).",
+      "selected_text": "cnt <- sum(d$x1 > 0)                 # [block 29]"
+    },
+    {
+      "start_line": 457,
+      "end_line": 457,
+      "feedback": "The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).",
+      "control_item": "Count observations with x1 > 1 (not > 0).",
+      "selected_text": "cnt <- sum(d$x1 > 0)                 # [block 39]"
+    },
+    {
+      "start_line": 522,
+      "end_line": 522,
+      "feedback": "This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).",
+      "control_item": "Compute group means of y by g (mean, not median).",
+      "selected_text": "gm <- tapply(d$y, d$g, median)       # [block 47]"
+    },
+    {
+      "start_line": 634,
+      "end_line": 634,
+      "feedback": "x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.",
+      "control_item": "Compute the mean of x3 with na.rm = TRUE so it is not NA.",
+      "selected_text": "mu <- mean(d$x3)                     # [block 61]"
+    }
+  ]
+}

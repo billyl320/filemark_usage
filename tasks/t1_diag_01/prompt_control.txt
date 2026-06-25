@@ -1,0 +1,7 @@
+Please make the following changes to the script:
+
+1. Store the residual standard error (sigma) in 'rse'.
+2. Store the index of the most influential observation (by Cook's distance) in 'infl_idx'.
+3. Store in 'n_influential' the number of points with Cook's distance > 4/n.
+4. Store the Shapiro-Wilk p-value of the residuals in 'shapiro_p'.
+5. Make a base-R residuals-vs-fitted plot saved to plot.png.

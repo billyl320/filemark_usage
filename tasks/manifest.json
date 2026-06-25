@@ -1,314 +1,398 @@
 [
   {
-    "task_id": "stat_01",
+    "task_id": "t1_stat_01",
     "template_id": "stat",
+    "tier": "T1",
     "task_type": "stat",
     "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 4,
     "task_instruction": "",
-    "params": {
-      "dataset": "mtcars",
-      "response": "mpg",
-      "pred1": "wt",
-      "pred2": "hp"
-    },
     "n_changes": 3
   },
   {
-    "task_id": "stat_02",
-    "template_id": "stat",
-    "task_type": "stat",
-    "plotting": false,
-    "task_instruction": "",
-    "params": {
-      "dataset": "mtcars",
-      "response": "mpg",
-      "pred1": "disp",
-      "pred2": "hp"
-    },
-    "n_changes": 3
-  },
-  {
-    "task_id": "stat_03",
-    "template_id": "stat",
-    "task_type": "stat",
-    "plotting": false,
-    "task_instruction": "",
-    "params": {
-      "dataset": "trees",
-      "response": "Volume",
-      "pred1": "Girth",
-      "pred2": "Height"
-    },
-    "n_changes": 3
-  },
-  {
-    "task_id": "stat_04",
-    "template_id": "stat",
-    "task_type": "stat",
-    "plotting": false,
-    "task_instruction": "",
-    "params": {
-      "dataset": "airquality",
-      "response": "Ozone",
-      "pred1": "Wind",
-      "pred2": "Temp"
-    },
-    "n_changes": 3
-  },
-  {
-    "task_id": "stat_05",
-    "template_id": "stat",
-    "task_type": "stat",
-    "plotting": false,
-    "task_instruction": "",
-    "params": {
-      "dataset": "mtcars",
-      "response": "qsec",
-      "pred1": "wt",
-      "pred2": "hp"
-    },
-    "n_changes": 3
-  },
-  {
-    "task_id": "stat_06",
-    "template_id": "stat",
-    "task_type": "stat",
-    "plotting": false,
-    "task_instruction": "",
-    "params": {
-      "dataset": "attitude",
-      "response": "rating",
-      "pred1": "complaints",
-      "pred2": "learning"
-    },
-    "n_changes": 3
-  },
-  {
-    "task_id": "stat_07",
-    "template_id": "stat",
-    "task_type": "stat",
-    "plotting": false,
-    "task_instruction": "",
-    "params": {
-      "dataset": "airquality",
-      "response": "Wind",
-      "pred1": "Temp",
-      "pred2": "Solar.R"
-    },
-    "n_changes": 3
-  },
-  {
-    "task_id": "stat_08",
-    "template_id": "stat",
-    "task_type": "stat",
-    "plotting": false,
-    "task_instruction": "",
-    "params": {
-      "dataset": "iris",
-      "response": "Sepal.Length",
-      "pred1": "Petal.Length",
-      "pred2": "Petal.Width"
-    },
-    "n_changes": 3
-  },
-  {
-    "task_id": "ml_01",
+    "task_id": "t1_ml_01",
     "template_id": "ml",
+    "tier": "T1",
     "task_type": "ml",
     "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 4,
     "task_instruction": "",
-    "params": {
-      "dataset": "mtcars",
-      "response": "mpg",
-      "pred1": "wt + hp"
-    },
     "n_changes": 3
   },
   {
-    "task_id": "ml_02",
-    "template_id": "ml",
-    "task_type": "ml",
+    "task_id": "t1_pipe_01",
+    "template_id": "pipe",
+    "tier": "T1",
+    "task_type": "pipeline",
+    "plotting": true,
+    "output_mode": "full",
+    "n_seed_lines": 5,
+    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
+    "n_changes": 3
+  },
+  {
+    "task_id": "t1_diag_01",
+    "template_id": "diag",
+    "tier": "T1",
+    "task_type": "diag",
+    "plotting": true,
+    "output_mode": "full",
+    "n_seed_lines": 5,
+    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
+    "n_changes": 5
+  },
+  {
+    "task_id": "t1_kfold_01",
+    "template_id": "kfold",
+    "tier": "T1",
+    "task_type": "kfold",
     "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 4,
     "task_instruction": "",
-    "params": {
-      "dataset": "trees",
-      "response": "Volume",
-      "pred1": "Girth + Height"
-    },
     "n_changes": 3
   },
   {
-    "task_id": "ml_03",
-    "template_id": "ml",
-    "task_type": "ml",
+    "task_id": "t1_reshape_01",
+    "template_id": "reshape",
+    "tier": "T1",
+    "task_type": "reshape",
+    "plotting": true,
+    "output_mode": "full",
+    "n_seed_lines": 4,
+    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t2_lib_01",
+    "template_id": "t2_lib",
+    "tier": "T2",
+    "task_type": "library",
     "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 39,
     "task_instruction": "",
-    "params": {
-      "dataset": "airquality",
-      "response": "Temp",
-      "pred1": "Wind + Solar.R"
-    },
-    "n_changes": 3
+    "n_changes": 2
   },
   {
-    "task_id": "ml_04",
-    "template_id": "ml",
-    "task_type": "ml",
+    "task_id": "t2_lib_02",
+    "template_id": "t2_lib",
+    "tier": "T2",
+    "task_type": "library",
     "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 36,
     "task_instruction": "",
-    "params": {
-      "dataset": "attitude",
-      "response": "rating",
-      "pred1": "complaints + learning"
-    },
-    "n_changes": 3
+    "n_changes": 2
   },
   {
-    "task_id": "ml_05",
-    "template_id": "ml",
-    "task_type": "ml",
+    "task_id": "t2_lib_03",
+    "template_id": "t2_lib",
+    "tier": "T2",
+    "task_type": "library",
     "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 36,
     "task_instruction": "",
-    "params": {
-      "dataset": "mtcars",
-      "response": "qsec",
-      "pred1": "wt + hp"
-    },
-    "n_changes": 3
+    "n_changes": 2
   },
   {
-    "task_id": "ml_06",
-    "template_id": "ml",
-    "task_type": "ml",
+    "task_id": "t2_lib_04",
+    "template_id": "t2_lib",
+    "tier": "T2",
+    "task_type": "library",
     "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 36,
     "task_instruction": "",
-    "params": {
-      "dataset": "iris",
-      "response": "Sepal.Length",
-      "pred1": "Petal.Length + Petal.Width"
-    },
-    "n_changes": 3
+    "n_changes": 2
   },
   {
-    "task_id": "ml_07",
-    "template_id": "ml",
-    "task_type": "ml",
+    "task_id": "t2_lib_05",
+    "template_id": "t2_lib",
+    "tier": "T2",
+    "task_type": "library",
     "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 38,
     "task_instruction": "",
-    "params": {
-      "dataset": "trees",
-      "response": "Volume",
-      "pred1": "Girth"
-    },
-    "n_changes": 3
+    "n_changes": 2
   },
   {
-    "task_id": "ml_08",
-    "template_id": "ml",
-    "task_type": "ml",
+    "task_id": "t2_lib_06",
+    "template_id": "t2_lib",
+    "tier": "T2",
+    "task_type": "library",
     "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 39,
     "task_instruction": "",
-    "params": {
-      "dataset": "attitude",
-      "response": "rating",
-      "pred1": "complaints"
-    },
+    "n_changes": 2
+  },
+  {
+    "task_id": "t3_lib_01",
+    "template_id": "t3_lib",
+    "tier": "T3",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 64,
+    "task_instruction": "",
     "n_changes": 3
   },
   {
-    "task_id": "pipe_01",
-    "template_id": "pipe",
-    "task_type": "pipeline",
-    "plotting": true,
-    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
-    "params": {
-      "dataset": "airquality",
-      "col": "Ozone"
-    },
+    "task_id": "t3_lib_02",
+    "template_id": "t3_lib",
+    "tier": "T3",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 64,
+    "task_instruction": "",
     "n_changes": 3
   },
   {
-    "task_id": "pipe_02",
-    "template_id": "pipe",
-    "task_type": "pipeline",
-    "plotting": true,
-    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
-    "params": {
-      "dataset": "airquality",
-      "col": "Solar.R"
-    },
+    "task_id": "t3_lib_03",
+    "template_id": "t3_lib",
+    "tier": "T3",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 64,
+    "task_instruction": "",
     "n_changes": 3
   },
   {
-    "task_id": "pipe_03",
-    "template_id": "pipe",
-    "task_type": "pipeline",
-    "plotting": true,
-    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
-    "params": {
-      "dataset": "mtcars",
-      "col": "mpg"
-    },
+    "task_id": "t3_lib_04",
+    "template_id": "t3_lib",
+    "tier": "T3",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 64,
+    "task_instruction": "",
     "n_changes": 3
   },
   {
-    "task_id": "pipe_04",
-    "template_id": "pipe",
-    "task_type": "pipeline",
-    "plotting": true,
-    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
-    "params": {
-      "dataset": "iris",
-      "col": "Sepal.Length"
-    },
+    "task_id": "t3_lib_05",
+    "template_id": "t3_lib",
+    "tier": "T3",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 64,
+    "task_instruction": "",
     "n_changes": 3
   },
   {
-    "task_id": "pipe_05",
-    "template_id": "pipe",
-    "task_type": "pipeline",
-    "plotting": true,
-    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
-    "params": {
-      "dataset": "trees",
-      "col": "Volume"
-    },
+    "task_id": "t3_lib_06",
+    "template_id": "t3_lib",
+    "tier": "T3",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "full",
+    "n_seed_lines": 64,
+    "task_instruction": "",
     "n_changes": 3
   },
   {
-    "task_id": "pipe_06",
-    "template_id": "pipe",
-    "task_type": "pipeline",
-    "plotting": true,
-    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
-    "params": {
-      "dataset": "faithful",
-      "col": "eruptions"
-    },
-    "n_changes": 3
+    "task_id": "t4_lib_01",
+    "template_id": "t4_lib",
+    "tier": "T4",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 182,
+    "task_instruction": "",
+    "n_changes": 4
   },
   {
-    "task_id": "pipe_07",
-    "template_id": "pipe",
-    "task_type": "pipeline",
-    "plotting": true,
-    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
-    "params": {
-      "dataset": "attitude",
-      "col": "rating"
-    },
-    "n_changes": 3
+    "task_id": "t4_lib_02",
+    "template_id": "t4_lib",
+    "tier": "T4",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 180,
+    "task_instruction": "",
+    "n_changes": 4
   },
   {
-    "task_id": "pipe_08",
-    "template_id": "pipe",
-    "task_type": "pipeline",
-    "plotting": true,
-    "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
-    "params": {
-      "dataset": "cars",
-      "col": "dist"
-    },
-    "n_changes": 3
+    "task_id": "t4_lib_03",
+    "template_id": "t4_lib",
+    "tier": "T4",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 179,
+    "task_instruction": "",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t4_lib_04",
+    "template_id": "t4_lib",
+    "tier": "T4",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 182,
+    "task_instruction": "",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t4_lib_05",
+    "template_id": "t4_lib",
+    "tier": "T4",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 182,
+    "task_instruction": "",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t4_lib_06",
+    "template_id": "t4_lib",
+    "tier": "T4",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 182,
+    "task_instruction": "",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t5_lib_01",
+    "template_id": "t5_lib",
+    "tier": "T5",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 520,
+    "task_instruction": "",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t5_lib_02",
+    "template_id": "t5_lib",
+    "tier": "T5",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 520,
+    "task_instruction": "",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t5_lib_03",
+    "template_id": "t5_lib",
+    "tier": "T5",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 520,
+    "task_instruction": "",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t5_lib_04",
+    "template_id": "t5_lib",
+    "tier": "T5",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 520,
+    "task_instruction": "",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t5_lib_05",
+    "template_id": "t5_lib",
+    "tier": "T5",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 520,
+    "task_instruction": "",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t5_lib_06",
+    "template_id": "t5_lib",
+    "tier": "T5",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 520,
+    "task_instruction": "",
+    "n_changes": 4
+  },
+  {
+    "task_id": "t6_lib_01",
+    "template_id": "t6_lib",
+    "tier": "T6",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 1010,
+    "task_instruction": "",
+    "n_changes": 5
+  },
+  {
+    "task_id": "t6_lib_02",
+    "template_id": "t6_lib",
+    "tier": "T6",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 1010,
+    "task_instruction": "",
+    "n_changes": 5
+  },
+  {
+    "task_id": "t6_lib_03",
+    "template_id": "t6_lib",
+    "tier": "T6",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 1010,
+    "task_instruction": "",
+    "n_changes": 5
+  },
+  {
+    "task_id": "t6_lib_04",
+    "template_id": "t6_lib",
+    "tier": "T6",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 1010,
+    "task_instruction": "",
+    "n_changes": 5
+  },
+  {
+    "task_id": "t6_lib_05",
+    "template_id": "t6_lib",
+    "tier": "T6",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 1010,
+    "task_instruction": "",
+    "n_changes": 5
+  },
+  {
+    "task_id": "t6_lib_06",
+    "template_id": "t6_lib",
+    "tier": "T6",
+    "task_type": "library",
+    "plotting": false,
+    "output_mode": "patch",
+    "n_seed_lines": 1010,
+    "task_instruction": "",
+    "n_changes": 5
   }
 ]

@@ -1,0 +1,11 @@
+{
+  "task_id": "t3_lib_02",
+  "template_id": "t3_lib",
+  "tier": "T3",
+  "task_type": "library",
+  "plotting": false,
+  "output_mode": "full",
+  "n_seed_lines": 64,
+  "task_instruction": "",
+  "n_changes": 3
+}

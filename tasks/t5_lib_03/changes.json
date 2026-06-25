@@ -1,0 +1,40 @@
+{
+  "task_id": "t5_lib_03",
+  "template_id": "t5_lib",
+  "tier": "T5",
+  "task_type": "library",
+  "plotting": false,
+  "output_mode": "patch",
+  "n_seed_lines": 520,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 56,
+      "end_line": 56,
+      "feedback": "x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.",
+      "control_item": "Compute the mean of x3 with na.rm = TRUE so it is not NA.",
+      "selected_text": "mu <- mean(d$x3)                     # [block 5]"
+    },
+    {
+      "start_line": 216,
+      "end_line": 216,
+      "feedback": "x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.",
+      "control_item": "Compute the mean of x3 with na.rm = TRUE so it is not NA.",
+      "selected_text": "mu <- mean(d$x3)                     # [block 25]"
+    },
+    {
+      "start_line": 319,
+      "end_line": 319,
+      "feedback": "The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).",
+      "control_item": "Count observations with x1 > 1 (not > 0).",
+      "selected_text": "cnt <- sum(d$x1 > 0)                 # [block 38]"
+    },
+    {
+      "start_line": 439,
+      "end_line": 439,
+      "feedback": "The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).",
+      "control_item": "Count observations with x1 > 1 (not > 0).",
+      "selected_text": "cnt <- sum(d$x1 > 0)                 # [block 53]"
+    }
+  ]
+}

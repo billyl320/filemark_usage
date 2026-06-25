@@ -1,0 +1,5 @@
+Please make the following changes to the script:
+
+1. Include x2 in the linear model (y ~ x1 + x2) for this block.
+2. Compute group means of y by g (mean, not median).
+3. Standardize x1 by dividing by sd(x1) (so sdz == 1).

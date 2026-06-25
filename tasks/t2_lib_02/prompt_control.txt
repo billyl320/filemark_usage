@@ -1,0 +1,4 @@
+Please make the following changes to the script:
+
+1. Compute the mean of x3 with na.rm = TRUE so it is not NA.
+2. Compute group means of y by g (mean, not median).

@@ -1,0 +1,6 @@
+Please make the following changes to the script:
+
+1. Count observations with x1 > 1 (not > 0).
+2. Compute group means of y by g (mean, not median).
+3. Count observations with x1 > 1 (not > 0).
+4. Compute group means of y by g (mean, not median).

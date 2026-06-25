@@ -1,0 +1,40 @@
+{
+  "task_id": "t4_lib_05",
+  "template_id": "t4_lib",
+  "tier": "T4",
+  "task_type": "library",
+  "plotting": false,
+  "output_mode": "patch",
+  "n_seed_lines": 182,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 25,
+      "end_line": 25,
+      "feedback": "This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.",
+      "control_item": "Include x2 in the linear model (y ~ x1 + x2) for this block.",
+      "selected_text": "m <- lm(y ~ x1, data = d)            # [block 2]"
+    },
+    {
+      "start_line": 83,
+      "end_line": 83,
+      "feedback": "This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).",
+      "control_item": "Compute group means of y by g (mean, not median).",
+      "selected_text": "gm <- tapply(d$y, d$g, median)       # [block 9]"
+    },
+    {
+      "start_line": 105,
+      "end_line": 105,
+      "feedback": "This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.",
+      "control_item": "Include x2 in the linear model (y ~ x1 + x2) for this block.",
+      "selected_text": "m <- lm(y ~ x1, data = d)            # [block 12]"
+    },
+    {
+      "start_line": 138,
+      "end_line": 138,
+      "feedback": "The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).",
+      "control_item": "Count observations with x1 > 1 (not > 0).",
+      "selected_text": "cnt <- sum(d$x1 > 0)                 # [block 16]"
+    }
+  ]
+}

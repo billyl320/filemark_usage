@@ -21,6 +21,7 @@ has_flag <- function(flag) flag %in% args
 setwd(normalizePath("."))
 source("R/json_min.R")
 source("R/config.R")
+source("R/apply_patch.R")
 source("R/run_model.R")
 source("R/score.R")
 
@@ -29,7 +30,7 @@ mode_full  <- has_flag("--full")
 if (!mode_pilot && !mode_full) stop("specify --pilot or --full")
 
 target_n <- as.numeric(get_opt("--target", "100"))
-pilot_tasks_n <- as.numeric(get_opt("--pilot-tasks", "3"))
+pilot_tasks_n <- as.numeric(get_opt("--pilot-tasks", "1"))  # tasks PER TIER in pilot
 
 # ---- model / task selection -------------------------------------------------
 models <- MODELS
@@ -41,12 +42,16 @@ if (!is.null(sel_models)) {
 
 manifest <- json_read_file("tasks/manifest.json")
 task_ids <- vapply(manifest, function(m) m$task_id, character(1))
+task_tier <- setNames(vapply(manifest, function(m) m$tier, character(1)), task_ids)
 sel_tasks <- get_opt("--tasks")
 if (!is.null(sel_tasks)) task_ids <- intersect(task_ids, strsplit(sel_tasks, ",")[[1]])
 
 if (mode_pilot) {
+  # cover every tier: take the first `pilot_tasks_n` tasks per tier
   set.seed(7)
-  task_ids <- sample(task_ids, min(pilot_tasks_n, length(task_ids)))
+  picked <- unlist(lapply(split(task_ids, task_tier[task_ids]), function(ids)
+                          head(ids, pilot_tasks_n)), use.names = FALSE)
+  task_ids <- picked
   reps <- 1L
 } else {
   reps <- max(1L, ceiling(target_n / length(task_ids)))
@@ -95,12 +100,18 @@ for (model in models) {
                        error = function(e) list(ok = FALSE, candidate = NA,
                          prompt_tokens = NA, out_tokens = NA, total_tokens = NA, time_sec = NA))
 
-        if (isTRUE(cm$ok) && file.exists(cm$candidate)) {
+        patch_failed <- identical(cm$output_mode, "patch") && isFALSE(cm$patch_ok)
+        if (isTRUE(cm$ok) && file.exists(cm$candidate) && !patch_failed) {
           cons <- check_constraints(cm$candidate)
           st   <- score_run_status(cm$candidate, file.path(task_dir, "validate.R"))
+        } else if (patch_failed) {
+          cons <- list(ok = NA, reason = "patch failed")
+          st   <- list(run_status = "error", reason = paste("patch:", cm$patch_reason),
+                       n_pass = 0, n_total = 0, score = 0)
         } else {
           cons <- list(ok = NA, reason = "model call failed")
-          st   <- list(run_status = "error", reason = "model call failed")
+          st   <- list(run_status = "error", reason = "model call failed",
+                       n_pass = 0, n_total = 0, score = 0)
         }
 
         append_row(list(

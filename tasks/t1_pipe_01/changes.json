@@ -1,0 +1,33 @@
+{
+  "task_id": "t1_pipe_01",
+  "template_id": "pipe",
+  "tier": "T1",
+  "task_type": "pipeline",
+  "plotting": true,
+  "output_mode": "full",
+  "n_seed_lines": 5,
+  "task_instruction": "Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).",
+  "changes": [
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "feedback": "If column 'Ozone' has missing values, mean(d$Ozone) returns NA. Handle missing values (e.g., na.rm = TRUE) so 'col_mean' is the mean of the available data.",
+      "control_item": "Make 'col_mean' the mean of column 'Ozone' ignoring missing values (na.rm).",
+      "selected_text": "col_mean <- mean(d$Ozone)"
+    },
+    {
+      "start_line": 4,
+      "end_line": 4,
+      "feedback": "Also compute the standard deviation of 'Ozone' (ignoring missing values) and store it in a variable named 'col_sd'.",
+      "control_item": "Store the NA-aware standard deviation of 'Ozone' in 'col_sd'.",
+      "selected_text": "print(col_mean)"
+    },
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "feedback": "Add the missing visualization: a base-R histogram of d$Ozone (no ggplot2), saved to plot.png.",
+      "control_item": "Create a base-R histogram of d$Ozone and save it to plot.png.",
+      "selected_text": "# TODO: add a visualization"
+    }
+  ]
+}

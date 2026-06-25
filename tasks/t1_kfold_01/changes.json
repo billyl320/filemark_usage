@@ -1,0 +1,33 @@
+{
+  "task_id": "t1_kfold_01",
+  "template_id": "kfold",
+  "tier": "T1",
+  "task_type": "kfold",
+  "plotting": false,
+  "output_mode": "full",
+  "n_seed_lines": 4,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 3,
+      "end_line": 4,
+      "feedback": "Implement 5-fold cross-validation by hand (base R only) for lm(mpg ~ wt + hp). Use set.seed(1) before assigning folds. Store the number of folds in 'k' (= 5).",
+      "control_item": "Hand-code 5-fold CV (set.seed(1)) for lm(mpg ~ wt + hp); store the fold count in 'k'.",
+      "selected_text": "# build a model of mpg ~ wt + hp and evaluate it by 5-fold CV\n# (base R only; do not use any CV package)"
+    },
+    {
+      "start_line": 4,
+      "end_line": 4,
+      "feedback": "Store the per-fold test RMSEs in a numeric vector named 'fold_rmse' of length 5.",
+      "control_item": "Store the 5 per-fold RMSEs in a numeric vector 'fold_rmse'.",
+      "selected_text": "# (base R only; do not use any CV package)"
+    },
+    {
+      "start_line": 4,
+      "end_line": 4,
+      "feedback": "Store the overall cross-validated RMSE (the mean of the per-fold RMSEs) in 'cv_rmse'.",
+      "control_item": "Store the mean of the per-fold RMSEs in 'cv_rmse'.",
+      "selected_text": "# (base R only; do not use any CV package)"
+    }
+  ]
+}

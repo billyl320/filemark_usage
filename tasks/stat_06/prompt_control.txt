@@ -1,5 +1,0 @@
-Please make the following changes to the script:
-
-1. Add predictor 'learning' to the model (formula rating ~ complaints + learning).
-2. Store summary(model) in a variable 'model_summary' and print it (instead of only coefficients).
-3. Store the model's adjusted R-squared in a variable named 'adj_r2'.

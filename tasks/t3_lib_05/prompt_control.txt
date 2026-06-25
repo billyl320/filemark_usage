@@ -1,0 +1,5 @@
+Please make the following changes to the script:
+
+1. Count observations with x1 > 1 (not > 0).
+2. Include x2 in the linear model (y ~ x1 + x2) for this block.
+3. Standardize x1 by dividing by sd(x1) (so sdz == 1).

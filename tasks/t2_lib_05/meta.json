@@ -1,0 +1,11 @@
+{
+  "task_id": "t2_lib_05",
+  "template_id": "t2_lib",
+  "tier": "T2",
+  "task_type": "library",
+  "plotting": false,
+  "output_mode": "full",
+  "n_seed_lines": 38,
+  "task_instruction": "",
+  "n_changes": 2
+}

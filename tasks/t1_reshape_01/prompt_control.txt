@@ -1,0 +1,6 @@
+Please make the following changes to the script:
+
+1. Compute per-group means of Sepal.Length by Species with aggregate(), stored in data frame 'grp_means'.
+2. Store the Species level with the largest mean Sepal.Length in 'top_group' (character).
+3. Store the grand mean of Sepal.Length in 'grand_mean'.
+4. Make a base-R barplot of the group means saved to plot.png.

@@ -1,0 +1,6 @@
+Please make the following changes to the script:
+
+1. Compute the mean of x3 with na.rm = TRUE so it is not NA.
+2. Compute the mean of x3 with na.rm = TRUE so it is not NA.
+3. Count observations with x1 > 1 (not > 0).
+4. Count observations with x1 > 1 (not > 0).

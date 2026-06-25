@@ -1,5 +1,0 @@
-Please make the following changes to the script:
-
-1. Make 'col_mean' the mean of column 'Sepal.Length' ignoring missing values (na.rm).
-2. Store the NA-aware standard deviation of 'Sepal.Length' in 'col_sd'.
-3. Create a base-R histogram of d$Sepal.Length and save it to plot.png.

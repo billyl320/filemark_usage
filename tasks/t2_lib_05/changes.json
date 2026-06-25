@@ -1,0 +1,26 @@
+{
+  "task_id": "t2_lib_05",
+  "template_id": "t2_lib",
+  "tier": "T2",
+  "task_type": "library",
+  "plotting": false,
+  "output_mode": "full",
+  "n_seed_lines": 38,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 18,
+      "end_line": 18,
+      "feedback": "The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).",
+      "control_item": "Count observations with x1 > 1 (not > 0).",
+      "selected_text": "cnt <- sum(d$x1 > 0)                 # [block 1]"
+    },
+    {
+      "start_line": 25,
+      "end_line": 25,
+      "feedback": "This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.",
+      "control_item": "Include x2 in the linear model (y ~ x1 + x2) for this block.",
+      "selected_text": "m <- lm(y ~ x1, data = d)            # [block 2]"
+    }
+  ]
+}

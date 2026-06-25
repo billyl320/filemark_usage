@@ -15,15 +15,21 @@ build_prompt <- function(task_dir, arm) {
   }
   instr <- if (nzchar(meta$task_instruction)) paste0("- ", meta$task_instruction, "\n") else ""
 
+  # output contract differs by tier size
+  out_rule <- if ((meta$output_mode %||% "full") == "patch") paste0(
+    "This script is large. Return ONLY the corrected, COMPLETE definitions of the ",
+    "function(s) you changed — each as a top-level assignment `name <- function(...) { ... }`. ",
+    "Do NOT return the unchanged functions, the data generator, the driver, or any commentary.\n") else paste0(
+    "Return the COMPLETE corrected script (every line), ready to run with Rscript.\n")
+
   paste0(
     "You are an expert R programmer. You are given an R script that is flawed or ",
     "incomplete, followed by requested changes.\n\n",
-    "Return a COMPLETE, corrected R script that:\n",
-    "- runs non-interactively with Rscript\n",
-    "- uses base R only: no library() or require() calls, and no external packages ",
+    "Requirements:\n",
+    "- use base R only: no library() or require() calls, and no external packages ",
     "(no ggplot2, dplyr, tidyverse, data.table, caret, etc.)\n",
-    "- preserves the variable names referenced in the requests\n",
-    instr,
+    "- preserve the variable and function names referenced in the requests\n",
+    instr, "- ", out_rule,
     "\nRespond with ONLY the R code in a single ```r code block, and nothing else.\n\n",
     "--- Current script (seed.R) ---\n", seed, "\n\n",
     "--- Requested changes ---\n", arm_block, "\n"
@@ -95,8 +101,11 @@ call_claude <- function(call_id, prompt) {
 }
 
 # ---- one model call end-to-end ---------------------------------------------
-# Returns list with text/tokens/time and writes raw response + candidate.R.
+# For patch-mode tasks, splice the returned functions into the seed (apply_patch).
+# Returns list with ok/patch_ok/reason, candidate path, tokens, time.
 call_model <- function(model, task_dir, arm, rep, run_dir) {
+  meta <- json_read_file(file.path(task_dir, "meta.json"))
+  omode <- meta$output_mode %||% "full"
   prompt <- build_prompt(task_dir, arm)
   t0 <- Sys.time()
   resp <- if (model$provider == "ollama") call_ollama(model$call_id, prompt, rep)
@@ -108,9 +117,26 @@ call_model <- function(model, task_dir, arm, rep, run_dir) {
   writeLines(resp$raw %||% "", file.path(run_dir, "response_raw.txt"))
 
   code <- if (resp$ok) extract_r_code(resp$text) else ""
-  writeLines(code, file.path(run_dir, "candidate.R"))
+  writeLines(code, file.path(run_dir, "model_code.R"))   # raw extracted code (pre-splice)
+
+  patch_ok <- NA; patch_reason <- ""
+  if (omode == "patch") {
+    if (!resp$ok) { patch_ok <- FALSE; patch_reason <- "model call failed"
+      writeLines("stop('no model output')", file.path(run_dir, "candidate.R"))
+    } else {
+      seed_lines <- readLines(file.path(task_dir, "seed.R"), warn = FALSE)
+      pr <- apply_patch(seed_lines, code)
+      patch_ok <- isTRUE(pr$ok); patch_reason <- pr$reason
+      if (patch_ok) writeLines(pr$lines, file.path(run_dir, "candidate.R"))
+      else writeLines(sprintf("stop('patch failed: %s')", gsub("'", "", pr$reason)),
+                      file.path(run_dir, "candidate.R"))
+    }
+  } else {
+    writeLines(code, file.path(run_dir, "candidate.R"))
+  }
 
   list(ok = resp$ok, candidate = file.path(run_dir, "candidate.R"),
+       output_mode = omode, patch_ok = patch_ok, patch_reason = patch_reason,
        prompt_tokens = resp$prompt_tokens, out_tokens = resp$out_tokens,
        total_tokens = sum(c(resp$prompt_tokens, resp$out_tokens), na.rm = TRUE),
        time_sec = elapsed)

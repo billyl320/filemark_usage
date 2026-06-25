@@ -1,0 +1,11 @@
+{
+  "task_id": "t1_kfold_01",
+  "template_id": "kfold",
+  "tier": "T1",
+  "task_type": "kfold",
+  "plotting": false,
+  "output_mode": "full",
+  "n_seed_lines": 4,
+  "task_instruction": "",
+  "n_changes": 3
+}

@@ -1,0 +1,40 @@
+{
+  "task_id": "t4_lib_06",
+  "template_id": "t4_lib",
+  "tier": "T4",
+  "task_type": "library",
+  "plotting": false,
+  "output_mode": "patch",
+  "n_seed_lines": 182,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 18,
+      "end_line": 18,
+      "feedback": "This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.",
+      "control_item": "Include x2 in the linear model (y ~ x1 + x2) for this block.",
+      "selected_text": "m <- lm(y ~ x1, data = d)            # [block 1]"
+    },
+    {
+      "start_line": 51,
+      "end_line": 51,
+      "feedback": "The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).",
+      "control_item": "Count observations with x1 > 1 (not > 0).",
+      "selected_text": "cnt <- sum(d$x1 > 0)                 # [block 5]"
+    },
+    {
+      "start_line": 58,
+      "end_line": 58,
+      "feedback": "This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.",
+      "control_item": "Include x2 in the linear model (y ~ x1 + x2) for this block.",
+      "selected_text": "m <- lm(y ~ x1, data = d)            # [block 6]"
+    },
+    {
+      "start_line": 68,
+      "end_line": 68,
+      "feedback": "x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.",
+      "control_item": "Compute the mean of x3 with na.rm = TRUE so it is not NA.",
+      "selected_text": "mu <- mean(d$x3)                     # [block 7]"
+    }
+  ]
+}

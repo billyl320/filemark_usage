@@ -1,0 +1,11 @@
+{
+  "task_id": "t1_stat_01",
+  "template_id": "stat",
+  "tier": "T1",
+  "task_type": "stat",
+  "plotting": false,
+  "output_mode": "full",
+  "n_seed_lines": 4,
+  "task_instruction": "",
+  "n_changes": 3
+}

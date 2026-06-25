@@ -1,0 +1,5 @@
+Please make the following changes to the script:
+
+1. Hand-code 5-fold CV (set.seed(1)) for lm(mpg ~ wt + hp); store the fold count in 'k'.
+2. Store the 5 per-fold RMSEs in a numeric vector 'fold_rmse'.
+3. Store the mean of the per-fold RMSEs in 'cv_rmse'.

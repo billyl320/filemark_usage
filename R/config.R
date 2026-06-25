@@ -15,6 +15,14 @@ MODELS <- list(
 
 ARMS <- c("control", "treatment")
 
+# Seed-size tiers (lines of code). Ordered factor used throughout analysis.
+TIER_LEVELS <- c("T1", "T2", "T3", "T4", "T5", "T6")
+TIER_BOUNDS <- list(T1 = c(1, 9), T2 = c(10, 50), T3 = c(51, 100),
+                    T4 = c(101, 500), T5 = c(501, 1000), T6 = c(1001, Inf))
+# Output contract: scripts < this many lines => full rewrite; else function-patch.
+PATCH_LINE_THRESHOLD <- 100
+output_mode_for <- function(n_lines) if (n_lines < PATCH_LINE_THRESHOLD) "full" else "patch"
+
 OLLAMA_URL       <- "http://127.0.0.1:11434/api/generate"
 OLLAMA_TEMP      <- 0.4
 GEN_TIMEOUT_S    <- 240    # per model call

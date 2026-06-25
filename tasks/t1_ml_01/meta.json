@@ -1,0 +1,11 @@
+{
+  "task_id": "t1_ml_01",
+  "template_id": "ml",
+  "tier": "T1",
+  "task_type": "ml",
+  "plotting": false,
+  "output_mode": "full",
+  "n_seed_lines": 4,
+  "task_instruction": "",
+  "n_changes": 3
+}

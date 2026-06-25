@@ -1,0 +1,5 @@
+Please make the following changes to the script:
+
+1. Compute group means of y by g (mean, not median).
+2. Standardize x1 by dividing by sd(x1) (so sdz == 1).
+3. Compute the mean of x3 with na.rm = TRUE so it is not NA.

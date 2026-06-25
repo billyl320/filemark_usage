@@ -1,0 +1,11 @@
+{
+  "task_id": "t6_lib_03",
+  "template_id": "t6_lib",
+  "tier": "T6",
+  "task_type": "library",
+  "plotting": false,
+  "output_mode": "patch",
+  "n_seed_lines": 1010,
+  "task_instruction": "",
+  "n_changes": 5
+}
