@@ -1,0 +1,98 @@
+#!/usr/bin/env Rscript
+# analyze.R — primary + secondary analyses (base R stats). Writes tidy-free,
+# plain CSV tables under results/ for the paper.
+
+setwd(normalizePath("."))
+source("R/json_min.R"); source("R/config.R"); source("R/analysis_common.R")
+
+args <- commandArgs(trailingOnly = TRUE)
+results_path <- if (length(args) >= 1) args[1] else RESULTS_CSV
+
+d  <- load_results(results_path)
+pr <- make_pairs(d)
+models <- levels(droplevels(d$model))
+
+`%or%` <- function(a, b) if (length(a) == 0 || is.na(a)) b else a
+
+# ---------------------------------------------------------------------------
+# 1. Correctness: per-model paired McNemar + risk difference
+# ---------------------------------------------------------------------------
+corr_rows <- lapply(c(models, "POOLED"), function(mm) {
+  sub <- if (mm == "POOLED") pr else pr[pr$model == mm, ]
+  n <- nrow(sub)
+  pc <- mean(sub$correct_c); pt <- mean(sub$correct_t)
+  b <- sum(sub$correct_c == 0 & sub$correct_t == 1)   # control wrong, treat right
+  c_ <- sum(sub$correct_c == 1 & sub$correct_t == 0)   # control right, treat wrong
+  mc <- tryCatch(mcnemar.test(matrix(c(
+          sum(sub$correct_c == 1 & sub$correct_t == 1), c_,
+          b, sum(sub$correct_c == 0 & sub$correct_t == 0)), 2, 2))$p.value,
+        error = function(e) NA)
+  data.frame(model = mm, n_pairs = n,
+             correct_control = round(pc, 4), correct_treatment = round(pt, 4),
+             risk_diff = round(pt - pc, 4), discordant_b = b, discordant_c = c_,
+             mcnemar_p = signif(mc, 4))
+})
+corr <- do.call(rbind, corr_rows)
+write.csv(corr, "results/stats_correctness.csv", row.names = FALSE)
+
+# ---------------------------------------------------------------------------
+# 2. Run-status breakdown by model x arm (error / runs_fail / correct)
+# ---------------------------------------------------------------------------
+rs <- aggregate(cbind(n = rep(1, nrow(d))) ~ model + arm + run_status, data = d, FUN = sum)
+tab <- with(d, table(model, arm, run_status))
+rs_rows <- list()
+for (mm in models) for (aa in c("control", "treatment")) {
+  cnt <- tab[mm, aa, ]
+  tot <- sum(cnt)
+  rs_rows[[length(rs_rows) + 1L]] <- data.frame(
+    model = mm, arm = aa, n = tot,
+    error     = round((cnt["error"]     %or% 0) / tot, 4),
+    runs_fail = round((cnt["runs_fail"] %or% 0) / tot, 4),
+    correct   = round((cnt["correct"]   %or% 0) / tot, 4))
+}
+write.csv(do.call(rbind, rs_rows), "results/stats_runstatus.csv", row.names = FALSE)
+
+# ---------------------------------------------------------------------------
+# 3. Token usage: per-model paired difference (Wilcoxon + t), smaller=better
+# ---------------------------------------------------------------------------
+tok_rows <- lapply(c(models, "POOLED"), function(mm) {
+  sub <- if (mm == "POOLED") pr else pr[pr$model == mm, ]
+  ok <- is.finite(sub$tokens_c) & is.finite(sub$tokens_t)
+  sub <- sub[ok, ]
+  diff <- sub$tokens_t - sub$tokens_c
+  wp <- tryCatch(wilcox.test(sub$tokens_t, sub$tokens_c, paired = TRUE)$p.value, error = function(e) NA)
+  tp <- tryCatch(t.test(sub$tokens_t, sub$tokens_c, paired = TRUE)$p.value, error = function(e) NA)
+  data.frame(model = mm, n_pairs = nrow(sub),
+             median_tokens_control = round(median(sub$tokens_c), 1),
+             median_tokens_treatment = round(median(sub$tokens_t), 1),
+             mean_diff = round(mean(diff), 1),
+             wilcoxon_p = signif(wp, 4), ttest_p = signif(tp, 4))
+})
+write.csv(do.call(rbind, tok_rows), "results/stats_tokens.csv", row.names = FALSE)
+
+# ---------------------------------------------------------------------------
+# 4. Constraint adherence rate by model x arm
+# ---------------------------------------------------------------------------
+con_rows <- list()
+for (mm in models) for (aa in c("control", "treatment")) {
+  sub <- d[d$model == mm & d$arm == aa, ]
+  con_rows[[length(con_rows) + 1L]] <- data.frame(
+    model = mm, arm = aa, n = nrow(sub),
+    constraint_ok_rate = round(mean(sub$constraint_ok, na.rm = TRUE), 4))
+}
+write.csv(do.call(rbind, con_rows), "results/stats_constraints.csv", row.names = FALSE)
+
+# ---------------------------------------------------------------------------
+# 5. Pooled models: logistic (correct ~ arm*model) and lm (tokens ~ arm*model)
+# ---------------------------------------------------------------------------
+sink("results/stats_models.txt")
+cat("=== glm(correct ~ arm * model, binomial) ===\n")
+g <- tryCatch(glm(correct ~ arm * model, data = d, family = binomial), error = function(e) e)
+if (inherits(g, "glm")) print(summary(g)$coefficients) else cat("model failed:", conditionMessage(g), "\n")
+cat("\n=== anova lm(total_tokens ~ arm * model) ===\n")
+l <- tryCatch(aov(total_tokens ~ arm * model, data = d[is.finite(d$total_tokens), ]), error = function(e) e)
+if (inherits(l, "aov")) print(summary(l)) else cat("aov failed:", conditionMessage(l), "\n")
+sink()
+
+cat("Analysis complete. Wrote results/stats_*.csv and results/stats_models.txt\n")
+print(corr)

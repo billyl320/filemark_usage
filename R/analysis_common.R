@@ -1,0 +1,42 @@
+# analysis_common.R — shared loaders/derivations for power, analysis, figures.
+# Base R only.
+
+load_results <- function(path = "results/results.csv") {
+  d <- read.csv(path, stringsAsFactors = FALSE)
+  # derived outcomes
+  d$correct       <- as.integer(d$run_status == "correct")
+  d$runs          <- as.integer(d$run_status != "error")
+  d$is_error      <- as.integer(d$run_status == "error")
+  d$arm           <- factor(d$arm, levels = c("control", "treatment"))
+  d$model         <- factor(d$model)
+  d$total_tokens  <- suppressWarnings(as.numeric(d$total_tokens))
+  d$constraint_ok <- as.logical(d$constraint_ok)
+  d
+}
+
+# Build a paired (control vs treatment) frame keyed by model x task_id x rep.
+make_pairs <- function(d) {
+  key <- with(d, paste(model, task_id, rep, sep = "||"))
+  d$.key <- key
+  ctrl <- d[d$arm == "control", ]
+  trt  <- d[d$arm == "treatment", ]
+  m <- merge(ctrl, trt, by = ".key", suffixes = c(".c", ".t"))
+  data.frame(
+    model        = m$model.c,
+    task_id      = m$task_id.c,
+    rep          = m$rep.c,
+    correct_c    = m$correct.c,    correct_t    = m$correct.t,
+    runs_c       = m$runs.c,       runs_t       = m$runs.t,
+    tokens_c     = m$total_tokens.c, tokens_t   = m$total_tokens.t,
+    constraint_c = m$constraint_ok.c, constraint_t = m$constraint_ok.t,
+    stringsAsFactors = FALSE
+  )
+}
+
+# Wilson-ish normal-approx CI for a proportion (base R).
+prop_ci <- function(x, n, z = 1.96) {
+  if (n == 0) return(c(NA, NA))
+  p <- x / n
+  se <- sqrt(p * (1 - p) / n)
+  c(max(0, p - z * se), min(1, p + z * se))
+}
