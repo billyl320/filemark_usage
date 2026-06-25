@@ -13,9 +13,11 @@
 #   correct    candidate ran and validator check() returned pass = TRUE
 
 args <- commandArgs(trailingOnly = TRUE)
-candidate <- args[1]
-validate  <- args[2]
+# Resolve all paths to absolute BEFORE we change the working directory.
+candidate <- normalizePath(args[1], mustWork = TRUE)
+validate  <- normalizePath(args[2], mustWork = TRUE)
 out_json  <- args[3]
+if (!grepl("^(/|[A-Za-z]:)", out_json)) out_json <- file.path(getwd(), out_json)
 tlimit    <- if (length(args) >= 4) as.numeric(args[4]) else 30
 
 write_result <- function(status, reason) {
@@ -27,24 +29,19 @@ write_result <- function(status, reason) {
 
 # Run inside the sandbox directory so any files/plots the candidate writes
 # (e.g. plot.png) land there and the validator can find them.
-sandbox <- dirname(normalizePath(candidate))
-setwd(sandbox)
+setwd(dirname(candidate))
 
 setTimeLimit(cpu = tlimit, elapsed = tlimit, transient = TRUE)
 
 env <- new.env(parent = globalenv())
 
-ran <- tryCatch({
-  source(candidate, local = env)
-  TRUE
-}, error = function(e) {
-  write_result("error", paste("execution error:", conditionMessage(e)))
-}, warning = function(w) {
-  # warnings shouldn't abort; re-run swallowing warnings
-  withCallingHandlers(source(candidate, local = env),
-                      warning = function(w) invokeRestart("muffleWarning"))
-  TRUE
-})
+tryCatch(
+  withCallingHandlers(
+    source(candidate, local = env),
+    warning = function(w) invokeRestart("muffleWarning")
+  ),
+  error = function(e) write_result("error", paste("execution error:", conditionMessage(e)))
+)
 
 setTimeLimit(cpu = Inf, elapsed = Inf)  # clear limit for validation
 

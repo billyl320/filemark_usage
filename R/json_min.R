@@ -6,6 +6,9 @@
 # true/false/null. Returns R lists (objects -> named list, arrays -> unnamed
 # list). This keeps the whole pipeline package-free.
 
+# null-coalescing helper used across the pipeline
+`%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a
+
 # ---- parser -----------------------------------------------------------------
 
 json_parse <- function(txt) {
@@ -31,30 +34,29 @@ json_parse <- function(txt) {
     stop(sprintf("json_parse: unexpected character '%s' at position %d", ch, pos))
   }
 
+  # Optimized: accumulate runs of plain characters (O(n)), not char-by-char.
   parse_string <- function() {
     pos <<- pos + 1L  # opening quote
-    out <- character(0)
-    while (pos <= n) {
-      ch <- chars[pos]
-      if (ch == "\"") { pos <<- pos + 1L; break }
-      if (ch == "\\") {
-        pos <<- pos + 1L
-        esc <- chars[pos]
-        out <- c(out, switch(esc,
-          "n" = "\n", "t" = "\t", "r" = "\r", "b" = "\b", "f" = "\f",
-          "\"" = "\"", "\\" = "\\", "/" = "/",
-          "u" = {
-            hex <- paste(chars[(pos + 1L):(pos + 4L)], collapse = "")
-            pos <<- pos + 4L
-            intToUtf8(strtoi(hex, base = 16L))
-          },
-          esc))
-        pos <<- pos + 1L
+    pieces <- character(0)
+    repeat {
+      j <- pos
+      while (j <= n && chars[j] != "\\" && chars[j] != "\"") j <- j + 1L
+      if (j > pos) pieces <- c(pieces, paste(chars[pos:(j - 1L)], collapse = ""))
+      if (j > n) { pos <<- j; break }
+      if (chars[j] == "\"") { pos <<- j + 1L; break }
+      esc <- chars[j + 1L]
+      if (esc == "u") {
+        hex <- paste(chars[(j + 2L):(j + 5L)], collapse = "")
+        pieces <- c(pieces, intToUtf8(strtoi(hex, base = 16L)))
+        pos <<- j + 6L
       } else {
-        out <- c(out, ch); pos <<- pos + 1L
+        pieces <- c(pieces, switch(esc,
+          "n" = "\n", "t" = "\t", "r" = "\r", "b" = "\b", "f" = "\f",
+          "\"" = "\"", "\\" = "\\", "/" = "/", esc))
+        pos <<- j + 2L
       }
     }
-    paste(out, collapse = "")
+    paste(pieces, collapse = "")
   }
 
   parse_number <- function() {

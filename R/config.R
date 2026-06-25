@@ -1,0 +1,30 @@
+# config.R — experiment configuration (single source of truth for the run).
+
+# The 7 models under study.
+#   provider: "ollama" (local HTTP API) or "claude" (claude CLI)
+#   call_id : model name passed to the provider
+MODELS <- list(
+  list(name = "qwen2.5-coder:14b", provider = "ollama", call_id = "qwen2.5-coder:14b"),
+  list(name = "qwen3-coder:30b",   provider = "ollama", call_id = "qwen3-coder:30b"),
+  list(name = "llama3.1:latest",   provider = "ollama", call_id = "llama3.1:latest"),
+  list(name = "gemma3:27b",        provider = "ollama", call_id = "gemma3:27b"),
+  list(name = "gemma4:26b",        provider = "ollama", call_id = "gemma4:26b"),
+  list(name = "claude-sonnet",     provider = "claude", call_id = "sonnet"),
+  list(name = "claude-opus",       provider = "claude", call_id = "opus")
+)
+
+ARMS <- c("control", "treatment")
+
+OLLAMA_URL       <- "http://127.0.0.1:11434/api/generate"
+OLLAMA_TEMP      <- 0.4
+GEN_TIMEOUT_S    <- 240    # per model call
+VALIDATE_TIMEOUT_S <- 30   # per candidate execution
+
+RESULTS_CSV  <- "results/results.csv"
+RUNS_DIR     <- "results/runs"
+
+# CSV schema (one row per run)
+RESULT_COLS <- c("run_id", "model", "provider", "arm", "task_id", "template_id",
+                 "task_type", "rep", "run_status", "reason", "constraint_ok",
+                 "constraint_reason", "out_tokens", "prompt_tokens", "total_tokens",
+                 "time_sec", "call_ok")
