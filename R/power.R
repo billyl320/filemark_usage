@@ -45,6 +45,16 @@ for (mm in levels(droplevels(d$model))) {
                         mm, mean(sc$score_c), mean(sc$score_t),
                         mean(sc$score_t) - mean(sc$score_c)))
 }
+# per-tier score effect (the arm x tier hypothesis)
+if (!is.null(pr$tier) && any(!is.na(pr$tier))) {
+  out <- c(out, "  per-tier mean score (control -> treatment):")
+  for (tt in sort(unique(as.character(pr$tier)))) {
+    sc <- pr[as.character(pr$tier) == tt, ]
+    out <- c(out, sprintf("    %-4s  %.3f -> %.3f  (diff %+.3f, n_pairs %d)",
+                          tt, mean(sc$score_c), mean(sc$score_t),
+                          mean(sc$score_t) - mean(sc$score_c), nrow(sc)))
+  }
+}
 out <- c(out, "")
 
 # ---- secondary endpoint: correctness proportion (pooled across models) ------

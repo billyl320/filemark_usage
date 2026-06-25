@@ -117,6 +117,7 @@ for (model in models) {
         append_row(list(
           run_id = run_id, model = model$name, provider = model$provider, arm = arm,
           task_id = tid, template_id = meta$template_id, task_type = meta$task_type,
+          tier = meta$tier, output_mode = meta$output_mode,
           rep = rep, run_status = st$run_status, reason = st$reason,
           n_pass = st$n_pass, n_total = st$n_total, score = st$score,
           constraint_ok = cons$ok, constraint_reason = cons$reason,

@@ -12,6 +12,8 @@ load_results <- function(path = "results/results.csv") {
   d$model         <- factor(d$model)
   d$total_tokens  <- suppressWarnings(as.numeric(d$total_tokens))
   d$constraint_ok <- as.logical(d$constraint_ok)
+  tl <- c("T1", "T2", "T3", "T4", "T5", "T6")
+  if (!is.null(d$tier)) d$tier <- factor(d$tier, levels = tl[tl %in% unique(d$tier)], ordered = TRUE)
   d
 }
 
@@ -25,6 +27,7 @@ make_pairs <- function(d) {
   data.frame(
     model        = m$model.c,
     task_id      = m$task_id.c,
+    tier         = if (!is.null(m$tier.c)) m$tier.c else NA,
     rep          = m$rep.c,
     correct_c    = m$correct.c,    correct_t    = m$correct.t,
     score_c      = m$score.c,      score_t      = m$score.t,

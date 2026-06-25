@@ -71,6 +71,37 @@ tok_rows <- lapply(c(models, "POOLED"), function(mm) {
 write.csv(do.call(rbind, tok_rows), "results/stats_tokens.csv", row.names = FALSE)
 
 # ---------------------------------------------------------------------------
+# 3b. Partial-credit score: per-model and per-tier paired effects (primary)
+# ---------------------------------------------------------------------------
+score_rows <- lapply(c(models, "POOLED"), function(mm) {
+  sub <- if (mm == "POOLED") pr else pr[pr$model == mm, ]
+  diff <- sub$score_t - sub$score_c
+  tp <- tryCatch(t.test(sub$score_t, sub$score_c, paired = TRUE)$p.value, error = function(e) NA)
+  data.frame(model = mm, n_pairs = nrow(sub),
+             score_control = round(mean(sub$score_c), 4),
+             score_treatment = round(mean(sub$score_t), 4),
+             score_diff = round(mean(diff), 4), ttest_p = signif(tp, 4))
+})
+write.csv(do.call(rbind, score_rows), "results/stats_score_by_model.csv", row.names = FALSE)
+
+if (!is.null(pr$tier) && any(!is.na(pr$tier))) {
+  tiers <- sort(unique(as.character(pr$tier)))
+  tier_rows <- lapply(tiers, function(tt) {
+    sub <- pr[as.character(pr$tier) == tt, ]
+    diff <- sub$score_t - sub$score_c
+    tp <- tryCatch(t.test(sub$score_t, sub$score_c, paired = TRUE)$p.value, error = function(e) NA)
+    data.frame(tier = tt, n_pairs = nrow(sub),
+               score_control = round(mean(sub$score_c), 4),
+               score_treatment = round(mean(sub$score_t), 4),
+               score_diff = round(mean(diff), 4),
+               median_tokens_control = round(median(sub$tokens_c, na.rm = TRUE), 0),
+               median_tokens_treatment = round(median(sub$tokens_t, na.rm = TRUE), 0),
+               ttest_p = signif(tp, 4))
+  })
+  write.csv(do.call(rbind, tier_rows), "results/stats_score_by_tier.csv", row.names = FALSE)
+}
+
+# ---------------------------------------------------------------------------
 # 4. Constraint adherence rate by model x arm
 # ---------------------------------------------------------------------------
 con_rows <- list()
@@ -86,7 +117,15 @@ write.csv(do.call(rbind, con_rows), "results/stats_constraints.csv", row.names =
 # 5. Pooled models: logistic (correct ~ arm*model) and lm (tokens ~ arm*model)
 # ---------------------------------------------------------------------------
 sink("results/stats_models.txt")
-cat("=== glm(correct ~ arm * model, binomial) ===\n")
+cat("=== lm(score ~ arm * model) ===\n")
+ls1 <- tryCatch(lm(score ~ arm * model, data = d), error = function(e) e)
+if (inherits(ls1, "lm")) print(summary(ls1)$coefficients) else cat("failed:", conditionMessage(ls1), "\n")
+if (!is.null(d$tier)) {
+  cat("\n=== lm(score ~ arm * tier)  [headline interaction] ===\n")
+  ls2 <- tryCatch(lm(score ~ arm * tier, data = d), error = function(e) e)
+  if (inherits(ls2, "lm")) print(summary(ls2)$coefficients) else cat("failed:", conditionMessage(ls2), "\n")
+}
+cat("\n=== glm(correct ~ arm * model, binomial) ===\n")
 g <- tryCatch(glm(correct ~ arm * model, data = d, family = binomial), error = function(e) e)
 if (inherits(g, "glm")) print(summary(g)$coefficients) else cat("model failed:", conditionMessage(g), "\n")
 cat("\n=== anova lm(total_tokens ~ arm * model) ===\n")

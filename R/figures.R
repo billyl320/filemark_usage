@@ -87,6 +87,25 @@ axis(2, at = yy, labels = short(models), las = 2)
 dev.off()
 
 # ---------------------------------------------------------------------------
+# Fig 4b: effect-vs-tier — mean score by tier for each arm (the headline)
+# ---------------------------------------------------------------------------
+if (!is.null(d$tier) && any(!is.na(d$tier))) {
+  tiers <- sort(unique(as.character(d$tier)))
+  mc <- sapply(tiers, function(tt) mean(d$score[as.character(d$tier) == tt & d$arm == "control"], na.rm = TRUE))
+  mt <- sapply(tiers, function(tt) mean(d$score[as.character(d$tier) == tt & d$arm == "treatment"], na.rm = TRUE))
+  png(file.path(plotdir, "fig_tier_effect.png"), width = 1400, height = 950, res = 150)
+  par(mar = c(4.5, 4.5, 3, 1))
+  plot(seq_along(tiers), mc, type = "b", pch = 19, col = cols["control"], ylim = c(0, 1),
+       xaxt = "n", xlab = "Seed-size tier (small -> large)", ylab = "Mean score",
+       main = "FileMark effect on score across task-size tiers", lwd = 2)
+  lines(seq_along(tiers), mt, type = "b", pch = 17, col = cols["treatment"], lwd = 2)
+  axis(1, at = seq_along(tiers), labels = tiers)
+  legend("bottomleft", legend = c("control", "treatment (FileMark)"),
+         col = cols, pch = c(19, 17), lwd = 2, bty = "n")
+  dev.off()
+}
+
+# ---------------------------------------------------------------------------
 # Fig 5: stacked run-status proportions by model x arm
 # ---------------------------------------------------------------------------
 png(file.path(plotdir, "fig_runstatus.png"), width = 1600, height = 950, res = 150)
