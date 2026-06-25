@@ -94,16 +94,19 @@ call_claude <- function(call_id, prompt) {
   raw <- paste(raw, collapse = "\n")
   errtxt <- if (file.exists(ef)) paste(readLines(ef, warn = FALSE), collapse = "\n") else ""
 
-  limited <- grepl("rate limit|usage limit|usage cap|429|overloaded|quota|out of (credits|usage)|exceeded|too many requests|reached your",
-                   paste(raw, errtxt), ignore.case = TRUE)
-  if (limited) return(list(ok = FALSE, rate_limited = TRUE, text = "",
-                           prompt_tokens = NA, out_tokens = NA, raw = paste(raw, errtxt)))
-  if (!nzchar(raw)) return(list(ok = FALSE, rate_limited = FALSE, text = "",
-                                prompt_tokens = NA, out_tokens = NA, raw = paste(raw, errtxt)))
   parsed <- tryCatch(json_parse(raw), error = function(e) NULL)
-  if (is.null(parsed) || is.null(parsed$result) || isTRUE(parsed$is_error)) {
-    return(list(ok = FALSE, rate_limited = FALSE, text = "",
-                prompt_tokens = NA, out_tokens = NA, raw = raw))
+  success <- !is.null(parsed) && !is.null(parsed$result) && !isTRUE(parsed$is_error)
+
+  # Only inspect for rate/usage limits when the call did NOT succeed — otherwise
+  # the model's own output (which may contain words like "exceeded") false-positives.
+  if (!success) {
+    rl_pat <- "rate.?limit|usage limit|usage cap|429|overloaded|quota|out of (credits|usage)|too many requests|reached your (usage|limit)|exceeded your"
+    diag <- paste(errtxt, if (!is.null(parsed$result)) parsed$result else "",
+                  if (!is.null(parsed$subtype)) parsed$subtype else "")
+    limited <- grepl(rl_pat, diag, ignore.case = TRUE) ||
+               (!nzchar(raw) && grepl(rl_pat, errtxt, ignore.case = TRUE))
+    return(list(ok = FALSE, rate_limited = isTRUE(limited), text = "",
+                prompt_tokens = NA, out_tokens = NA, raw = paste(raw, errtxt)))
   }
   u <- parsed$usage
   inp <- sum(c(u$input_tokens, u$cache_read_input_tokens, u$cache_creation_input_tokens), na.rm = TRUE)

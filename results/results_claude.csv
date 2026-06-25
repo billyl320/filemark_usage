@@ -35,3 +35,5 @@ claude_sonnet__t1_ml_01__rep04__control,2026-06-25 16:12:30-0400,claude-sonnet,c
 claude_sonnet__t1_ml_01__rep04__treatment,2026-06-25 16:12:35-0400,claude-sonnet,claude,treatment,t1_ml_01,ml,ml,T1,full,4,correct,ok,4,4,1,TRUE,base R only,164,18001,18165,3.3,TRUE
 claude_sonnet__t1_ml_01__rep05__control,2026-06-25 16:12:38-0400,claude-sonnet,claude,control,t1_ml_01,ml,ml,T1,full,5,correct,ok,4,4,1,TRUE,base R only,164,17822,17986,4.64,TRUE
 claude_sonnet__t1_ml_01__rep05__treatment,2026-06-25 16:12:43-0400,claude-sonnet,claude,treatment,t1_ml_01,ml,ml,T1,full,5,correct,ok,4,4,1,TRUE,base R only,164,18003,18167,3.33,TRUE
+claude_opus__t1_stat_01__rep01__control,2026-06-25 16:16:54-0400,claude-opus,claude,control,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,91,12240,12331,2.59,TRUE
+claude_opus__t1_stat_01__rep01__treatment,2026-06-25 16:16:57-0400,claude-opus,claude,treatment,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,91,12534,12625,3.32,TRUE
