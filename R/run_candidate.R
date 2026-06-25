@@ -12,6 +12,8 @@
 #   runs_fail  candidate ran but validator check() returned pass = FALSE
 #   correct    candidate ran and validator check() returned pass = TRUE
 
+`%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a
+
 args <- commandArgs(trailingOnly = TRUE)
 # Resolve all paths to absolute BEFORE we change the working directory.
 candidate <- normalizePath(args[1], mustWork = TRUE)
@@ -20,10 +22,12 @@ out_json  <- args[3]
 if (!grepl("^(/|[A-Za-z]:)", out_json)) out_json <- file.path(getwd(), out_json)
 tlimit    <- if (length(args) >= 4) as.numeric(args[4]) else 30
 
-write_result <- function(status, reason) {
+write_result <- function(status, reason, n_pass = 0L, n_total = 0L, score = 0) {
   reason <- gsub("[\"\n\r\t]", " ", as.character(reason)[1])
-  writeLines(sprintf("{\n  \"run_status\": \"%s\",\n  \"reason\": \"%s\"\n}",
-                     status, reason), out_json)
+  writeLines(sprintf(paste0("{\n  \"run_status\": \"%s\",\n  \"reason\": \"%s\",\n",
+                            "  \"n_pass\": %d,\n  \"n_total\": %d,\n  \"score\": %s\n}"),
+                     status, reason, as.integer(n_pass), as.integer(n_total),
+                     format(round(score, 4), nsmall = 0)), out_json)
   quit(save = "no", status = 0L)
 }
 
@@ -45,10 +49,17 @@ tryCatch(
 
 setTimeLimit(cpu = Inf, elapsed = Inf)  # clear limit for validation
 
+# Validators define check(env) returning:
+#   list(pass, reason, n_pass, n_total)   (partial-credit aware)
 res <- tryCatch({
-  source(validate, local = TRUE)        # defines check()
+  source(validate, local = TRUE)
   check(env)
-}, error = function(e) list(pass = FALSE, reason = paste("validator error:", conditionMessage(e))))
+}, error = function(e) list(pass = FALSE,
+     reason = paste("validator error:", conditionMessage(e)), n_pass = 0L, n_total = 0L))
 
-if (isTRUE(res$pass)) write_result("correct", res$reason)
-write_result("runs_fail", res$reason)
+n_total <- res$n_total %||% 0L
+n_pass  <- res$n_pass  %||% 0L
+score   <- if (is.null(n_total) || n_total == 0) 0 else n_pass / n_total
+
+if (isTRUE(res$pass)) write_result("correct",   res$reason, n_pass, n_total, score)
+write_result("runs_fail", res$reason, n_pass, n_total, score)

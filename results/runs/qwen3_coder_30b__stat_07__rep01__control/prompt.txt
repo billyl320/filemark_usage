@@ -1,0 +1,22 @@
+You are an expert R programmer. You are given an R script that is flawed or incomplete, followed by requested changes.
+
+Return a COMPLETE, corrected R script that:
+- runs non-interactively with Rscript
+- uses base R only: no library() or require() calls, and no external packages (no ggplot2, dplyr, tidyverse, data.table, caret, etc.)
+- preserves the variable names referenced in the requests
+
+Respond with ONLY the R code in a single ```r code block, and nothing else.
+
+--- Current script (seed.R) ---
+# Linear modeling for airquality
+d <- airquality
+model <- lm(Wind ~ Temp, data = d)
+print(coef(model))
+
+--- Requested changes ---
+Please make the following changes to the script:
+
+1. Add predictor 'Solar.R' to the model (formula Wind ~ Temp + Solar.R).
+2. Store summary(model) in a variable 'model_summary' and print it (instead of only coefficients).
+3. Store the model's adjusted R-squared in a variable named 'adj_r2'.
+

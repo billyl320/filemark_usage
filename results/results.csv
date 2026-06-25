@@ -1,0 +1,43 @@
+run_id,model,provider,arm,task_id,template_id,task_type,rep,run_status,reason,n_pass,n_total,score,constraint_ok,constraint_reason,out_tokens,prompt_tokens,total_tokens,time_sec,call_ok
+qwen2_5_coder_14b__ml_02__rep01__control,qwen2.5-coder:14b,ollama,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,252,268,520,5.82,TRUE
+qwen2_5_coder_14b__ml_02__rep01__treatment,qwen2.5-coder:14b,ollama,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,265,422,687,4.23,TRUE
+qwen2_5_coder_14b__pipe_03__rep01__control,qwen2.5-coder:14b,ollama,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,86,288,374,1.45,TRUE
+qwen2_5_coder_14b__pipe_03__rep01__treatment,qwen2.5-coder:14b,ollama,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,97,440,537,1.68,TRUE
+qwen2_5_coder_14b__stat_07__rep01__control,qwen2.5-coder:14b,ollama,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,63,249,312,1.1,TRUE
+qwen2_5_coder_14b__stat_07__rep01__treatment,qwen2.5-coder:14b,ollama,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,59,372,431,1.06,TRUE
+qwen3_coder_30b__ml_02__rep01__control,qwen3-coder:30b,ollama,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,170,247,417,6.18,TRUE
+qwen3_coder_30b__ml_02__rep01__treatment,qwen3-coder:30b,ollama,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,176,404,580,1.45,TRUE
+qwen3_coder_30b__pipe_03__rep01__control,qwen3-coder:30b,ollama,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,104,267,371,0.91,TRUE
+qwen3_coder_30b__pipe_03__rep01__treatment,qwen3-coder:30b,ollama,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,99,422,521,0.92,TRUE
+qwen3_coder_30b__stat_07__rep01__control,qwen3-coder:30b,ollama,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,54,228,282,0.56,TRUE
+qwen3_coder_30b__stat_07__rep01__treatment,qwen3-coder:30b,ollama,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,54,354,408,0.56,TRUE
+llama3_1_latest__ml_02__rep01__control,llama3.1:latest,ollama,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,221,247,468,4.8,TRUE
+llama3_1_latest__ml_02__rep01__treatment,llama3.1:latest,ollama,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,195,400,595,1.77,TRUE
+llama3_1_latest__pipe_03__rep01__control,llama3.1:latest,ollama,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,171,269,440,1.59,TRUE
+llama3_1_latest__pipe_03__rep01__treatment,llama3.1:latest,ollama,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,152,420,572,1.44,TRUE
+llama3_1_latest__stat_07__rep01__control,llama3.1:latest,ollama,control,stat_07,stat,stat,1,error,execution error: subscript out of bounds,0,0,0,TRUE,base R only,128,230,358,1.22,TRUE
+llama3_1_latest__stat_07__rep01__treatment,llama3.1:latest,ollama,treatment,stat_07,stat,stat,1,runs_fail,adj_r2 value incorrect,5,6,0.8333,TRUE,base R only,122,352,474,1.19,TRUE
+gemma3_27b__ml_02__rep01__control,gemma3:27b,ollama,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,200,261,461,11.32,TRUE
+gemma3_27b__ml_02__rep01__treatment,gemma3:27b,ollama,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,288,431,719,8.48,TRUE
+gemma3_27b__pipe_03__rep01__control,gemma3:27b,ollama,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,101,286,387,3.12,TRUE
+gemma3_27b__pipe_03__rep01__treatment,gemma3:27b,ollama,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,101,456,557,3.17,TRUE
+gemma3_27b__stat_07__rep01__control,gemma3:27b,ollama,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,73,247,320,2.3,TRUE
+gemma3_27b__stat_07__rep01__treatment,gemma3:27b,ollama,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,73,389,462,2.37,TRUE
+gemma4_26b__ml_02__rep01__control,gemma4:26b,ollama,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,2400,266,2666,27.02,TRUE
+gemma4_26b__ml_02__rep01__treatment,gemma4:26b,ollama,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,3076,436,3512,28.27,TRUE
+gemma4_26b__pipe_03__rep01__control,gemma4:26b,ollama,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,1440,291,1731,12.83,TRUE
+gemma4_26b__pipe_03__rep01__treatment,gemma4:26b,ollama,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,2634,461,3095,24.04,TRUE
+gemma4_26b__stat_07__rep01__control,gemma4:26b,ollama,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,1184,252,1436,10.52,TRUE
+gemma4_26b__stat_07__rep01__treatment,gemma4:26b,ollama,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,1263,394,1657,11.29,TRUE
+claude_sonnet__ml_02__rep01__control,claude-sonnet,claude,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,154,2,156,3.97,TRUE
+claude_sonnet__ml_02__rep01__treatment,claude-sonnet,claude,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,158,2,160,3.37,TRUE
+claude_sonnet__pipe_03__rep01__control,claude-sonnet,claude,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,88,2,90,3.08,TRUE
+claude_sonnet__pipe_03__rep01__treatment,claude-sonnet,claude,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,111,2,113,3.1,TRUE
+claude_sonnet__stat_07__rep01__control,claude-sonnet,claude,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,72,2,74,2.52,TRUE
+claude_sonnet__stat_07__rep01__treatment,claude-sonnet,claude,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,72,2,74,2.4,TRUE
+claude_opus__ml_02__rep01__control,claude-opus,claude,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,236,2517,2753,3.96,TRUE
+claude_opus__ml_02__rep01__treatment,claude-opus,claude,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,288,2517,2805,4.56,TRUE
+claude_opus__pipe_03__rep01__control,claude-opus,claude,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,161,2517,2678,3.35,TRUE
+claude_opus__pipe_03__rep01__treatment,claude-opus,claude,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,180,2517,2697,3.45,TRUE
+claude_opus__stat_07__rep01__control,claude-opus,claude,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,93,2517,2610,3.44,TRUE
+claude_opus__stat_07__rep01__treatment,claude-opus,claude,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,93,2517,2610,3.28,TRUE

@@ -1,0 +1,36 @@
+{
+  "task_id": "stat_07",
+  "template_id": "stat",
+  "params": {
+    "dataset": "airquality",
+    "response": "Wind",
+    "pred1": "Temp",
+    "pred2": "Solar.R"
+  },
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "feedback": "This model omits an important predictor. Add 'Solar.R' so the formula is Wind ~ Temp + Solar.R.",
+      "control_item": "Add predictor 'Solar.R' to the model (formula Wind ~ Temp + Solar.R).",
+      "selected_text": "model <- lm(Wind ~ Temp, data = d)"
+    },
+    {
+      "start_line": 4,
+      "end_line": 4,
+      "feedback": "Printing only coefficients is insufficient. Replace this with storing summary(model) in a variable named 'model_summary' and printing it.",
+      "control_item": "Store summary(model) in a variable 'model_summary' and print it (instead of only coefficients).",
+      "selected_text": "print(coef(model))"
+    },
+    {
+      "start_line": 4,
+      "end_line": 4,
+      "feedback": "Also extract the adjusted R-squared and store it in a variable named 'adj_r2'.",
+      "control_item": "Store the model's adjusted R-squared in a variable named 'adj_r2'.",
+      "selected_text": "print(coef(model))"
+    }
+  ]
+}

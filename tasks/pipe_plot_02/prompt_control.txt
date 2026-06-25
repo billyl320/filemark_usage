@@ -1,3 +1,0 @@
-Please make the following changes to the script:
-
-1. Create a boxplot of d$Sepal.Length with base R graphics.

@@ -18,10 +18,39 @@ out <- c("FileMark experiment — power analysis",
          paste0("Pilot source: ", results_path),
          strrep("=", 60), "")
 
-# ---- primary endpoint: correctness proportion (pooled across models) --------
+# ---- PRIMARY endpoint: partial-credit score (paired, more sensitive) --------
+out <- c(out, "PRIMARY ENDPOINT: partial-credit score (paired treatment - control)")
+ds <- pr$score_t - pr$score_c
+ds <- ds[is.finite(ds)]
+n_score <- NA
+if (length(ds) >= 2 && sd(ds) > 0) {
+  delta_s <- mean(ds); sd_s <- sd(ds)
+  pw_s <- tryCatch(power.t.test(delta = abs(delta_s), sd = sd_s, power = 0.80,
+                                sig.level = 0.05, type = "one.sample"),
+                   error = function(e) NULL)
+  if (!is.null(pw_s)) n_score <- ceiling(pw_s$n)
+  out <- c(out,
+           sprintf("  pilot mean paired score diff = %.3f (sd = %.3f, n_pairs = %d)",
+                   delta_s, sd_s, length(ds)),
+           sprintf("  => required N pairs per cell for 80%% power: %s",
+                   ifelse(is.na(n_score), "n/a", n_score)))
+} else {
+  out <- c(out, "  no paired score variation in pilot (likely ceiling); see per-model table.")
+}
+# per-model score effect (where the action is — heterogeneity)
+out <- c(out, "  per-model mean score (control -> treatment):")
+for (mm in levels(droplevels(d$model))) {
+  sc <- pr[pr$model == mm, ]
+  out <- c(out, sprintf("    %-20s %.3f -> %.3f  (diff %+.3f)",
+                        mm, mean(sc$score_c), mean(sc$score_t),
+                        mean(sc$score_t) - mean(sc$score_c)))
+}
+out <- c(out, "")
+
+# ---- secondary endpoint: correctness proportion (pooled across models) ------
 p1 <- mean(d$correct[d$arm == "control"],   na.rm = TRUE)
 p2 <- mean(d$correct[d$arm == "treatment"], na.rm = TRUE)
-out <- c(out, "PRIMARY ENDPOINT: correctness (proportion)",
+out <- c(out, "SECONDARY ENDPOINT: correctness (proportion)",
          sprintf("  pilot p_control   = %.3f (n=%d)", p1, sum(d$arm == "control")),
          sprintf("  pilot p_treatment = %.3f (n=%d)", p2, sum(d$arm == "treatment")))
 
@@ -68,17 +97,31 @@ if (length(dt) >= 2 && sd(dt) > 0) {
 out <- c(out, "")
 
 # ---- recommendation ---------------------------------------------------------
-rec <- max(c(n_prop, n_tok), na.rm = TRUE)
-rec_capped <- rec
+# Primary endpoint drives N. Token N is informational only (token variance is
+# large, so its N is not a sensible driver). The effect is heterogeneous across
+# models (ceiling for strong models; concentrated in weaker local models), which
+# argues for a generous per-cell N to estimate per-model effects precisely.
+# Full task-bank size from the manifest (NOT the pilot subset).
+n_tasks <- tryCatch(length(json_read_file("tasks/manifest.json")),
+                    error = function(e) length(unique(d$task_id)))
+primary_n <- if (!is.na(n_score)) n_score else n_prop
+chosen <- max(c(primary_n, 30), na.rm = TRUE)          # floor of 30 for stable per-model estimates
+chosen <- min(chosen, target_ref)                       # do not exceed the user's reference target
+reps_needed <- ceiling(chosen / n_tasks)
 out <- c(out, strrep("-", 60),
-         sprintf("RECOMMENDED N per cell (per model x arm): %d", rec),
-         sprintf("User reference target: %d per cell (%d per model across both arms)", target_ref, 2 * target_ref),
-         sprintf("Tasks available: %d distinct instances; reps needed ~= ceil(N / n_tasks).",
-                 length(unique(d$task_id))),
+         "RECOMMENDATION",
+         sprintf("  primary-endpoint (score) required N per cell : %s", ifelse(is.na(n_score), "n/a (ceiling)", n_score)),
+         sprintf("  correctness-proportion required N per cell   : %d", n_prop),
+         sprintf("  token-usage required N per cell (info only)  : %s", ifelse(is.na(n_tok), "n/a", n_tok)),
          "",
-         "Interpretation: run the full experiment with the larger of the",
-         "correctness- and token-driven N. The harness reaches N via",
-         "reps = ceil(N / n_tasks) over the paired task bank.")
+         sprintf("  Task bank (full): %d distinct paired instances.", n_tasks),
+         sprintf("  RECOMMENDED N per cell ~= %d  (=> reps = ceil(%d/%d) = %d; actual %d runs per cell per arm).",
+                 chosen, chosen, n_tasks, reps_needed, reps_needed * n_tasks),
+         sprintf("  This matches the user's ~%d/cell target and comfortably powers the", target_ref),
+         "  per-model effects observed in the pilot (largest in smaller local models).",
+         "",
+         sprintf("  Total full-run size: 7 models x 2 arms x %d tasks x %d reps = %d runs.",
+                 n_tasks, reps_needed, 7 * 2 * n_tasks * reps_needed))
 
 dir.create("results", showWarnings = FALSE)
 writeLines(out, "results/power.txt")

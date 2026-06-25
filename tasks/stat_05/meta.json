@@ -1,0 +1,14 @@
+{
+  "task_id": "stat_05",
+  "template_id": "stat",
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "mtcars",
+    "response": "qsec",
+    "pred1": "wt",
+    "pred2": "hp"
+  },
+  "n_changes": 3
+}

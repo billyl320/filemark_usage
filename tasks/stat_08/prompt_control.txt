@@ -1,0 +1,5 @@
+Please make the following changes to the script:
+
+1. Add predictor 'Petal.Width' to the model (formula Sepal.Length ~ Petal.Length + Petal.Width).
+2. Store summary(model) in a variable 'model_summary' and print it (instead of only coefficients).
+3. Store the model's adjusted R-squared in a variable named 'adj_r2'.

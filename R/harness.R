@@ -107,6 +107,7 @@ for (model in models) {
           run_id = run_id, model = model$name, provider = model$provider, arm = arm,
           task_id = tid, template_id = meta$template_id, task_type = meta$task_type,
           rep = rep, run_status = st$run_status, reason = st$reason,
+          n_pass = st$n_pass, n_total = st$n_total, score = st$score,
           constraint_ok = cons$ok, constraint_reason = cons$reason,
           out_tokens = cm$out_tokens, prompt_tokens = cm$prompt_tokens,
           total_tokens = cm$total_tokens, time_sec = round(cm$time_sec %||% NA, 2),

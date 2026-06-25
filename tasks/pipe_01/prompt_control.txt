@@ -1,0 +1,5 @@
+Please make the following changes to the script:
+
+1. Make 'col_mean' the mean of column 'Ozone' ignoring missing values (na.rm).
+2. Store the NA-aware standard deviation of 'Ozone' in 'col_sd'.
+3. Create a base-R histogram of d$Ozone and save it to plot.png.

@@ -7,6 +7,7 @@ load_results <- function(path = "results/results.csv") {
   d$correct       <- as.integer(d$run_status == "correct")
   d$runs          <- as.integer(d$run_status != "error")
   d$is_error      <- as.integer(d$run_status == "error")
+  d$score         <- suppressWarnings(as.numeric(d$score))   # partial-credit fraction
   d$arm           <- factor(d$arm, levels = c("control", "treatment"))
   d$model         <- factor(d$model)
   d$total_tokens  <- suppressWarnings(as.numeric(d$total_tokens))
@@ -26,6 +27,7 @@ make_pairs <- function(d) {
     task_id      = m$task_id.c,
     rep          = m$rep.c,
     correct_c    = m$correct.c,    correct_t    = m$correct.t,
+    score_c      = m$score.c,      score_t      = m$score.t,
     runs_c       = m$runs.c,       runs_t       = m$runs.t,
     tokens_c     = m$total_tokens.c, tokens_t   = m$total_tokens.t,
     constraint_c = m$constraint_ok.c, constraint_t = m$constraint_ok.t,

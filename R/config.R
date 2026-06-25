@@ -25,6 +25,6 @@ RUNS_DIR     <- "results/runs"
 
 # CSV schema (one row per run)
 RESULT_COLS <- c("run_id", "model", "provider", "arm", "task_id", "template_id",
-                 "task_type", "rep", "run_status", "reason", "constraint_ok",
-                 "constraint_reason", "out_tokens", "prompt_tokens", "total_tokens",
-                 "time_sec", "call_ok")
+                 "task_type", "rep", "run_status", "reason", "n_pass", "n_total",
+                 "score", "constraint_ok", "constraint_reason", "out_tokens",
+                 "prompt_tokens", "total_tokens", "time_sec", "call_ok")

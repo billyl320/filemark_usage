@@ -44,9 +44,12 @@ score_run_status <- function(candidate_path, validate_path, timeout_s = VALIDATE
   system2("Rscript", c(runner, shQuote(candidate_path), shQuote(validate_path),
                        shQuote(out_json), as.character(timeout_s)),
           stdout = NULL, stderr = NULL)
-  if (!file.exists(out_json)) return(list(run_status = "error", reason = "runner produced no output"))
+  if (!file.exists(out_json)) return(list(run_status = "error", reason = "runner produced no output",
+                                          n_pass = 0, n_total = 0, score = 0))
   res <- tryCatch(json_read_file(out_json), error = function(e) NULL)
   if (is.null(res) || is.null(res$run_status))
-    return(list(run_status = "error", reason = "unparseable runner output"))
-  list(run_status = res$run_status, reason = res$reason %||% "")
+    return(list(run_status = "error", reason = "unparseable runner output",
+                n_pass = 0, n_total = 0, score = 0))
+  list(run_status = res$run_status, reason = res$reason %||% "",
+       n_pass = res$n_pass %||% 0, n_total = res$n_total %||% 0, score = res$score %||% 0)
 }

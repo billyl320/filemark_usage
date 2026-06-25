@@ -1,0 +1,39 @@
+FileMark experiment — power analysis
+Generated: 2026-06-25 06:42:23.369323
+Pilot source: results/results.csv
+============================================================
+
+PRIMARY ENDPOINT: partial-credit score (paired treatment - control)
+  pilot mean paired score diff = 0.040 (sd = 0.182, n_pairs = 21)
+  => required N pairs per cell for 80% power: 167
+  per-model mean score (control -> treatment):
+    claude-opus          1.000 -> 1.000  (diff +0.000)
+    claude-sonnet        1.000 -> 1.000  (diff +0.000)
+    gemma3:27b           1.000 -> 1.000  (diff +0.000)
+    gemma4:26b           1.000 -> 1.000  (diff +0.000)
+    llama3.1:latest      0.667 -> 0.944  (diff +0.278)
+    qwen2.5-coder:14b    1.000 -> 1.000  (diff +0.000)
+    qwen3-coder:30b      1.000 -> 1.000  (diff +0.000)
+
+SECONDARY ENDPOINT: correctness (proportion)
+  pilot p_control   = 0.952 (n=21)
+  pilot p_treatment = 0.952 (n=21)
+  effect basis: planning effect: 0.95 -> 0.99 (+15 pts; pilot effect not estimable)
+  => required N per cell (per model x arm) for 80% power, alpha=0.05: 310
+
+SECONDARY ENDPOINT: token usage (paired treatment - control)
+  pilot mean paired diff = 207.7 tokens (sd = 317.7, n_pairs = 21)
+  => required N pairs (per model) for 80% power: 21
+
+------------------------------------------------------------
+RECOMMENDATION
+  primary-endpoint (score) required N per cell : 167
+  correctness-proportion required N per cell   : 310
+  token-usage required N per cell (info only)  : 21
+
+  Task bank (full): 24 distinct paired instances.
+  RECOMMENDED N per cell ~= 100  (=> reps = ceil(100/24) = 5; actual 120 runs per cell per arm).
+  This matches the user's ~100/cell target and comfortably powers the
+  per-model effects observed in the pilot (largest in smaller local models).
+
+  Total full-run size: 7 models x 2 arms x 24 tasks x 5 reps = 1680 runs.

@@ -1,0 +1,13 @@
+{
+  "task_id": "ml_07",
+  "template_id": "ml",
+  "task_type": "ml",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "trees",
+    "response": "Volume",
+    "pred1": "Girth"
+  },
+  "n_changes": 3
+}

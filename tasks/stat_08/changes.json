@@ -1,0 +1,36 @@
+{
+  "task_id": "stat_08",
+  "template_id": "stat",
+  "params": {
+    "dataset": "iris",
+    "response": "Sepal.Length",
+    "pred1": "Petal.Length",
+    "pred2": "Petal.Width"
+  },
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "feedback": "This model omits an important predictor. Add 'Petal.Width' so the formula is Sepal.Length ~ Petal.Length + Petal.Width.",
+      "control_item": "Add predictor 'Petal.Width' to the model (formula Sepal.Length ~ Petal.Length + Petal.Width).",
+      "selected_text": "model <- lm(Sepal.Length ~ Petal.Length, data = d)"
+    },
+    {
+      "start_line": 4,
+      "end_line": 4,
+      "feedback": "Printing only coefficients is insufficient. Replace this with storing summary(model) in a variable named 'model_summary' and printing it.",
+      "control_item": "Store summary(model) in a variable 'model_summary' and print it (instead of only coefficients).",
+      "selected_text": "print(coef(model))"
+    },
+    {
+      "start_line": 4,
+      "end_line": 4,
+      "feedback": "Also extract the adjusted R-squared and store it in a variable named 'adj_r2'.",
+      "control_item": "Store the model's adjusted R-squared in a variable named 'adj_r2'.",
+      "selected_text": "print(coef(model))"
+    }
+  ]
+}

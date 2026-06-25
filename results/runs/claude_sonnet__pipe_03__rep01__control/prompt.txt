@@ -1,0 +1,24 @@
+You are an expert R programmer. You are given an R script that is flawed or incomplete, followed by requested changes.
+
+Return a COMPLETE, corrected R script that:
+- runs non-interactively with Rscript
+- uses base R only: no library() or require() calls, and no external packages (no ggplot2, dplyr, tidyverse, data.table, caret, etc.)
+- preserves the variable names referenced in the requests
+- Save the resulting plot to a file named 'plot.png' in the current working directory (e.g., png('plot.png'); ...; dev.off()).
+
+Respond with ONLY the R code in a single ```r code block, and nothing else.
+
+--- Current script (seed.R) ---
+# Summaries and EDA for mtcars
+d <- mtcars
+col_mean <- mean(d$mpg)
+print(col_mean)
+# TODO: add a visualization
+
+--- Requested changes ---
+Please make the following changes to the script:
+
+1. Make 'col_mean' the mean of column 'mpg' ignoring missing values (na.rm).
+2. Store the NA-aware standard deviation of 'mpg' in 'col_sd'.
+3. Create a base-R histogram of d$mpg and save it to plot.png.
+
