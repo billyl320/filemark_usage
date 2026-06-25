@@ -1,0 +1,14 @@
+{
+  "task_id": "stat_glmfamily_01",
+  "template_id": "stat_glmfamily",
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "mtcars",
+    "response": "am",
+    "binexpr": "d$am",
+    "pred1": "hp"
+  },
+  "n_changes": 1
+}

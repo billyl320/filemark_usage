@@ -1,0 +1,13 @@
+{
+  "task_id": "stat_summary_05",
+  "template_id": "stat_summary",
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "cars",
+    "response": "dist",
+    "pred1": "speed"
+  },
+  "n_changes": 1
+}

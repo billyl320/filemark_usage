@@ -1,0 +1,13 @@
+{
+  "task_id": "ml_rmse_04",
+  "template_id": "ml_rmse",
+  "task_type": "ml",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "cars",
+    "response": "dist",
+    "pred1": "speed"
+  },
+  "n_changes": 1
+}

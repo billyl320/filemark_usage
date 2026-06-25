@@ -1,0 +1,22 @@
+{
+  "task_id": "stat_glmfamily_02",
+  "template_id": "stat_glmfamily",
+  "params": {
+    "dataset": "mtcars",
+    "response": "vs",
+    "binexpr": "d$vs",
+    "pred1": "wt"
+  },
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 4,
+      "end_line": 4,
+      "feedback": "The outcome is binary (0/1), so family = gaussian is wrong. Use family = binomial for logistic regression.",
+      "control_item": "Change the GLM family from gaussian to binomial because the outcome is binary.",
+      "selected_text": "model <- glm(vs ~ wt, data = d, family = gaussian)"
+    }
+  ]
+}

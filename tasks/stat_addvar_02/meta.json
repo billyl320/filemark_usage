@@ -1,0 +1,14 @@
+{
+  "task_id": "stat_addvar_02",
+  "template_id": "stat_addvar",
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "mtcars",
+    "response": "mpg",
+    "pred1": "disp",
+    "pred2": "hp"
+  },
+  "n_changes": 1
+}

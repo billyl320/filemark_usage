@@ -1,0 +1,22 @@
+{
+  "task_id": "stat_addvar_03",
+  "template_id": "stat_addvar",
+  "params": {
+    "dataset": "trees",
+    "response": "Volume",
+    "pred1": "Girth",
+    "pred2": "Height"
+  },
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "feedback": "The model omits an important predictor. Add 'Height' so the formula is Volume ~ Girth + Height.",
+      "control_item": "Add the predictor 'Height' to the linear model (response Volume, predictors Girth and Height).",
+      "selected_text": "model <- lm(Volume ~ Girth, data = d)"
+    }
+  ]
+}

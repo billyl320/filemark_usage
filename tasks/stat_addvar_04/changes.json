@@ -1,0 +1,22 @@
+{
+  "task_id": "stat_addvar_04",
+  "template_id": "stat_addvar",
+  "params": {
+    "dataset": "airquality",
+    "response": "Ozone",
+    "pred1": "Wind",
+    "pred2": "Temp"
+  },
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "feedback": "The model omits an important predictor. Add 'Temp' so the formula is Ozone ~ Wind + Temp.",
+      "control_item": "Add the predictor 'Temp' to the linear model (response Ozone, predictors Wind and Temp).",
+      "selected_text": "model <- lm(Ozone ~ Wind, data = d)"
+    }
+  ]
+}

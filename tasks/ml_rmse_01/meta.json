@@ -1,0 +1,13 @@
+{
+  "task_id": "ml_rmse_01",
+  "template_id": "ml_rmse",
+  "task_type": "ml",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "mtcars",
+    "response": "mpg",
+    "pred1": "wt + hp"
+  },
+  "n_changes": 1
+}

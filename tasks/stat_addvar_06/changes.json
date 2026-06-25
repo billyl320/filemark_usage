@@ -1,0 +1,22 @@
+{
+  "task_id": "stat_addvar_06",
+  "template_id": "stat_addvar",
+  "params": {
+    "dataset": "attitude",
+    "response": "rating",
+    "pred1": "complaints",
+    "pred2": "learning"
+  },
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "feedback": "The model omits an important predictor. Add 'learning' so the formula is rating ~ complaints + learning.",
+      "control_item": "Add the predictor 'learning' to the linear model (response rating, predictors complaints and learning).",
+      "selected_text": "model <- lm(rating ~ complaints, data = d)"
+    }
+  ]
+}

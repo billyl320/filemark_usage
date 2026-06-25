@@ -1,0 +1,14 @@
+{
+  "task_id": "ml_acc_01",
+  "template_id": "ml_acc",
+  "task_type": "ml",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "mtcars",
+    "response": "am",
+    "binexpr": "d$am",
+    "pred1": "hp + wt"
+  },
+  "n_changes": 1
+}

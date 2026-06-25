@@ -1,0 +1,14 @@
+{
+  "task_id": "stat_addvar_04",
+  "template_id": "stat_addvar",
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "airquality",
+    "response": "Ozone",
+    "pred1": "Wind",
+    "pred2": "Temp"
+  },
+  "n_changes": 1
+}

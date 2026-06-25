@@ -1,0 +1,13 @@
+{
+  "task_id": "ml_rmse_03",
+  "template_id": "ml_rmse",
+  "task_type": "ml",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "airquality",
+    "response": "Temp",
+    "pred1": "Wind + Solar.R"
+  },
+  "n_changes": 1
+}

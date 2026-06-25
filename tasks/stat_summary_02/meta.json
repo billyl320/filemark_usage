@@ -1,0 +1,13 @@
+{
+  "task_id": "stat_summary_02",
+  "template_id": "stat_summary",
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "params": {
+    "dataset": "trees",
+    "response": "Volume",
+    "pred1": "Girth"
+  },
+  "n_changes": 1
+}

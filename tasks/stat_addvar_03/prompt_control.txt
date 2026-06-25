@@ -1,0 +1,3 @@
+Please make the following changes to the script:
+
+1. Add the predictor 'Height' to the linear model (response Volume, predictors Girth and Height).

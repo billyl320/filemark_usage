@@ -1,0 +1,22 @@
+{
+  "task_id": "stat_addvar_01",
+  "template_id": "stat_addvar",
+  "params": {
+    "dataset": "mtcars",
+    "response": "mpg",
+    "pred1": "wt",
+    "pred2": "hp"
+  },
+  "task_type": "stat",
+  "plotting": false,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "feedback": "The model omits an important predictor. Add 'hp' so the formula is mpg ~ wt + hp.",
+      "control_item": "Add the predictor 'hp' to the linear model (response mpg, predictors wt and hp).",
+      "selected_text": "model <- lm(mpg ~ wt, data = d)"
+    }
+  ]
+}

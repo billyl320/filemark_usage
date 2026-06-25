@@ -1,0 +1,22 @@
+{
+  "task_id": "ml_acc_01",
+  "template_id": "ml_acc",
+  "params": {
+    "dataset": "mtcars",
+    "response": "am",
+    "binexpr": "d$am",
+    "pred1": "hp + wt"
+  },
+  "task_type": "ml",
+  "plotting": false,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "feedback": "Compute predictive accuracy properly: with set.seed(1) make a 70/30 train/test split, fit on train, predict probabilities on test, threshold at 0.5, and store the test accuracy (in [0,1]) as 'test_acc'.",
+      "control_item": "Add a 70/30 train/test split (set.seed(1)), fit on train, predict on test, threshold at 0.5, and store the test accuracy as 'test_acc'.",
+      "selected_text": "# (no held-out accuracy computed)"
+    }
+  ]
+}
