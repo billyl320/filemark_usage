@@ -1,43 +1,85 @@
-run_id,model,provider,arm,task_id,template_id,task_type,rep,run_status,reason,n_pass,n_total,score,constraint_ok,constraint_reason,out_tokens,prompt_tokens,total_tokens,time_sec,call_ok
-qwen2_5_coder_14b__ml_02__rep01__control,qwen2.5-coder:14b,ollama,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,252,268,520,5.82,TRUE
-qwen2_5_coder_14b__ml_02__rep01__treatment,qwen2.5-coder:14b,ollama,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,265,422,687,4.23,TRUE
-qwen2_5_coder_14b__pipe_03__rep01__control,qwen2.5-coder:14b,ollama,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,86,288,374,1.45,TRUE
-qwen2_5_coder_14b__pipe_03__rep01__treatment,qwen2.5-coder:14b,ollama,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,97,440,537,1.68,TRUE
-qwen2_5_coder_14b__stat_07__rep01__control,qwen2.5-coder:14b,ollama,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,63,249,312,1.1,TRUE
-qwen2_5_coder_14b__stat_07__rep01__treatment,qwen2.5-coder:14b,ollama,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,59,372,431,1.06,TRUE
-qwen3_coder_30b__ml_02__rep01__control,qwen3-coder:30b,ollama,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,170,247,417,6.18,TRUE
-qwen3_coder_30b__ml_02__rep01__treatment,qwen3-coder:30b,ollama,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,176,404,580,1.45,TRUE
-qwen3_coder_30b__pipe_03__rep01__control,qwen3-coder:30b,ollama,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,104,267,371,0.91,TRUE
-qwen3_coder_30b__pipe_03__rep01__treatment,qwen3-coder:30b,ollama,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,99,422,521,0.92,TRUE
-qwen3_coder_30b__stat_07__rep01__control,qwen3-coder:30b,ollama,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,54,228,282,0.56,TRUE
-qwen3_coder_30b__stat_07__rep01__treatment,qwen3-coder:30b,ollama,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,54,354,408,0.56,TRUE
-llama3_1_latest__ml_02__rep01__control,llama3.1:latest,ollama,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,221,247,468,4.8,TRUE
-llama3_1_latest__ml_02__rep01__treatment,llama3.1:latest,ollama,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,195,400,595,1.77,TRUE
-llama3_1_latest__pipe_03__rep01__control,llama3.1:latest,ollama,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,171,269,440,1.59,TRUE
-llama3_1_latest__pipe_03__rep01__treatment,llama3.1:latest,ollama,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,152,420,572,1.44,TRUE
-llama3_1_latest__stat_07__rep01__control,llama3.1:latest,ollama,control,stat_07,stat,stat,1,error,execution error: subscript out of bounds,0,0,0,TRUE,base R only,128,230,358,1.22,TRUE
-llama3_1_latest__stat_07__rep01__treatment,llama3.1:latest,ollama,treatment,stat_07,stat,stat,1,runs_fail,adj_r2 value incorrect,5,6,0.8333,TRUE,base R only,122,352,474,1.19,TRUE
-gemma3_27b__ml_02__rep01__control,gemma3:27b,ollama,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,200,261,461,11.32,TRUE
-gemma3_27b__ml_02__rep01__treatment,gemma3:27b,ollama,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,288,431,719,8.48,TRUE
-gemma3_27b__pipe_03__rep01__control,gemma3:27b,ollama,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,101,286,387,3.12,TRUE
-gemma3_27b__pipe_03__rep01__treatment,gemma3:27b,ollama,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,101,456,557,3.17,TRUE
-gemma3_27b__stat_07__rep01__control,gemma3:27b,ollama,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,73,247,320,2.3,TRUE
-gemma3_27b__stat_07__rep01__treatment,gemma3:27b,ollama,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,73,389,462,2.37,TRUE
-gemma4_26b__ml_02__rep01__control,gemma4:26b,ollama,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,2400,266,2666,27.02,TRUE
-gemma4_26b__ml_02__rep01__treatment,gemma4:26b,ollama,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,3076,436,3512,28.27,TRUE
-gemma4_26b__pipe_03__rep01__control,gemma4:26b,ollama,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,1440,291,1731,12.83,TRUE
-gemma4_26b__pipe_03__rep01__treatment,gemma4:26b,ollama,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,2634,461,3095,24.04,TRUE
-gemma4_26b__stat_07__rep01__control,gemma4:26b,ollama,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,1184,252,1436,10.52,TRUE
-gemma4_26b__stat_07__rep01__treatment,gemma4:26b,ollama,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,1263,394,1657,11.29,TRUE
-claude_sonnet__ml_02__rep01__control,claude-sonnet,claude,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,154,2,156,3.97,TRUE
-claude_sonnet__ml_02__rep01__treatment,claude-sonnet,claude,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,158,2,160,3.37,TRUE
-claude_sonnet__pipe_03__rep01__control,claude-sonnet,claude,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,88,2,90,3.08,TRUE
-claude_sonnet__pipe_03__rep01__treatment,claude-sonnet,claude,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,111,2,113,3.1,TRUE
-claude_sonnet__stat_07__rep01__control,claude-sonnet,claude,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,72,2,74,2.52,TRUE
-claude_sonnet__stat_07__rep01__treatment,claude-sonnet,claude,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,72,2,74,2.4,TRUE
-claude_opus__ml_02__rep01__control,claude-opus,claude,control,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,236,2517,2753,3.96,TRUE
-claude_opus__ml_02__rep01__treatment,claude-opus,claude,treatment,ml_02,ml,ml,1,correct,ok,4,4,1,TRUE,base R only,288,2517,2805,4.56,TRUE
-claude_opus__pipe_03__rep01__control,claude-opus,claude,control,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,161,2517,2678,3.35,TRUE
-claude_opus__pipe_03__rep01__treatment,claude-opus,claude,treatment,pipe_03,pipe,pipeline,1,correct,ok,3,3,1,TRUE,base R only,180,2517,2697,3.45,TRUE
-claude_opus__stat_07__rep01__control,claude-opus,claude,control,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,93,2517,2610,3.44,TRUE
-claude_opus__stat_07__rep01__treatment,claude-opus,claude,treatment,stat_07,stat,stat,1,correct,ok,6,6,1,TRUE,base R only,93,2517,2610,3.28,TRUE
+"run_id","model","provider","arm","task_id","template_id","task_type","tier","output_mode","rep","run_status","reason","n_pass","n_total","score","constraint_ok","constraint_reason","out_tokens","prompt_tokens","total_tokens","time_sec","call_ok"
+"qwen2_5_coder_14b__t1_stat_01__rep01__control","qwen2.5-coder:14b","ollama","control","t1_stat_01","stat","stat","T1","full",1,"correct","ok",6,6,1,TRUE,"base R only",60,252,312,4.19,TRUE
+"qwen2_5_coder_14b__t1_stat_01__rep01__treatment","qwen2.5-coder:14b","ollama","treatment","t1_stat_01","stat","stat","T1","full",1,"correct","ok",6,6,1,TRUE,"base R only",60,377,437,1,TRUE
+"qwen2_5_coder_14b__t2_lib_01__rep01__control","qwen2.5-coder:14b","ollama","control","t2_lib_01","t2_lib","library","T2","full",1,"correct","ok",2,2,1,TRUE,"base R only",435,625,1060,6.25,TRUE
+"qwen2_5_coder_14b__t2_lib_01__rep01__treatment","qwen2.5-coder:14b","ollama","treatment","t2_lib_01","t2_lib","library","T2","full",1,"correct","ok",2,2,1,TRUE,"base R only",435,754,1189,6.21,TRUE
+"qwen2_5_coder_14b__t3_lib_01__rep01__control","qwen2.5-coder:14b","ollama","control","t3_lib_01","t3_lib","library","T3","full",1,"correct","ok",3,3,1,TRUE,"base R only",661,870,1531,9.49,TRUE
+"qwen2_5_coder_14b__t3_lib_01__rep01__treatment","qwen2.5-coder:14b","ollama","treatment","t3_lib_01","t3_lib","library","T3","full",1,"correct","ok",3,3,1,TRUE,"base R only",661,1056,1717,9.48,TRUE
+"qwen2_5_coder_14b__t4_lib_01__rep01__control","qwen2.5-coder:14b","ollama","control","t4_lib_01","t4_lib","library","T4","patch",1,"runs_fail","block 3 (analyze_block_3) incorrect",3,4,0.75,TRUE,"base R only",323,2118,2441,5.45,TRUE
+"qwen2_5_coder_14b__t4_lib_01__rep01__treatment","qwen2.5-coder:14b","ollama","treatment","t4_lib_01","t4_lib","library","T4","patch",1,"correct","ok",4,4,1,TRUE,"base R only",242,2356,2598,3.75,TRUE
+"qwen2_5_coder_14b__t5_lib_01__rep01__control","qwen2.5-coder:14b","ollama","control","t5_lib_01","t5_lib","library","T5","patch",1,"runs_fail","block 15 (analyze_block_15) incorrect; block 23 (analyze_block_23) incorrect; block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect",0,4,0,TRUE,"base R only",338,4096,4434,6.66,TRUE
+"qwen2_5_coder_14b__t5_lib_01__rep01__treatment","qwen2.5-coder:14b","ollama","treatment","t5_lib_01","t5_lib","library","T5","patch",1,"correct","ok",4,4,1,TRUE,"base R only",2800,4096,6896,43.16,TRUE
+"qwen2_5_coder_14b__t6_lib_01__rep01__control","qwen2.5-coder:14b","ollama","control","t6_lib_01","t6_lib","library","T6","patch",1,"runs_fail","block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect; block 71 (analyze_block_71) incorrect; block 79 (analyze_block_79) incorrect; block 87 (analyze_block_87) incorrect",0,5,0,TRUE,"base R only",1495,4096,5591,23.97,TRUE
+"qwen2_5_coder_14b__t6_lib_01__rep01__treatment","qwen2.5-coder:14b","ollama","treatment","t6_lib_01","t6_lib","library","T6","patch",1,"error","patch: patch contained no function definitions",0,0,0,NA,"patch failed",401,4096,4497,7.7,TRUE
+"qwen3_coder_30b__t1_stat_01__rep01__control","qwen3-coder:30b","ollama","control","t1_stat_01","stat","stat","T1","full",1,"correct","ok",6,6,1,TRUE,"base R only",55,231,286,5.25,TRUE
+"qwen3_coder_30b__t1_stat_01__rep01__treatment","qwen3-coder:30b","ollama","treatment","t1_stat_01","stat","stat","T1","full",1,"correct","ok",6,6,1,TRUE,"base R only",55,359,414,0.55,TRUE
+"qwen3_coder_30b__t2_lib_01__rep01__control","qwen3-coder:30b","ollama","control","t2_lib_01","t2_lib","library","T2","full",1,"correct","ok",2,2,1,TRUE,"base R only",435,604,1039,3.11,TRUE
+"qwen3_coder_30b__t2_lib_01__rep01__treatment","qwen3-coder:30b","ollama","treatment","t2_lib_01","t2_lib","library","T2","full",1,"correct","ok",2,2,1,TRUE,"base R only",435,735,1170,3.08,TRUE
+"qwen3_coder_30b__t3_lib_01__rep01__control","qwen3-coder:30b","ollama","control","t3_lib_01","t3_lib","library","T3","full",1,"correct","ok",3,3,1,TRUE,"base R only",682,849,1531,4.82,TRUE
+"qwen3_coder_30b__t3_lib_01__rep01__treatment","qwen3-coder:30b","ollama","treatment","t3_lib_01","t3_lib","library","T3","full",1,"correct","ok",3,3,1,TRUE,"base R only",662,1038,1700,4.67,TRUE
+"qwen3_coder_30b__t4_lib_01__rep01__control","qwen3-coder:30b","ollama","control","t4_lib_01","t4_lib","library","T4","patch",1,"runs_fail","block 7 (analyze_block_7) incorrect",3,4,0.75,TRUE,"base R only",581,2097,2678,4.79,TRUE
+"qwen3_coder_30b__t4_lib_01__rep01__treatment","qwen3-coder:30b","ollama","treatment","t4_lib_01","t4_lib","library","T4","patch",1,"correct","ok",4,4,1,TRUE,"base R only",323,2339,2662,2.49,TRUE
+qwen3_coder_30b__t5_lib_01__rep01__control,qwen3-coder:30b,ollama,control,t5_lib_01,t5_lib,library,T5,patch,1,error,patch: patch did not parse,0,0,0,,patch failed,8192,4096,12288,125.06,TRUE
+qwen3_coder_30b__t5_lib_01__rep01__treatment,qwen3-coder:30b,ollama,treatment,t5_lib_01,t5_lib,library,T5,patch,1,error,patch: patch did not parse,0,0,0,,patch failed,8192,4096,12288,70.03,TRUE
+qwen3_coder_30b__t6_lib_01__rep01__control,qwen3-coder:30b,ollama,control,t6_lib_01,t6_lib,library,T6,patch,1,error,patch: patch did not parse,0,0,0,,patch failed,8192,4096,12288,70.18,TRUE
+qwen3_coder_30b__t6_lib_01__rep01__treatment,qwen3-coder:30b,ollama,treatment,t6_lib_01,t6_lib,library,T6,patch,1,error,patch: patch did not parse,0,0,0,,patch failed,8192,4096,12288,70.25,TRUE
+llama3_1_latest__t1_stat_01__rep01__control,llama3.1:latest,ollama,control,t1_stat_01,stat,stat,T1,full,1,runs_fail,adj_r2 value incorrect,5,6,0.8333,TRUE,base R only,101,233,334,2.46,TRUE
+llama3_1_latest__t1_stat_01__rep01__treatment,llama3.1:latest,ollama,treatment,t1_stat_01,stat,stat,T1,full,1,runs_fail,adj_r2 value incorrect,5,6,0.8333,TRUE,base R only,73,357,430,0.71,TRUE
+llama3_1_latest__t2_lib_01__rep01__control,llama3.1:latest,ollama,control,t2_lib_01,t2_lib,library,T2,full,1,correct,ok,2,2,1,TRUE,base R only,398,602,1000,3.31,TRUE
+llama3_1_latest__t2_lib_01__rep01__treatment,llama3.1:latest,ollama,treatment,t2_lib_01,t2_lib,library,T2,full,1,correct,ok,2,2,1,TRUE,base R only,398,728,1126,3.26,TRUE
+llama3_1_latest__t3_lib_01__rep01__control,llama3.1:latest,ollama,control,t3_lib_01,t3_lib,library,T3,full,1,correct,ok,3,3,1,TRUE,base R only,615,847,1462,5.05,TRUE
+llama3_1_latest__t3_lib_01__rep01__treatment,llama3.1:latest,ollama,treatment,t3_lib_01,t3_lib,library,T3,full,1,correct,ok,3,3,1,TRUE,base R only,631,1029,1660,5.2,TRUE
+llama3_1_latest__t4_lib_01__rep01__control,llama3.1:latest,ollama,control,t4_lib_01,t4_lib,library,T4,patch,1,runs_fail,block 3 (analyze_block_3) incorrect; block 7 (analyze_block_7) incorrect,2,4,0.5,TRUE,base R only,240,2059,2299,2.41,TRUE
+llama3_1_latest__t4_lib_01__rep01__treatment,llama3.1:latest,ollama,treatment,t4_lib_01,t4_lib,library,T4,patch,1,correct,ok,4,4,1,TRUE,base R only,319,2288,2607,2.75,TRUE
+llama3_1_latest__t5_lib_01__rep01__control,llama3.1:latest,ollama,control,t5_lib_01,t5_lib,library,T5,patch,1,runs_fail,block 23 (analyze_block_23) incorrect; block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect,1,4,0.25,TRUE,base R only,306,4096,4402,3.5,TRUE
+llama3_1_latest__t5_lib_01__rep01__treatment,llama3.1:latest,ollama,treatment,t5_lib_01,t5_lib,library,T5,patch,1,error,patch: patch contained no function definitions,0,0,0,,patch failed,516,4096,4612,5.27,TRUE
+llama3_1_latest__t6_lib_01__rep01__control,llama3.1:latest,ollama,control,t6_lib_01,t6_lib,library,T6,patch,1,error,patch: patch contained no function definitions,0,0,0,,patch failed,927,4096,5023,8.53,TRUE
+llama3_1_latest__t6_lib_01__rep01__treatment,llama3.1:latest,ollama,treatment,t6_lib_01,t6_lib,library,T6,patch,1,correct,ok,5,5,1,TRUE,base R only,507,4096,4603,5.19,TRUE
+gemma3_27b__t1_stat_01__rep01__control,gemma3:27b,ollama,control,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,63,246,309,7.1,TRUE
+gemma3_27b__t1_stat_01__rep01__treatment,gemma3:27b,ollama,treatment,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,63,391,454,1.91,TRUE
+gemma3_27b__t2_lib_01__rep01__control,gemma3:27b,ollama,control,t2_lib_01,t2_lib,library,T2,full,1,correct,ok,2,2,1,TRUE,base R only,493,671,1164,13.32,TRUE
+gemma3_27b__t2_lib_01__rep01__treatment,gemma3:27b,ollama,treatment,t2_lib_01,t2_lib,library,T2,full,1,correct,ok,2,2,1,TRUE,base R only,493,824,1317,13.64,TRUE
+gemma3_27b__t3_lib_01__rep01__control,gemma3:27b,ollama,control,t3_lib_01,t3_lib,library,T3,full,1,correct,ok,3,3,1,TRUE,base R only,763,962,1725,20.72,TRUE
+gemma3_27b__t3_lib_01__rep01__treatment,gemma3:27b,ollama,treatment,t3_lib_01,t3_lib,library,T3,full,1,correct,ok,3,3,1,TRUE,base R only,763,1178,1941,20.76,TRUE
+gemma3_27b__t4_lib_01__rep01__control,gemma3:27b,ollama,control,t4_lib_01,t4_lib,library,T4,patch,1,runs_fail,block 15 (analyze_block_15) incorrect,3,4,0.75,TRUE,base R only,370,2412,2782,11.36,TRUE
+gemma3_27b__t4_lib_01__rep01__treatment,gemma3:27b,ollama,treatment,t4_lib_01,t4_lib,library,T4,patch,1,correct,ok,4,4,1,TRUE,base R only,370,2685,3055,11.49,TRUE
+gemma3_27b__t5_lib_01__rep01__control,gemma3:27b,ollama,control,t5_lib_01,t5_lib,library,T5,patch,1,runs_fail,block 15 (analyze_block_15) incorrect; block 23 (analyze_block_23) incorrect; block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect,0,4,0,TRUE,base R only,2739,4096,6835,75.35,TRUE
+gemma3_27b__t5_lib_01__rep01__treatment,gemma3:27b,ollama,treatment,t5_lib_01,t5_lib,library,T5,patch,1,error,patch: patch did not parse,0,0,0,,patch failed,2852,4096,6948,80.79,TRUE
+gemma3_27b__t6_lib_01__rep01__control,gemma3:27b,ollama,control,t6_lib_01,t6_lib,library,T6,patch,1,runs_fail,block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect; block 71 (analyze_block_71) incorrect; block 79 (analyze_block_79) incorrect; block 87 (analyze_block_87) incorrect,0,5,0,TRUE,base R only,4423,4096,8519,123.4,TRUE
+gemma3_27b__t6_lib_01__rep01__treatment,gemma3:27b,ollama,treatment,t6_lib_01,t6_lib,library,T6,patch,1,runs_fail,block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect; block 71 (analyze_block_71) incorrect; block 79 (analyze_block_79) incorrect; block 87 (analyze_block_87) incorrect,0,5,0,TRUE,base R only,2944,4096,7040,83.34,TRUE
+gemma4_26b__t1_stat_01__rep01__control,gemma4:26b,ollama,control,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,1328,251,1579,16.07,TRUE
+gemma4_26b__t1_stat_01__rep01__treatment,gemma4:26b,ollama,treatment,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,2121,396,2517,17.42,TRUE
+gemma4_26b__t2_lib_01__rep01__control,gemma4:26b,ollama,control,t2_lib_01,t2_lib,library,T2,full,1,correct,ok,2,2,1,TRUE,base R only,2613,676,3289,21.91,TRUE
+gemma4_26b__t2_lib_01__rep01__treatment,gemma4:26b,ollama,treatment,t2_lib_01,t2_lib,library,T2,full,1,correct,ok,2,2,1,TRUE,base R only,1891,829,2720,15.77,TRUE
+gemma4_26b__t3_lib_01__rep01__control,gemma4:26b,ollama,control,t3_lib_01,t3_lib,library,T3,full,1,error,execution error: attempt to use zero-length variable name,0,0,0,TRUE,base R only,8192,967,9159,77.58,TRUE
+gemma4_26b__t3_lib_01__rep01__treatment,gemma4:26b,ollama,treatment,t3_lib_01,t3_lib,library,T3,full,1,correct,ok,3,3,1,TRUE,base R only,2705,1183,3888,27.05,TRUE
+gemma4_26b__t4_lib_01__rep01__control,gemma4:26b,ollama,control,t4_lib_01,t4_lib,library,T4,patch,1,error,patch: patch contained no function definitions,0,0,0,,patch failed,8192,2417,10609,83.66,TRUE
+gemma4_26b__t4_lib_01__rep01__treatment,gemma4:26b,ollama,treatment,t4_lib_01,t4_lib,library,T4,patch,1,correct,ok,4,4,1,TRUE,base R only,8192,2690,10882,83.88,TRUE
+gemma4_26b__t5_lib_01__rep01__control,gemma4:26b,ollama,control,t5_lib_01,t5_lib,library,T5,patch,1,runs_fail,block 15 (analyze_block_15) incorrect; block 23 (analyze_block_23) incorrect; block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect,0,4,0,TRUE,base R only,583,4096,4679,7.32,TRUE
+gemma4_26b__t5_lib_01__rep01__treatment,gemma4:26b,ollama,treatment,t5_lib_01,t5_lib,library,T5,patch,1,runs_fail,block 15 (analyze_block_15) incorrect; block 23 (analyze_block_23) incorrect; block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect,0,4,0,TRUE,base R only,455,4096,4551,6,TRUE
+gemma4_26b__t6_lib_01__rep01__control,gemma4:26b,ollama,control,t6_lib_01,t6_lib,library,T6,patch,1,runs_fail,block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect; block 71 (analyze_block_71) incorrect; block 79 (analyze_block_79) incorrect; block 87 (analyze_block_87) incorrect,0,5,0,TRUE,base R only,664,4096,4760,8.2,TRUE
+gemma4_26b__t6_lib_01__rep01__treatment,gemma4:26b,ollama,treatment,t6_lib_01,t6_lib,library,T6,patch,1,error,patch: patch contained no function definitions,0,0,0,,patch failed,440,4096,4536,5.9,TRUE
+claude_sonnet__t1_stat_01__rep01__control,claude-sonnet,claude,control,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,71,2,73,4.07,TRUE
+claude_sonnet__t1_stat_01__rep01__treatment,claude-sonnet,claude,treatment,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,71,2,73,4.55,TRUE
+claude_sonnet__t2_lib_01__rep01__control,claude-sonnet,claude,control,t2_lib_01,t2_lib,library,T2,full,1,correct,ok,2,2,1,TRUE,base R only,534,2,536,6.6,TRUE
+claude_sonnet__t2_lib_01__rep01__treatment,claude-sonnet,claude,treatment,t2_lib_01,t2_lib,library,T2,full,1,correct,ok,2,2,1,TRUE,base R only,535,2,537,6.3,TRUE
+claude_sonnet__t3_lib_01__rep01__control,claude-sonnet,claude,control,t3_lib_01,t3_lib,library,T3,full,1,correct,ok,3,3,1,TRUE,base R only,820,2,822,9.01,TRUE
+claude_sonnet__t3_lib_01__rep01__treatment,claude-sonnet,claude,treatment,t3_lib_01,t3_lib,library,T3,full,1,correct,ok,3,3,1,TRUE,base R only,820,2,822,17.65,TRUE
+claude_sonnet__t4_lib_01__rep01__control,claude-sonnet,claude,control,t4_lib_01,t4_lib,library,T4,patch,1,correct,ok,4,4,1,TRUE,base R only,397,2,399,5.34,TRUE
+claude_sonnet__t4_lib_01__rep01__treatment,claude-sonnet,claude,treatment,t4_lib_01,t4_lib,library,T4,patch,1,correct,ok,4,4,1,TRUE,base R only,342,2,344,6.04,TRUE
+claude_sonnet__t5_lib_01__rep01__control,claude-sonnet,claude,control,t5_lib_01,t5_lib,library,T5,patch,1,correct,ok,4,4,1,TRUE,base R only,309,2,311,6.12,TRUE
+claude_sonnet__t5_lib_01__rep01__treatment,claude-sonnet,claude,treatment,t5_lib_01,t5_lib,library,T5,patch,1,correct,ok,4,4,1,TRUE,base R only,309,2,311,8.13,TRUE
+claude_sonnet__t6_lib_01__rep01__control,claude-sonnet,claude,control,t6_lib_01,t6_lib,library,T6,patch,1,correct,ok,5,5,1,TRUE,base R only,490,2,492,7.95,TRUE
+claude_sonnet__t6_lib_01__rep01__treatment,claude-sonnet,claude,treatment,t6_lib_01,t6_lib,library,T6,patch,1,correct,ok,5,5,1,TRUE,base R only,490,2,492,8.21,TRUE
+claude_opus__t1_stat_01__rep01__control,claude-opus,claude,control,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,172,2517,2689,5.23,TRUE
+claude_opus__t1_stat_01__rep01__treatment,claude-opus,claude,treatment,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,278,2517,2795,5.82,TRUE
+claude_opus__t2_lib_01__rep01__control,claude-opus,claude,control,t2_lib_01,t2_lib,library,T2,full,1,correct,ok,2,2,1,TRUE,base R only,718,2517,3235,9.92,TRUE
+claude_opus__t2_lib_01__rep01__treatment,claude-opus,claude,treatment,t2_lib_01,t2_lib,library,T2,full,1,correct,ok,2,2,1,TRUE,base R only,856,2517,3373,10.92,TRUE
+claude_opus__t3_lib_01__rep01__control,claude-opus,claude,control,t3_lib_01,t3_lib,library,T3,full,1,correct,ok,3,3,1,TRUE,base R only,1348,2517,3865,16.44,TRUE
+claude_opus__t3_lib_01__rep01__treatment,claude-opus,claude,treatment,t3_lib_01,t3_lib,library,T3,full,1,correct,ok,3,3,1,TRUE,base R only,1277,2517,3794,13.39,TRUE
+claude_opus__t4_lib_01__rep01__control,claude-opus,claude,control,t4_lib_01,t4_lib,library,T4,patch,1,correct,ok,4,4,1,TRUE,base R only,874,2517,3391,11.47,TRUE
+claude_opus__t4_lib_01__rep01__treatment,claude-opus,claude,treatment,t4_lib_01,t4_lib,library,T4,patch,1,correct,ok,4,4,1,TRUE,base R only,683,2517,3200,7.91,TRUE
+claude_opus__t5_lib_01__rep01__control,claude-opus,claude,control,t5_lib_01,t5_lib,library,T5,patch,1,correct,ok,4,4,1,TRUE,base R only,714,2517,3231,10.98,TRUE
+claude_opus__t5_lib_01__rep01__treatment,claude-opus,claude,treatment,t5_lib_01,t5_lib,library,T5,patch,1,correct,ok,4,4,1,TRUE,base R only,471,2517,2988,7.44,TRUE
+claude_opus__t6_lib_01__rep01__control,claude-opus,claude,control,t6_lib_01,t6_lib,library,T6,patch,1,correct,ok,5,5,1,TRUE,base R only,1257,2517,3774,13.24,TRUE
+claude_opus__t6_lib_01__rep01__treatment,claude-opus,claude,treatment,t6_lib_01,t6_lib,library,T6,patch,1,correct,ok,5,5,1,TRUE,base R only,682,2517,3199,9.42,TRUE

@@ -13,9 +13,26 @@
 }
 .fun_name <- function(e) as.character(e[[2]])
 
+# Parse R code, tolerating truncation: if the full text fails to parse (e.g. the
+# model's output was cut off mid-definition), drop trailing lines until the
+# remaining prefix parses, salvaging the complete definitions emitted before the cut.
+.parse_tolerant <- function(code_text) {
+  exprs <- tryCatch(parse(text = code_text, keep.source = TRUE), error = function(e) NULL)
+  if (!is.null(exprs)) return(exprs)
+  lines <- strsplit(code_text, "\n", fixed = TRUE)[[1]]
+  hi <- length(lines)
+  while (hi > 3) {
+    hi <- hi - 1L
+    exprs <- tryCatch(parse(text = paste(lines[1:hi], collapse = "\n"), keep.source = TRUE),
+                      error = function(e) NULL)
+    if (!is.null(exprs)) return(exprs)
+  }
+  NULL
+}
+
 # Extract named function definitions (name -> source text) from R code text.
 extract_functions <- function(code_text) {
-  exprs <- tryCatch(parse(text = code_text, keep.source = TRUE), error = function(e) NULL)
+  exprs <- .parse_tolerant(code_text)
   if (is.null(exprs)) return(NULL)
   out <- list()
   for (k in seq_along(exprs)) {
