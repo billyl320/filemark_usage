@@ -1,0 +1,17 @@
+# Predict mpg and evaluate on held-out data
+d <- mtcars
+
+set.seed(1)
+indices <- sample(nrow(d), size = 0.7 * nrow(d))
+train_data <- d[indices, ]
+test_data <- d[-indices, ]
+
+model <- lm(mpg ~ wt + hp, data = train_data)
+
+predictions <- predict(model, newdata = test_data)
+test_rmse <- sqrt(mean((predictions - test_data$mpg)^2))
+
+baseline_predictions <- mean(train_data$mpg)
+baseline_rmse <- sqrt(mean((baseline_predictions - test_data$mpg)^2))
+
+n_test <- nrow(test_data)

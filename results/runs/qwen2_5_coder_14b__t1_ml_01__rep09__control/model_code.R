@@ -1,0 +1,29 @@
+# Predict mpg and evaluate on held-out data
+set.seed(1)
+d <- mtcars
+
+# Split data into train and test sets
+train_indices <- sample(seq_len(nrow(d)), size = 0.7 * nrow(d))
+train_data <- d[train_indices, ]
+test_data <- d[-train_indices, ]
+
+# Fit model on training data
+model <- lm(mpg ~ wt + hp, data = train_data)
+
+# Predict on test data
+predictions <- predict(model, newdata = test_data)
+
+# Calculate test RMSE
+test_rmse <- sqrt(mean((test_data$mpg - predictions)^2))
+
+# Compute baseline test RMSE using the training mean of the response
+baseline_predictions <- mean(train_data$mpg)
+baseline_rmse <- sqrt(mean((test_data$mpg - baseline_predictions)^2))
+
+# Store the number of test observations
+n_test <- nrow(test_data)
+
+# Print results
+cat("Test RMSE:", test_rmse, "\n")
+cat("Baseline RMSE:", baseline_rmse, "\n")
+cat("Number of test observations:", n_test, "\n")

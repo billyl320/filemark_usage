@@ -88,66 +88,77 @@ append_row <- function(row) {
   cat(line, "\n", file = out_csv, append = TRUE, sep = "")
 }
 
+# ---- build ordered cell list ------------------------------------------------
+# order=model (default): model,task,rep,arm  -> model-major (avoids Ollama reloads; for LOCAL).
+# order=balanced: rep,task,arm,model -> early stopping still covers BOTH models &
+#   all tiers (for budget-limited CLAUDE batches).
+order_mode <- get_opt("--order", "model")
+model_idx <- seq_along(models)
+grid <- if (order_mode == "balanced") {
+  expand.grid(model_i = model_idx, arm = ARMS, tid = task_ids, rep = seq_len(reps),
+              KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
+} else {
+  expand.grid(arm = ARMS, rep = seq_len(reps), tid = task_ids, model_i = model_idx,
+              KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
+}
+# reorder columns by precedence (expand.grid varies first col fastest)
+grid <- if (order_mode == "balanced") grid[order(grid$rep, match(grid$tid, task_ids), match(grid$arm, ARMS), grid$model_i), ]
+        else                          grid[order(grid$model_i, match(grid$tid, task_ids), grid$rep, match(grid$arm, ARMS)), ]
+
 # ---- main loop --------------------------------------------------------------
-total <- 0L; skipped <- 0L; stop_all <- FALSE
-for (model in models) {
-  if (stop_all) break
-  for (tid in task_ids) {
-    if (stop_all) break
-    task_dir <- file.path("tasks", tid)
-    meta <- json_read_file(file.path(task_dir, "meta.json"))
-    for (rep in seq_len(reps)) {
-      if (stop_all) break
-      for (arm in ARMS) {
-        run_id <- sprintf("%s__%s__rep%02d__%s", sanitize(model$name), tid, rep, arm)
-        if (run_id %in% done_ids) { skipped <- skipped + 1L; next }
-        run_dir <- file.path(RUNS_DIR, run_id)
-        ts <- format(Sys.time(), "%Y-%m-%d %H:%M:%S%z")   # when this run was performed
+total <- 0L; skipped <- 0L
+for (ci in seq_len(nrow(grid))) {
+  model <- models[[grid$model_i[ci]]]; tid <- grid$tid[ci]
+  rep <- grid$rep[ci]; arm <- grid$arm[ci]
+  task_dir <- file.path("tasks", tid)
+  meta <- json_read_file(file.path(task_dir, "meta.json"))
 
-        cm <- tryCatch(call_model(model, task_dir, arm, rep, run_dir),
-                       error = function(e) list(ok = FALSE, rate_limited = FALSE, candidate = NA,
-                         prompt_tokens = NA, out_tokens = NA, total_tokens = NA, time_sec = NA))
+  run_id <- sprintf("%s__%s__rep%02d__%s", sanitize(model$name), tid, rep, arm)
+  if (run_id %in% done_ids) { skipped <- skipped + 1L; next }
+  run_dir <- file.path(RUNS_DIR, run_id)
+  ts <- format(Sys.time(), "%Y-%m-%d %H:%M:%S%z")   # when this run was performed
 
-        if (isTRUE(cm$rate_limited)) {
-          cat(sprintf("RATE LIMIT hit on %s (%s) — stopping this job cleanly (resumable).\n",
-                      model$name, run_id))
-          stop_all <- TRUE; break
-        }
+  cm <- tryCatch(call_model(model, task_dir, arm, rep, run_dir),
+                 error = function(e) list(ok = FALSE, rate_limited = FALSE, candidate = NA,
+                   prompt_tokens = NA, out_tokens = NA, total_tokens = NA, time_sec = NA))
 
-        patch_failed <- identical(cm$output_mode, "patch") && isFALSE(cm$patch_ok)
-        if (isTRUE(cm$ok) && file.exists(cm$candidate) && !patch_failed) {
-          cons <- check_constraints(cm$candidate)
-          st   <- score_run_status(cm$candidate, file.path(task_dir, "validate.R"))
-        } else if (patch_failed) {
-          cons <- list(ok = NA, reason = "patch failed")
-          st   <- list(run_status = "error", reason = paste("patch:", cm$patch_reason),
-                       n_pass = 0, n_total = 0, score = 0)
-        } else {
-          cons <- list(ok = NA, reason = "model call failed")
-          st   <- list(run_status = "error", reason = "model call failed",
-                       n_pass = 0, n_total = 0, score = 0)
-        }
+  if (isTRUE(cm$rate_limited)) {
+    cat(sprintf("RATE LIMIT hit on %s (%s) — stopping this job cleanly (resumable).\n",
+                model$name, run_id))
+    break
+  }
 
-        append_row(list(
-          run_id = run_id, timestamp = ts, model = model$name, provider = model$provider, arm = arm,
-          task_id = tid, template_id = meta$template_id, task_type = meta$task_type,
-          tier = meta$tier, output_mode = meta$output_mode,
-          rep = rep, run_status = st$run_status, reason = st$reason,
-          n_pass = st$n_pass, n_total = st$n_total, score = st$score,
-          constraint_ok = cons$ok, constraint_reason = cons$reason,
-          out_tokens = cm$out_tokens, prompt_tokens = cm$prompt_tokens,
-          total_tokens = cm$total_tokens, time_sec = round(cm$time_sec %||% NA, 2),
-          call_ok = cm$ok))
-        total <- total + 1L
-        cat(sprintf("[%4d] %-22s %-9s %-18s rep%02d -> %s (out %s tok)\n",
-                    total, model$name, arm, tid, rep, st$run_status,
-                    ifelse(is.na(cm$out_tokens), "?", cm$out_tokens)))
-        if (max_calls > 0 && total >= max_calls) {
-          cat(sprintf("Reached --max-calls=%d for this batch — stopping (resumable).\n", max_calls))
-          stop_all <- TRUE; break
-        }
-      }
-    }
+  patch_failed <- identical(cm$output_mode, "patch") && isFALSE(cm$patch_ok)
+  if (isTRUE(cm$ok) && file.exists(cm$candidate) && !patch_failed) {
+    cons <- check_constraints(cm$candidate)
+    st   <- score_run_status(cm$candidate, file.path(task_dir, "validate.R"))
+  } else if (patch_failed) {
+    cons <- list(ok = NA, reason = "patch failed")
+    st   <- list(run_status = "error", reason = paste("patch:", cm$patch_reason),
+                 n_pass = 0, n_total = 0, score = 0)
+  } else {
+    cons <- list(ok = NA, reason = "model call failed")
+    st   <- list(run_status = "error", reason = "model call failed",
+                 n_pass = 0, n_total = 0, score = 0)
+  }
+
+  append_row(list(
+    run_id = run_id, timestamp = ts, model = model$name, provider = model$provider, arm = arm,
+    task_id = tid, template_id = meta$template_id, task_type = meta$task_type,
+    tier = meta$tier, output_mode = meta$output_mode,
+    rep = rep, run_status = st$run_status, reason = st$reason,
+    n_pass = st$n_pass, n_total = st$n_total, score = st$score,
+    constraint_ok = cons$ok, constraint_reason = cons$reason,
+    out_tokens = cm$out_tokens, prompt_tokens = cm$prompt_tokens,
+    total_tokens = cm$total_tokens, time_sec = round(cm$time_sec %||% NA, 2),
+    call_ok = cm$ok))
+  total <- total + 1L
+  cat(sprintf("[%4d] %-22s %-9s %-18s rep%02d -> %s (out %s tok)\n",
+              total, model$name, arm, tid, rep, st$run_status,
+              ifelse(is.na(cm$out_tokens), "?", cm$out_tokens)))
+  if (max_calls > 0 && total >= max_calls) {
+    cat(sprintf("Reached --max-calls=%d for this batch — stopping (resumable).\n", max_calls))
+    break
   }
 }
 cat(sprintf("Done. New runs: %d, skipped (already present): %d\n", total, skipped))
