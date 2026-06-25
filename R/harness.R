@@ -101,9 +101,12 @@ grid <- if (order_mode == "balanced") {
   expand.grid(arm = ARMS, rep = seq_len(reps), tid = task_ids, model_i = model_idx,
               KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
 }
-# reorder columns by precedence (expand.grid varies first col fastest)
-grid <- if (order_mode == "balanced") grid[order(grid$rep, match(grid$tid, task_ids), match(grid$arm, ARMS), grid$model_i), ]
-        else                          grid[order(grid$model_i, match(grid$tid, task_ids), grid$rep, match(grid$arm, ARMS)), ]
+# reorder rows by precedence
+grid <- if (order_mode == "balanced") {
+  grid[order(grid$rep, match(grid$tid, task_ids), match(grid$arm, ARMS), grid$model_i), ]
+} else {
+  grid[order(grid$model_i, match(grid$tid, task_ids), grid$rep, match(grid$arm, ARMS)), ]
+}
 
 # ---- main loop --------------------------------------------------------------
 total <- 0L; skipped <- 0L
