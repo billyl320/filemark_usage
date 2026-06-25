@@ -69,35 +69,47 @@ call_ollama <- function(call_id, prompt, rep) {
             stdout = TRUE, stderr = FALSE),
     error = function(e) character(0))
   raw <- paste(raw, collapse = "\n")
-  if (!nzchar(raw)) return(list(ok = FALSE, text = "", prompt_tokens = NA, out_tokens = NA, raw = raw))
+  if (!nzchar(raw)) return(list(ok = FALSE, rate_limited = FALSE, text = "", prompt_tokens = NA, out_tokens = NA, raw = raw))
   parsed <- tryCatch(json_parse(raw), error = function(e) NULL)
   if (is.null(parsed) || is.null(parsed$response)) {
-    return(list(ok = FALSE, text = "", prompt_tokens = NA, out_tokens = NA, raw = raw))
+    return(list(ok = FALSE, rate_limited = FALSE, text = "", prompt_tokens = NA, out_tokens = NA, raw = raw))
   }
-  list(ok = TRUE, text = parsed$response,
+  list(ok = TRUE, rate_limited = FALSE, text = parsed$response,
        prompt_tokens = if (!is.null(parsed$prompt_eval_count)) parsed$prompt_eval_count else NA,
        out_tokens    = if (!is.null(parsed$eval_count)) parsed$eval_count else NA,
        raw = raw)
 }
 
-# Returns list(ok, text, prompt_tokens, out_tokens, raw)
+# Returns list(ok, rate_limited, text, prompt_tokens, out_tokens, raw)
+# out_tokens = generation tokens (cache-immune, comparable across providers).
+# prompt_tokens = true input incl. cache (input + cache_read + cache_creation).
 call_claude <- function(call_id, prompt) {
-  pf <- tempfile(fileext = ".txt"); on.exit(unlink(pf), add = TRUE)
+  pf <- tempfile(fileext = ".txt"); ef <- tempfile(fileext = ".err")
+  on.exit({ unlink(pf); unlink(ef) }, add = TRUE)
   writeLines(prompt, pf)
   raw <- tryCatch(
     system2("claude", c("-p", "--model", call_id, "--output-format", "json"),
-            stdin = pf, stdout = TRUE, stderr = TRUE),
+            stdin = pf, stdout = TRUE, stderr = ef),
     error = function(e) character(0))
   raw <- paste(raw, collapse = "\n")
-  if (!nzchar(raw)) return(list(ok = FALSE, text = "", prompt_tokens = NA, out_tokens = NA, raw = raw))
+  errtxt <- if (file.exists(ef)) paste(readLines(ef, warn = FALSE), collapse = "\n") else ""
+
+  limited <- grepl("rate limit|usage limit|usage cap|429|overloaded|quota|out of (credits|usage)|exceeded|too many requests|reached your",
+                   paste(raw, errtxt), ignore.case = TRUE)
+  if (limited) return(list(ok = FALSE, rate_limited = TRUE, text = "",
+                           prompt_tokens = NA, out_tokens = NA, raw = paste(raw, errtxt)))
+  if (!nzchar(raw)) return(list(ok = FALSE, rate_limited = FALSE, text = "",
+                                prompt_tokens = NA, out_tokens = NA, raw = paste(raw, errtxt)))
   parsed <- tryCatch(json_parse(raw), error = function(e) NULL)
-  if (is.null(parsed) || is.null(parsed$result)) {
-    return(list(ok = FALSE, text = "", prompt_tokens = NA, out_tokens = NA, raw = raw))
+  if (is.null(parsed) || is.null(parsed$result) || isTRUE(parsed$is_error)) {
+    return(list(ok = FALSE, rate_limited = FALSE, text = "",
+                prompt_tokens = NA, out_tokens = NA, raw = raw))
   }
-  usage <- parsed$usage
-  list(ok = TRUE, text = parsed$result,
-       prompt_tokens = if (!is.null(usage$input_tokens)) usage$input_tokens else NA,
-       out_tokens    = if (!is.null(usage$output_tokens)) usage$output_tokens else NA,
+  u <- parsed$usage
+  inp <- sum(c(u$input_tokens, u$cache_read_input_tokens, u$cache_creation_input_tokens), na.rm = TRUE)
+  list(ok = TRUE, rate_limited = FALSE, text = parsed$result,
+       prompt_tokens = if (inp > 0) inp else NA,
+       out_tokens    = if (!is.null(u$output_tokens)) u$output_tokens else NA,
        raw = raw)
 }
 
@@ -136,7 +148,8 @@ call_model <- function(model, task_dir, arm, rep, run_dir) {
     writeLines(code, file.path(run_dir, "candidate.R"))
   }
 
-  list(ok = resp$ok, candidate = file.path(run_dir, "candidate.R"),
+  list(ok = resp$ok, rate_limited = isTRUE(resp$rate_limited),
+       candidate = file.path(run_dir, "candidate.R"),
        output_mode = omode, patch_ok = patch_ok, patch_reason = patch_reason,
        prompt_tokens = resp$prompt_tokens, out_tokens = resp$out_tokens,
        total_tokens = sum(c(resp$prompt_tokens, resp$out_tokens), na.rm = TRUE),

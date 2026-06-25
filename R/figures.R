@@ -5,7 +5,7 @@ setwd(normalizePath("."))
 source("R/json_min.R"); source("R/config.R"); source("R/analysis_common.R")
 
 args <- commandArgs(trailingOnly = TRUE)
-results_path <- if (length(args) >= 1) args[1] else RESULTS_CSV
+results_path <- if (length(args) >= 1) args[1] else NULL
 plotdir <- "results/plots"
 dir.create(plotdir, showWarnings = FALSE, recursive = TRUE)
 

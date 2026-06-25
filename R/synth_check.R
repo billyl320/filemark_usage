@@ -40,8 +40,9 @@ for (mm in models) for (tk in tasks) for (rp in reps) for (aa in ARMS) {
   if (status == "error") score <- 0
   npass <- round(score * 5); ntot <- 5
   tok <- round(rnorm(1, mean = 400 + (if (aa == "treatment") 120 else 0), sd = 80))  # FileMark costs more
+  ts <- format(Sys.time() - runif(1, 0, 5 * 86400), "%Y-%m-%d %H:%M:%S%z")
   rows[[length(rows) + 1L]] <- data.frame(
-    run_id = paste(mm, tk, rp, aa, sep = "_"), model = mm, provider = provider[mm],
+    run_id = paste(mm, tk, rp, aa, sep = "_"), timestamp = ts, model = mm, provider = provider[mm],
     arm = aa, task_id = tk, template_id = sub("_task.*$", "_lib", tk), task_type = ttype[tk],
     tier = tt, rep = rp, run_status = status, reason = "synthetic",
     n_pass = npass, n_total = ntot, score = round(score, 4),

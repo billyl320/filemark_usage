@@ -1,8 +1,17 @@
 # analysis_common.R — shared loaders/derivations for power, analysis, figures.
 # Base R only.
 
-load_results <- function(path = "results/results.csv") {
-  d <- read.csv(path, stringsAsFactors = FALSE)
+load_results <- function(path = NULL) {
+  # explicit path if it exists; otherwise auto-discover (parallel local+claude CSVs)
+  files <- if (!is.null(path) && nzchar(path) && file.exists(path)) path
+           else Filter(file.exists, c("results/results_local.csv",
+                                      "results/results_claude.csv", "results/results.csv"))
+  if (!length(files)) stop("load_results: no results CSV found")
+  dl <- lapply(files, function(f) read.csv(f, stringsAsFactors = FALSE))
+  # robust rbind: align on the union of columns (tolerate schema drift across files)
+  allcols <- Reduce(union, lapply(dl, names))
+  dl <- lapply(dl, function(x) { x[setdiff(allcols, names(x))] <- NA; x[allcols] })
+  d <- do.call(rbind, dl)
   # derived outcomes
   d$correct       <- as.integer(d$run_status == "correct")
   d$runs          <- as.integer(d$run_status != "error")

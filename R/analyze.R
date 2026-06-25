@@ -6,7 +6,7 @@ setwd(normalizePath("."))
 source("R/json_min.R"); source("R/config.R"); source("R/analysis_common.R")
 
 args <- commandArgs(trailingOnly = TRUE)
-results_path <- if (length(args) >= 1) args[1] else RESULTS_CSV
+results_path <- if (length(args) >= 1) args[1] else NULL
 
 d  <- load_results(results_path)
 pr <- make_pairs(d)
@@ -133,5 +133,28 @@ l <- tryCatch(aov(total_tokens ~ arm * model, data = d[is.finite(d$total_tokens)
 if (inherits(l, "aov")) print(summary(l)) else cat("aov failed:", conditionMessage(l), "\n")
 sink()
 
-cat("Analysis complete. Wrote results/stats_*.csv and results/stats_models.txt\n")
+# ---------------------------------------------------------------------------
+# 6. Experiment run dates (for reporting when the experiments were performed)
+# ---------------------------------------------------------------------------
+if (!is.null(d$timestamp) && any(nzchar(d$timestamp))) {
+  ts <- as.POSIXct(d$timestamp, format = "%Y-%m-%d %H:%M:%S", tz = "")
+  ts <- ts[!is.na(ts)]
+  if (length(ts)) {
+    day <- as.Date(ts)
+    per_day <- as.data.frame(table(date = day), stringsAsFactors = FALSE)
+    names(per_day) <- c("date", "n_runs")
+    write.csv(per_day, "results/run_dates.csv", row.names = FALSE)
+    rd <- c("Experiment run window",
+            sprintf("  first run: %s", format(min(ts))),
+            sprintf("  last run : %s", format(max(ts))),
+            sprintf("  distinct days: %d  | total timestamped runs: %d",
+                    length(unique(day)), length(ts)),
+            "", "Runs per day:",
+            apply(per_day, 1, function(r) sprintf("  %s : %s", r[1], r[2])))
+    writeLines(rd, "results/run_dates.txt")
+    cat(paste(rd, collapse = "\n"), "\n")
+  }
+}
+
+cat("Analysis complete. Wrote results/stats_*.csv, run_dates.*, and results/stats_models.txt\n")
 print(corr)

@@ -7,7 +7,7 @@ setwd(normalizePath("."))
 source("R/json_min.R"); source("R/config.R"); source("R/analysis_common.R")
 
 args <- commandArgs(trailingOnly = TRUE)
-results_path <- if (length(args) >= 1) args[1] else RESULTS_CSV
+results_path <- if (length(args) >= 1) args[1] else NULL
 target_ref   <- 100   # user's prior expectation, for reference
 
 d <- load_results(results_path)

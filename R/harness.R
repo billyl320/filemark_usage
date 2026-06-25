@@ -31,6 +31,9 @@ if (!mode_pilot && !mode_full) stop("specify --pilot or --full")
 
 target_n <- as.numeric(get_opt("--target", "100"))
 pilot_tasks_n <- as.numeric(get_opt("--pilot-tasks", "1"))  # tasks PER TIER in pilot
+reps_opt  <- get_opt("--reps")            # force exact reps (overrides --target)
+out_csv   <- get_opt("--out", RESULTS_CSV) # separate CSVs for parallel local/claude jobs
+max_calls <- as.numeric(get_opt("--max-calls", "0"))  # 0 = unlimited; else stop after N new runs (batching)
 
 # ---- model / task selection -------------------------------------------------
 models <- MODELS
@@ -54,22 +57,24 @@ if (mode_pilot) {
   task_ids <- picked
   reps <- 1L
 } else {
-  reps <- max(1L, ceiling(target_n / length(task_ids)))
+  reps <- if (!is.null(reps_opt)) as.integer(reps_opt) else max(1L, ceiling(target_n / length(task_ids)))
 }
 cat(sprintf("Mode: %s | models: %d | tasks: %d | reps: %d | runs to consider: %d\n",
             if (mode_pilot) "pilot" else "full", length(models), length(task_ids),
             reps, length(models) * length(task_ids) * reps * length(ARMS)))
 
-# ---- results.csv (create header if missing) --------------------------------
+# ---- results CSV (create header if missing) --------------------------------
 dir.create(RUNS_DIR, showWarnings = FALSE, recursive = TRUE)
-if (!file.exists(RESULTS_CSV)) {
-  writeLines(paste(RESULT_COLS, collapse = ","), RESULTS_CSV)
+if (!file.exists(out_csv)) {
+  writeLines(paste(RESULT_COLS, collapse = ","), out_csv)
 }
 done_ids <- character(0)
-if (file.exists(RESULTS_CSV)) {
-  prev <- tryCatch(read.csv(RESULTS_CSV, stringsAsFactors = FALSE), error = function(e) NULL)
+if (file.exists(out_csv)) {
+  prev <- tryCatch(read.csv(out_csv, stringsAsFactors = FALSE), error = function(e) NULL)
   if (!is.null(prev) && nrow(prev)) done_ids <- prev$run_id
 }
+cat(sprintf("Output: %s | reps: %d | max-calls: %s\n", out_csv, reps,
+            if (max_calls > 0) max_calls else "unlimited"))
 
 sanitize <- function(s) gsub("[^A-Za-z0-9]+", "_", s)
 
@@ -80,25 +85,34 @@ append_row <- function(row) {
     if (grepl("[,\"\n]", v)) v <- paste0("\"", gsub("\"", "\"\"", v), "\"")
     v
   }, character(1)), collapse = ",")
-  cat(line, "\n", file = RESULTS_CSV, append = TRUE, sep = "")
+  cat(line, "\n", file = out_csv, append = TRUE, sep = "")
 }
 
 # ---- main loop --------------------------------------------------------------
-meta_by_id <- setNames(manifest, task_ids[match(vapply(manifest, function(m) m$task_id, character(1)), task_ids)])
-total <- 0L; skipped <- 0L
+total <- 0L; skipped <- 0L; stop_all <- FALSE
 for (model in models) {
+  if (stop_all) break
   for (tid in task_ids) {
+    if (stop_all) break
     task_dir <- file.path("tasks", tid)
     meta <- json_read_file(file.path(task_dir, "meta.json"))
     for (rep in seq_len(reps)) {
+      if (stop_all) break
       for (arm in ARMS) {
         run_id <- sprintf("%s__%s__rep%02d__%s", sanitize(model$name), tid, rep, arm)
         if (run_id %in% done_ids) { skipped <- skipped + 1L; next }
         run_dir <- file.path(RUNS_DIR, run_id)
+        ts <- format(Sys.time(), "%Y-%m-%d %H:%M:%S%z")   # when this run was performed
 
         cm <- tryCatch(call_model(model, task_dir, arm, rep, run_dir),
-                       error = function(e) list(ok = FALSE, candidate = NA,
+                       error = function(e) list(ok = FALSE, rate_limited = FALSE, candidate = NA,
                          prompt_tokens = NA, out_tokens = NA, total_tokens = NA, time_sec = NA))
+
+        if (isTRUE(cm$rate_limited)) {
+          cat(sprintf("RATE LIMIT hit on %s (%s) — stopping this job cleanly (resumable).\n",
+                      model$name, run_id))
+          stop_all <- TRUE; break
+        }
 
         patch_failed <- identical(cm$output_mode, "patch") && isFALSE(cm$patch_ok)
         if (isTRUE(cm$ok) && file.exists(cm$candidate) && !patch_failed) {
@@ -115,7 +129,7 @@ for (model in models) {
         }
 
         append_row(list(
-          run_id = run_id, model = model$name, provider = model$provider, arm = arm,
+          run_id = run_id, timestamp = ts, model = model$name, provider = model$provider, arm = arm,
           task_id = tid, template_id = meta$template_id, task_type = meta$task_type,
           tier = meta$tier, output_mode = meta$output_mode,
           rep = rep, run_status = st$run_status, reason = st$reason,
@@ -125,9 +139,13 @@ for (model in models) {
           total_tokens = cm$total_tokens, time_sec = round(cm$time_sec %||% NA, 2),
           call_ok = cm$ok))
         total <- total + 1L
-        cat(sprintf("[%4d] %-22s %-9s %-18s rep%02d -> %s (%s tok)\n",
+        cat(sprintf("[%4d] %-22s %-9s %-18s rep%02d -> %s (out %s tok)\n",
                     total, model$name, arm, tid, rep, st$run_status,
-                    ifelse(is.na(cm$total_tokens), "?", cm$total_tokens)))
+                    ifelse(is.na(cm$out_tokens), "?", cm$out_tokens)))
+        if (max_calls > 0 && total >= max_calls) {
+          cat(sprintf("Reached --max-calls=%d for this batch — stopping (resumable).\n", max_calls))
+          stop_all <- TRUE; break
+        }
       }
     }
   }
