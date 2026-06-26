@@ -1,0 +1,345 @@
+# ---- functions ----
+
+make_data <- function() {
+    n <- 100
+    d <- data.frame(
+        x1 = rnorm(n),
+        x2 = runif(n, min = 0, max = 10),
+        x3 = rnorm(n, mean = 5, sd = 2)
+    )
+    # Introduce some NA values in x3 for demonstration
+    d$x3[sample(1:n, size = 10)] <- NA
+    return(d)
+}
+
+analyze_block_1 <- function(d) {
+    mu <- mean(d$x1)
+    sigma <- sd(d$x1)
+    return(list(mu = mu, sigma = sigma))
+}
+
+analyze_block_2 <- function(d) {
+    median_val <- median(d$x2)
+    range_val <- max(d$x2) - min(d$x2)
+    return(list(median = median_val, range = range_val))
+}
+
+analyze_block_3 <- function(d) {
+    quantiles <- quantile(d$x1, probs = c(0.25, 0.5, 0.75))
+    return(list(q1 = quantiles[1], q2 = quantiles[2], q3 = quantiles[3]))
+}
+
+analyze_block_4 <- function(d) {
+    skewness_val <- skewness(d$x1)
+    kurtosis_val <- kurtosis(d$x1)
+    return(list(skewness = skewness_val, kurtosis = kurtosis_val))
+}
+
+analyze_block_5 <- function(d) {
+    mu <- mean(d$x3, na.rm = TRUE)
+    sigma <- sd(d$x3, na.rm = TRUE)
+    return(list(mu = mu, sigma = sigma))
+}
+
+analyze_block_6 <- function(d) {
+    var_x1 <- var(d$x1)
+    var_x2 <- var(d$x2)
+    return(list(var_x1 = var_x1, var_x2 = var_x2))
+}
+
+analyze_block_7 <- function(d) {
+    cov_xy <- cov(d$x1, d$x2)
+    cor_xy <- cor(d$x1, d$x2)
+    return(list(covariance = cov_xy, correlation = cor_xy))
+}
+
+analyze_block_8 <- function(d) {
+    summary_stats <- summary(d$x1)
+    return(summary_stats)
+}
+
+analyze_block_9 <- function(d) {
+    trimmed_mean_val <- mean(d$x1, trim = 0.1)
+    return(list(trimmed_mean = trimmed_mean_val))
+}
+
+analyze_block_10 <- function(d) {
+    mad_val <- mad(d$x1)
+    return(list(mad = mad_val))
+}
+
+analyze_block_11 <- function(d) {
+    iqr_val <- IQR(d$x1)
+    return(list(iqr = iqr_val))
+}
+
+analyze_block_12 <- function(d) {
+    cv <- sd(d$x1) / mean(d$x1)
+    return(list(cv = cv))
+}
+
+analyze_block_13 <- function(d) {
+    range_x1 <- max(d$x1) - min(d$x1)
+    return(list(range_x1 = range_x1))
+}
+
+analyze_block_14 <- function(d) {
+    trimmed_mean_val <- mean(d$x2, trim = 0.1)
+    return(list(trimmed_mean = trimmed_mean_val))
+}
+
+analyze_block_15 <- function(d) {
+    mad_val <- mad(d$x2)
+    return(list(mad = mad_val))
+}
+
+analyze_block_16 <- function(d) {
+    iqr_val <- IQR(d$x2)
+    return(list(iqr = iqr_val))
+}
+
+analyze_block_17 <- function(d) {
+    cv <- sd(d$x2) / mean(d$x2)
+    return(list(cv = cv))
+}
+
+analyze_block_18 <- function(d) {
+    range_x2 <- max(d$x2) - min(d$x2)
+    return(list(range_x2 = range_x2))
+}
+
+analyze_block_19 <- function(d) {
+    mu <- mean(d$x3, na.rm = TRUE)
+    sigma <- sd(d$x3, na.rm = TRUE)
+    return(list(mu = mu, sigma = sigma))
+}
+
+analyze_block_20 <- function(d) {
+    var_x3 <- var(d$x3, na.rm = TRUE)
+    return(list(var_x3 = var_x3))
+}
+
+analyze_block_21 <- function(d) {
+    summary_stats <- summary(d$x3)
+    return(summary_stats)
+}
+
+analyze_block_22 <- function(d) {
+    trimmed_mean_val <- mean(d$x3, trim = 0.1, na.rm = TRUE)
+    return(list(trimmed_mean = trimmed_mean_val))
+}
+
+analyze_block_23 <- function(d) {
+    mad_val <- mad(d$x3, na.rm = TRUE)
+    return(list(mad = mad_val))
+}
+
+analyze_block_24 <- function(d) {
+    iqr_val <- IQR(d$x3, na.rm = TRUE)
+    return(list(iqr = iqr_val))
+}
+
+analyze_block_25 <- function(d) {
+    mu <- mean(d$x3, na.rm = TRUE)
+    sigma <- sd(d$x3, na.rm = TRUE)
+    return(list(mu = mu, sigma = sigma))
+}
+
+analyze_block_26 <- function(d) {
+    summary_stats <- summary(d$x3)
+    return(summary_stats)
+}
+
+analyze_block_27 <- function(d) {
+    trimmed_mean_val <- mean(d$x3, trim = 0.1, na.rm = TRUE)
+    return(list(trimmed_mean = trimmed_mean_val))
+}
+
+analyze_block_28 <- function(d) {
+    mad_val <- mad(d$x3, na.rm = TRUE)
+    return(list(mad = mad_val))
+}
+
+analyze_block_29 <- function(d) {
+    iqr_val <- IQR(d$x3, na.rm = TRUE)
+    return(list(iqr = iqr_val))
+}
+
+analyze_block_30 <- function(d) {
+    mu <- mean(d$x3, na.rm = TRUE)
+    sigma <- sd(d$x3, na.rm = TRUE)
+    return(list(mu = mu, sigma = sigma))
+}
+
+analyze_block_31 <- function(d) {
+    summary_stats <- summary(d$x3)
+    return(summary_stats)
+}
+
+analyze_block_32 <- function(d) {
+    trimmed_mean_val <- mean(d$x3, trim = 0.1, na.rm = TRUE)
+    return(list(trimmed_mean = trimmed_mean_val))
+}
+
+analyze_block_33 <- function(d) {
+    mad_val <- mad(d$x3, na.rm = TRUE)
+    return(list(mad = mad_val))
+}
+
+analyze_block_34 <- function(d) {
+    iqr_val <- IQR(d$x3, na.rm = TRUE)
+    return(list(iqr = iqr_val))
+}
+
+analyze_block_35 <- function(d) {
+    mu <- mean(d$x3, na.rm = TRUE)
+    sigma <- sd(d$x3, na.rm = TRUE)
+    return(list(mu = mu, sigma = sigma))
+}
+
+analyze_block_36 <- function(d) {
+    summary_stats <- summary(d$x3)
+    return(summary_stats)
+}
+
+analyze_block_37 <- function(d) {
+    trimmed_mean_val <- mean(d$x3, trim = 0.1, na.rm = TRUE)
+    return(list(trimmed_mean = trimmed_mean_val))
+}
+
+analyze_block_38 <- function(d) {
+    cnt <- sum(d$x1 > 1)
+    prop <- cnt / nrow(d)
+    return(list(count = cnt, proportion = prop))
+}
+
+analyze_block_39 <- function(d) {
+    m <- lm(y ~ x1 + x2, data = d)
+    summary(m)
+}
+
+analyze_block_40 <- function(d) {
+    mu <- mean(d$x3, na.rm = TRUE)
+    sigma <- sd(d$x3, na.rm = TRUE)
+    return(list(mu = mu, sigma = sigma))
+}
+
+analyze_block_41 <- function(d) {
+    summary_stats <- summary(d$x3)
+    return(summary_stats)
+}
+
+analyze_block_42 <- function(d) {
+    trimmed_mean_val <- mean(d$x3, trim = 0.1, na.rm = TRUE)
+    return(list(trimmed_mean = trimmed_mean_val))
+}
+
+analyze_block_43 <- function(d) {
+    cnt <- sum(d$x1 > 1)
+    prop <- cnt / nrow(d)
+    return(list(count = cnt, proportion = prop))
+}
+
+analyze_block_44 <- function(d) {
+    m <- lm(y ~ x1 + x2, data = d)
+    summary(m)
+}
+
+analyze_block_45 <- function(d) {
+    mu <- mean(d$x3, na.rm = TRUE)
+    sigma <- sd(d$x3, na.rm = TRUE)
+    return(list(mu = mu, sigma = sigma))
+}
+
+analyze_block_46 <- function(d) {
+    summary_stats <- summary(d$x3)
+    return(summary_stats)
+}
+
+analyze_block_47 <- function(d) {
+    trimmed_mean_val <- mean(d$x3, trim = 0.1, na.rm = TRUE)
+    return(list(trimmed_mean = trimmed_mean_val))
+}
+
+analyze_block_48 <- function(d) {
+    cnt <- sum(d$x1 > 1)
+    prop <- cnt / nrow(d)
+    return(list(count = cnt, proportion = prop))
+}
+
+analyze_block_49 <- function(d) {
+    m <- lm(y ~ x1 + x2, data = d)
+    summary(m)
+}
+
+analyze_block_50 <- function(d) {
+    mu <- mean(d$x3, na.rm = TRUE)
+    sigma <- sd(d$x3, na.rm = TRUE)
+    return(list(mu = mu, sigma = sigma))
+}
+
+# ---- driver ----
+
+set.seed(123)
+
+d <- make_data()
+
+res_list <- list(
+    analyze_block_1(d),
+    analyze_block_2(d),
+    analyze_block_3(d),
+    analyze_block_4(d),
+    analyze_block_5(d),
+    analyze_block_6(d),
+    analyze_block_7(d),
+    analyze_block_8(d),
+    analyze_block_9(d),
+    analyze_block_10(d),
+    analyze_block_11(d),
+    analyze_block_12(d),
+    analyze_block_13(d),
+    analyze_block_14(d),
+    analyze_block_15(d),
+    analyze_block_16(d),
+    analyze_block_17(d),
+    analyze_block_18(d),
+    analyze_block_19(d),
+    analyze_block_20(d),
+    analyze_block_21(d),
+    analyze_block_22(d),
+    analyze_block_23(d),
+    analyze_block_24(d),
+    analyze_block_25(d),
+    analyze_block_26(d),
+    analyze_block_27(d),
+    analyze_block_28(d),
+    analyze_block_29(d),
+    analyze_block_30(d),
+    analyze_block_31(d),
+    analyze_block_32(d),
+    analyze_block_33(d),
+    analyze_block_34(d),
+    analyze_block_35(d),
+    analyze_block_36(d),
+    analyze_block_37(d),
+    analyze_block_38(d),
+    analyze_block_39(d),
+    analyze_block_40(d),
+    analyze_block_41(d),
+    analyze_block_42(d),
+    analyze_block_43(d),
+    analyze_block_44(d),
+    analyze_block_45(d),
+    analyze_block_46(d),
+    analyze_block_47(d),
+    analyze_block_48(d),
+    analyze_block_49(d),
+    analyze_block_50(d)
+)
+
+# Print results
+for (i in seq_along(res_list)) {
+    cat("Block", i, ":\n")
+    print(res_list[[i]])
+    cat("\n")
+}

@@ -76,6 +76,19 @@ if (file.exists(out_csv)) {
 cat(sprintf("Output: %s | reps: %d | max-calls: %s\n", out_csv, reps,
             if (max_calls > 0) max_calls else "unlimited"))
 
+# ---- single-writer lock (prevents concurrent harnesses on the same CSV) -----
+lock <- paste0(out_csv, ".lock")
+if (file.exists(lock)) {
+  oldpid <- suppressWarnings(as.integer(readLines(lock, n = 1, warn = FALSE)))
+  if (!is.na(oldpid) && dir.exists(file.path("/proc", oldpid))) {
+    cat(sprintf("Another harness holds the lock for %s (PID %d) — exiting.\n", out_csv, oldpid))
+    quit(save = "no", status = 0)
+  }
+  cat("Stale lock found (previous PID gone) — taking over.\n")
+}
+writeLines(as.character(Sys.getpid()), lock)
+release_lock <- function() try(unlink(lock), silent = TRUE)
+
 sanitize <- function(s) gsub("[^A-Za-z0-9]+", "_", s)
 
 append_row <- function(row) {
@@ -164,4 +177,5 @@ for (ci in seq_len(nrow(grid))) {
     break
   }
 }
+release_lock()
 cat(sprintf("Done. New runs: %d, skipped (already present): %d\n", total, skipped))

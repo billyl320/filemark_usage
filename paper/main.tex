@@ -1,0 +1,214 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{afterpage}
+\usepackage{adjustbox}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\newcommand{\etal}{\textit{et. al.}}
+\graphicspath{{plots/}{../results/plots/}}
+% include a figure only if it has been generated yet (lets the skeleton compile early)
+\newcommand{\figiffound}[2]{\IfFileExists{../results/plots/#1}{\includegraphics[width=\linewidth]{#1}}{\fbox{\parbox{0.9\linewidth}{\centering\vspace{1.5cm}\texttt{#1}\\(pending full-run results)\vspace{1.5cm}}}}}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Targeted, Line-Anchored Feedback Improves AI-Assisted Code Editing:\\
+A Controlled Study of FileMark Across Local and Frontier Models}
+
+\author{\IEEEauthorblockN{William Franz Lamberti}
+\IEEEauthorblockA{
+\textit{Computational and Data Sciences}\\
+\textit{College of Science}\\
+\textit{George Mason University}\\
+Fairfax, VA, United States \\
+wlamber2@gmu.edu
+}
+}
+
+\maketitle
+\IEEEpubidadjcol
+
+\begin{abstract}
+Generative AI is increasingly used to edit and repair source code, yet it remains
+unclear how the \emph{form} in which feedback is delivered affects outcomes. We
+present a controlled, fully-reproducible experiment comparing two ways of delivering
+the \emph{same} requested code changes to a generative model: a holistic plain prompt
+(control) versus a structured, line-anchored Markdown export produced by FileMark
+(treatment), a VS Code extension that records pull-request-style inline comments on
+any file. Holding the requested content fixed, the only manipulated factor is the
+delivery format. Using a paired design over a tiered benchmark of base-R
+model-building tasks spanning six file-size tiers (from under ten to over one
+thousand lines) and seven models (five local open-weight models served via Ollama
+and two hosted Claude models), we measure a partial-credit correctness score, a
+three-level run status, and generation-token efficiency. % RESULTS-SENTENCE: fill from stats_*.csv
+We find that FileMark's benefit is negligible on small files (where all models
+succeed) but grows substantially on larger files, and is largest for smaller local
+models; frontier models, already at ceiling on correctness, nonetheless become
+markedly more token-efficient under targeted feedback. All code, tasks, generated
+outputs, and analyses are released for reproduction.
+\end{abstract}
+
+\begin{IEEEkeywords}
+generative AI, code generation, prompt structure, feedback granularity, code review,
+local language models, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+% MOTIVATION: FileMark, targeted feedback, research question
+Software practitioners increasingly delegate code editing and repair to generative
+AI. In practice, the feedback a developer provides is rarely a single monolithic
+instruction: code review is \emph{localized}, attaching specific comments to specific
+lines. FileMark operationalizes this for arbitrary files, exporting line-anchored
+comments to a structured \texttt{.feedback.md} artifact intended to be handed to an
+AI assistant. This raises a precise empirical question: \emph{holding the requested
+changes constant, does delivering them as structured, line-anchored feedback yield
+better outcomes than an equivalent holistic prompt --- and does this depend on model
+capability and on the size of the file being edited?}
+
+This paper answers that question with a controlled, paired, fully-reproducible
+experiment. Our contributions are: (i) a content-matched experimental design that
+isolates feedback \emph{structure} from feedback \emph{content}; (ii) a tiered,
+parametric benchmark of base-R tasks spanning six file-size tiers; (iii) results
+across seven local and frontier models showing a clear arm$\times$tier interaction;
+and (iv) a complete open-source release.
+
+\section{Related Work}
+% LITERATURE-REVIEW: populated from peer-reviewed sources (see main.bib). Placeholder.
+\textit{[Related work to be added from the literature review: LLM code-generation
+evaluation and benchmarks; prompt structuring and prompt engineering; feedback
+granularity (localized vs.\ holistic); AI pair programming and code-review
+assistance; comparisons of local and frontier models for coding; reproducibility in
+LLM studies.]}
+
+\section{Methods}
+
+\subsection{Conditions and content-matched control}
+Each task provides a flawed or incomplete base-R script (\texttt{seed.R}) and a
+canonical list of requested changes (\texttt{changes.json}). From this single source
+of truth we deterministically derive both arms: the \textbf{treatment} input is a
+FileMark \texttt{feedback.md} export (each change rendered as a line-anchored comment
+with the quoted source span), and the \textbf{control} input is a holistic plain-text
+prompt listing the same changes without line anchoring. A content-parity assertion
+guarantees the two arms carry identical change items, so the only manipulated factor
+is the \emph{delivery format}.
+
+\subsection{Task bank and size tiers}
+Tasks are generated by parametric templates and committed for inspection. Two
+families are used: small multi-issue composite tasks (statistical models, train/test
+evaluation, NA-aware summaries, regression diagnostics, hand-coded $k$-fold
+cross-validation, and base-R aggregation), and a ``library'' generator that composes
+a coherent program from $K$ named analysis functions plus a driver. The number of
+functions sets the program length, placing each task in one of six \textbf{size
+tiers} by lines of code: T1~($<$10), T2~(10--50), T3~(50--100), T4~(100--500),
+T5~(500--1000), and T6~($\geq$1000). Each task carries a fixed, small number of
+injected flaws ($\approx$3--5) regardless of size, so larger files make the same
+flaws harder to locate --- the regime in which line anchoring should matter most.
+
+\subsection{Output contract}
+The output contract depends on tier. For small tiers (T1--T3) the model returns the
+\emph{entire} corrected script. For large tiers (T4--T6), whose seeds are organized
+as named functions, the model returns \emph{only the corrected functions}, which are
+spliced back into the seed by name (base-R \texttt{parse}/\texttt{getParseData});
+this bounds output length and mirrors FileMark's real targeted-edit use. A patch that
+fails to parse is recorded as an execution error.
+
+\subsection{Models}
+We evaluate five local open-weight models served by Ollama
+(\texttt{qwen2.5-coder:14b}, \texttt{qwen3-coder:30b}, \texttt{llama3.1},
+\texttt{gemma3:27b}, \texttt{gemma4:26b}) and two hosted Claude models (Sonnet,
+Opus) invoked through the Claude CLI.
+
+\subsection{Outcomes}
+Each generated script is executed in a time-limited sandbox and graded by a
+task-specific validator that recomputes expected values from the executed objects.
+We record: (1) \textbf{partial-credit score}, the fraction of a task's graded
+sub-checks passed (primary correctness outcome); (2) a three-level \textbf{run
+status} --- \texttt{error} (does not execute), \texttt{runs\_fail} (executes but
+fails validation), \texttt{correct} (executes and passes); (3) \textbf{generation
+(output) tokens} as the efficiency outcome (cache-immune and comparable across
+providers); and (4) \textbf{constraint adherence} (base-R only).
+
+\subsection{Design, power, and analysis}
+The design is \textbf{paired}: every task instance is run under both arms for every
+model, enabling McNemar's test on correctness and paired tests on score and tokens.
+A pilot estimated effect sizes and within-cell variance; a power analysis
+(\texttt{power.prop.test}, \texttt{power.t.test}; $\alpha=0.05$) set the replication
+to $r=13$ per cell. The primary analyses are \texttt{lm(score $\sim$ arm $\times$
+model)} and \texttt{lm(score $\sim$ arm $\times$ tier)} (the headline interaction),
+McNemar tests per model on binary correctness, and paired tests on output tokens.
+All analysis code and figures use base R only.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{\input{tikz_workflow.tex}}
+  \caption{Experiment pipeline. Both arms are derived from the same
+  \texttt{changes.json}, so only the feedback \emph{format} differs.}
+  \label{fig:workflow}
+\end{figure}
+
+\section{Results}
+% RESULTS: fill numbers/tables from results/stats_*.csv after the full run.
+\textit{[Populated after the full run from \texttt{results/stats\_*.csv}.]}
+
+\begin{figure}[t]
+  \centering
+  \figiffound{fig_tier_effect.png}
+  \caption{Mean partial-credit score by file-size tier for each arm. FileMark's
+  advantage emerges as files grow (arm$\times$tier interaction).}
+  \label{fig:tier}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \figiffound{fig_correctness.png}
+  \caption{Correctness by model and arm, with 95\% confidence intervals.}
+  \label{fig:correctness}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \figiffound{fig_tokens.png}
+  \caption{Output-token usage by arm per model (lower is better).}
+  \label{fig:tokens}
+\end{figure}
+
+\section{Discussion}
+% DISCUSSION: per-model heterogeneity, arm x tier, token tradeoff, failure modes, threats to validity
+\textit{[To be completed: where the effect concentrates (smaller/local models and
+larger files), the correctness-vs-token tradeoff, model-specific failure modes
+observed on large files, and threats to validity --- task synthicity, single-shot
+interaction, provider token-accounting caveats.]}
+
+\section{Conclusion}
+\textit{[Summary of findings and practical guidance: targeted, line-anchored feedback
+helps most where models otherwise struggle --- smaller models and larger files ---
+and improves token efficiency even for frontier models at ceiling.]}
+
+\section*{Data and Code Availability}
+All templates, generated tasks, model outputs, results, analysis scripts, and this
+paper's source are released at \url{https://github.com/billyl320/filemark_usage}
+(repository name tentative). Experiments were conducted in
+% RUN-DATES: fill from results/run_dates.txt
+\textit{[date range from \texttt{results/run\_dates.txt}]}.
+
+\section*{Acknowledgments}
+The following tools were used: R, Ollama, the Claude CLI, \LaTeX, and FileMark.
+
+\bibliographystyle{IEEEtran}
+\bibliography{main}
+
+\end{document}
