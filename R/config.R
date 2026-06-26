@@ -27,6 +27,7 @@ OLLAMA_URL       <- "http://127.0.0.1:11434/api/generate"
 OLLAMA_TEMP      <- 0.4
 OLLAMA_NUM_PREDICT <- 8192  # cap generation length (bounds time; ample for patches/rewrites)
 GEN_TIMEOUT_S    <- 600    # per model call (large-tier prefills on big local models are slow)
+CLAUDE_TIMEOUT_S <- 300    # hard timeout for a single claude CLI call (prevents hangs)
 VALIDATE_TIMEOUT_S <- 30   # per candidate execution
 
 RESULTS_CSV  <- "results/results.csv"

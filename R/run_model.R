@@ -88,7 +88,8 @@ call_claude <- function(call_id, prompt) {
   on.exit({ unlink(pf); unlink(ef) }, add = TRUE)
   writeLines(prompt, pf)
   raw <- tryCatch(
-    system2("claude", c("-p", "--model", call_id, "--output-format", "json"),
+    system2("timeout", c(as.character(CLAUDE_TIMEOUT_S),
+                         "claude", "-p", "--model", call_id, "--output-format", "json"),
             stdin = pf, stdout = TRUE, stderr = ef),
     error = function(e) character(0))
   raw <- paste(raw, collapse = "\n")
