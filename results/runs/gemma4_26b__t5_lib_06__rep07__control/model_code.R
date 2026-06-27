@@ -1,0 +1,6 @@
+# Assuming this was a single variable model, updating to include x2
+analyze_block_10 <- function(d) {
+  # ... existing code ...
+  model <- lm(y ~ x1 + x2, data = d) # Updated to include x2
+  # ... existing code ...
+}

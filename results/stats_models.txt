@@ -1,0 +1,71 @@
+=== lm(score ~ arm * model) ===
+                                         Estimate Std. Error     t value
+(Intercept)                          0.6362179487 0.02127655 29.90231361
+armtreatment                         0.0280982906 0.03008958  0.93382130
+modelgemma4:26b                     -0.2754630342 0.03008958 -9.15476507
+modelllama3.1:latest                -0.0839739316 0.03008958 -2.79079775
+modelqwen2.5-coder:14b              -0.0008547009 0.03008958 -0.02840521
+modelqwen3-coder:30b                -0.0135683761 0.03008958 -0.45093272
+armtreatment:modelgemma4:26b        -0.0090455128 0.04255309 -0.21257005
+armtreatment:modelllama3.1:latest    0.0722566239 0.04255309  1.69803464
+armtreatment:modelqwen2.5-coder:14b  0.0224358974 0.04255309  0.52724482
+armtreatment:modelqwen3-coder:30b    0.0431623932 0.04255309  1.01431861
+                                         Pr(>|t|)
+(Intercept)                         6.497070e-180
+armtreatment                         3.504444e-01
+modelgemma4:26b                      7.969371e-20
+modelllama3.1:latest                 5.279180e-03
+modelqwen2.5-coder:14b               9.773402e-01
+modelqwen3-coder:30b                 6.520590e-01
+armtreatment:modelgemma4:26b         8.316716e-01
+armtreatment:modelllama3.1:latest    8.956784e-02
+armtreatment:modelqwen2.5-coder:14b  5.980486e-01
+armtreatment:modelqwen3-coder:30b    3.104833e-01
+
+=== lm(score ~ arm * tier)  [headline interaction] ===
+                       Estimate  Std. Error     t value     Pr(>|t|)
+(Intercept)          0.56144594 0.005190438 108.1692759 0.000000e+00
+armtreatment         0.05386017 0.007340388   7.3375100 2.552954e-13
+tier.L              -0.89961361 0.012713925 -70.7581332 0.000000e+00
+tier.Q              -0.20614208 0.012713925 -16.2138816 1.465597e-57
+tier.C               0.23236685 0.012713925  18.2765629 3.954889e-72
+tier^4               0.14126853 0.012713925  11.1113235 2.497175e-28
+tier^5               0.02372178 0.012713925   1.8658107 6.213053e-02
+armtreatment:tier.L  0.01159507 0.017980205   0.6448795 5.190370e-01
+armtreatment:tier.Q -0.12333015 0.017980205  -6.8592181 7.827955e-12
+armtreatment:tier.C -0.07877220 0.017980205  -4.3810513 1.206978e-05
+armtreatment:tier^4  0.08311943 0.017980205   4.6228297 3.887564e-06
+armtreatment:tier^5  0.16505592 0.017980205   9.1798686 6.341251e-20
+
+=== glm(correct ~ arm * model, binomial) ===
+                                       Estimate Std. Error    z value
+(Intercept)                          0.24914405 0.09316829  2.6741293
+armtreatment                         0.33067444 0.13403747  2.4670299
+modelgemma4:26b                     -0.82896255 0.13403747 -6.1845583
+modelllama3.1:latest                -0.47228760 0.13165932 -3.5871946
+modelqwen2.5-coder:14b              -0.06917267 0.13151705 -0.5259597
+modelqwen3-coder:30b                -0.02600050 0.13165932 -0.1974832
+armtreatment:modelgemma4:26b        -0.25712575 0.19067835 -1.3484790
+armtreatment:modelllama3.1:latest    0.32650759 0.18861548  1.7310753
+armtreatment:modelqwen2.5-coder:14b  0.18250136 0.19025727  0.9592346
+armtreatment:modelqwen3-coder:30b    0.20742680 0.19096096  1.0862262
+                                        Pr(>|z|)
+(Intercept)                         7.492356e-03
+armtreatment                        1.362390e-02
+modelgemma4:26b                     6.227659e-10
+modelllama3.1:latest                3.342548e-04
+modelqwen2.5-coder:14b              5.989162e-01
+modelqwen3-coder:30b                8.434494e-01
+armtreatment:modelgemma4:26b        1.775044e-01
+armtreatment:modelllama3.1:latest   8.343834e-02
+armtreatment:modelqwen2.5-coder:14b 3.374406e-01
+armtreatment:modelqwen3-coder:30b   2.773789e-01
+
+=== anova lm(total_tokens ~ arm * model) ===
+              Df    Sum Sq   Mean Sq F value Pr(>F)    
+arm            1 2.185e+07 2.185e+07   2.534  0.111    
+model          4 5.722e+09 1.430e+09 165.930 <2e-16 ***
+arm:model      4 3.705e+07 9.261e+06   1.074  0.367    
+Residuals   4669 4.025e+10 8.621e+06                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1

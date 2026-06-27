@@ -1,0 +1,8 @@
+Experiment run window
+  first run: 2026-06-25 16:07:29
+  last run : 2026-06-26 19:52:05
+  distinct days: 2  | total timestamped runs: 4680
+
+Runs per day:
+  2026-06-25 : 1565
+  2026-06-26 : 3115

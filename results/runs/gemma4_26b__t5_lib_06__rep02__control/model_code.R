@@ -1,0 +1,6 @@
+# Assuming this was the block intended for update:
+analyze_block_21 <- function(d) {
+  # ... existing code ...
+  model <- lm(y ~ x1 + x2, data = d) # Updated from y ~ x1
+  # ... rest of block ...
+}

@@ -1,0 +1,11 @@
+"model","arm","n","error","runs_fail","correct"
+"gemma3:27b","control",468,0.1517,0.2863,0.562
+"gemma3:27b","treatment",468,0.2628,0.0962,0.641
+"gemma4:26b","control",468,0.25,0.391,0.359
+"gemma4:26b","treatment",468,0.3718,0.2521,0.3761
+"llama3.1:latest","control",468,0.2137,0.3419,0.4444
+"llama3.1:latest","treatment",468,0.3312,0.062,0.6068
+"qwen2.5-coder:14b","control",468,0.109,0.3462,0.5449
+"qwen2.5-coder:14b","treatment",468,0.1902,0.1432,0.6667
+"qwen3-coder:30b","control",468,0.1453,0.2991,0.5556
+"qwen3-coder:30b","treatment",468,0.1474,0.1709,0.6816
