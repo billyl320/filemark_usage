@@ -122,7 +122,7 @@ grid <- if (order_mode == "balanced") {
 }
 
 # ---- main loop --------------------------------------------------------------
-total <- 0L; skipped <- 0L
+total <- 0L; skipped <- 0L; consec_fail <- 0L
 for (ci in seq_len(nrow(grid))) {
   model <- models[[grid$model_i[ci]]]; tid <- grid$tid[ci]
   rep <- grid$rep[ci]; arm <- grid$arm[ci]
@@ -144,17 +144,29 @@ for (ci in seq_len(nrow(grid))) {
     break
   }
 
+  # Infra failure (empty/failed model call): do NOT record a row (it would be a
+  # fake "error"); leave the cell undone so it re-runs later. Circuit-break after
+  # a few consecutive failures (likely an undetected rate-limit or outage).
+  if (!isTRUE(cm$ok)) {
+    consec_fail <- consec_fail + 1L
+    cat(sprintf("[skip] %-22s %-9s %-18s rep%02d -> call failed (%d consecutive)\n",
+                model$name, arm, tid, rep, consec_fail))
+    if (consec_fail >= 3) {
+      cat("3 consecutive failed calls — stopping (likely rate-limited/unavailable; resumable).\n")
+      break
+    }
+    next
+  }
+  consec_fail <- 0L
+
+  # cm$ok TRUE: genuine execution. A patch that didn't apply is a real model failure.
   patch_failed <- identical(cm$output_mode, "patch") && isFALSE(cm$patch_ok)
-  if (isTRUE(cm$ok) && file.exists(cm$candidate) && !patch_failed) {
+  if (file.exists(cm$candidate) && !patch_failed) {
     cons <- check_constraints(cm$candidate)
     st   <- score_run_status(cm$candidate, file.path(task_dir, "validate.R"))
-  } else if (patch_failed) {
+  } else {
     cons <- list(ok = NA, reason = "patch failed")
     st   <- list(run_status = "error", reason = paste("patch:", cm$patch_reason),
-                 n_pass = 0, n_total = 0, score = 0)
-  } else {
-    cons <- list(ok = NA, reason = "model call failed")
-    st   <- list(run_status = "error", reason = "model call failed",
                  n_pass = 0, n_total = 0, score = 0)
   }
 

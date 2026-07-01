@@ -101,11 +101,16 @@ call_claude <- function(call_id, prompt) {
   # Only inspect for rate/usage limits when the call did NOT succeed — otherwise
   # the model's own output (which may contain words like "exceeded") false-positives.
   if (!success) {
-    rl_pat <- "rate.?limit|usage limit|usage cap|429|overloaded|quota|out of (credits|usage)|too many requests|reached your (usage|limit)|exceeded your"
-    diag <- paste(errtxt, if (!is.null(parsed$result)) parsed$result else "",
-                  if (!is.null(parsed$subtype)) parsed$subtype else "")
-    limited <- grepl(rl_pat, diag, ignore.case = TRUE) ||
-               (!nzchar(raw) && grepl(rl_pat, errtxt, ignore.case = TRUE))
+    # Authoritative signal: Claude CLI returns is_error + api_error_status 429/529
+    # with result text like "You've hit your session limit ...".
+    api_status <- suppressWarnings(as.integer(parsed$api_error_status))
+    rl_pat <- paste0("rate.?limit|usage limit|session limit|weekly limit|hit your|",
+                     "reached your|usage cap|overloaded|out of (credits|usage)|",
+                     "too many requests|exceeded your|resets ")
+    txt <- paste(errtxt, if (!is.null(parsed$result)) parsed$result else "")
+    limited <- (length(api_status) == 1 && !is.na(api_status) && api_status %in% c(429, 529)) ||
+               grepl("\"api_error_status\"\\s*:\\s*(429|529)", raw) ||
+               grepl(rl_pat, txt, ignore.case = TRUE)
     return(list(ok = FALSE, rate_limited = isTRUE(limited), text = "",
                 prompt_tokens = NA, out_tokens = NA, raw = paste(raw, errtxt)))
   }
