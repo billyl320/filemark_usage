@@ -1,53 +1,38 @@
 % tikz_workflow.tex — experiment pipeline diagram. \input-ed by main.tex.
 % Requires \usepackage{tikz} and \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}.
+% Vertical layout: narrow enough that \resizebox does not shrink the (bold) text.
 \begin{tikzpicture}[
-    font=\scriptsize,
-    >={Stealth[length=2mm]},
-    node distance=4mm and 6mm,
-    box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt,
-                minimum height=7mm, fill=gray!5, text width=20mm},
-    data/.style={box, fill=blue!6},
-    arm/.style={box, fill=green!8, text width=22mm},
-    model/.style={box, fill=orange!8, text width=24mm},
-    score/.style={box, fill=red!6},
-    outp/.style={box, fill=gray!12},
-    arr/.style={->, thick, gray!60!black}
+    font=\small\bfseries,
+    >={Stealth[length=2.6mm]},
+    node distance=4.5mm and 5mm,
+    box/.style={draw, line width=0.5pt, rounded corners=2pt, align=center,
+                inner sep=4pt, minimum height=9mm, fill=gray!5, text=black,
+                text width=52mm},
+    armbox/.style={box, fill=green!8, text width=25mm},
+    arr/.style={->, line width=1pt, black!70}
   ]
 
-  % generation
-  \node[box] (tmpl) {Parametric templates\\(T1--T6, 6 tiers)};
-  \node[data, right=of tmpl] (tasks) {Task instances\\\texttt{seed.R}+\texttt{changes.json}};
+  \node[box] (tmpl) {Parametric templates\\(6 size tiers, T1--T6)};
+  \node[box, below=of tmpl, fill=blue!6] (tasks) {36 task instances\\\texttt{seed.R} + \texttt{changes.json}};
 
-  % two arms (content-matched)
-  \node[arm, right=14mm of tasks, yshift=8mm] (trt) {TREATMENT\\\texttt{feedback.md}\\(line-anchored)};
-  \node[arm, right=14mm of tasks, yshift=-8mm] (ctl) {CONTROL\\\texttt{prompt\_control.txt}\\(holistic)};
+  % two content-matched arms, side by side
+  \node[armbox, below=7mm of tasks, xshift=-14.5mm] (ctl) {CONTROL\\holistic prompt};
+  \node[armbox, below=7mm of tasks, xshift=14.5mm] (trt) {TREATMENT\\FileMark\\\texttt{feedback.md}};
 
-  % models
-  \node[model, right=10mm of trt, yshift=-8mm] (models) {7 models\\Ollama $\times$5\\Claude $\times$2};
+  \node[box, below=29mm of tasks, fill=orange!8] (models) {7 models: Ollama $\times$5, Claude $\times$2\\(paired, 13 replicates)};
+  \node[box, below=of models, fill=gray!12] (gen) {Output: full rewrite (T1--T3)\\function-patch $+$ splice (T4--T6)};
+  \node[box, below=of gen, fill=red!6] (val) {Sandboxed run $+$ graded validation\\$\Rightarrow$ correctness, score, \textbf{output tokens}};
+  \node[box, below=of val] (analysis) {Base-R analysis: McNemar,\\arm$\times$tier, paired Wilcoxon};
 
-  % output contract
-  \node[outp, right=of models] (gen) {Output:\\full rewrite (T1--T3)\\function-patch (T4--T6)};
-
-  % validation + scoring
-  \node[score, below=10mm of gen] (val) {Sandboxed run\\+ graded \texttt{validate.R}};
-  \node[score, left=of val] (metrics) {run\_status\\partial score\\output tokens};
-
-  % analysis + outputs
-  \node[box, left=of metrics] (analysis) {Base-R analysis\\McNemar / \texttt{lm}\\arm$\times$tier};
-  \node[outp, left=of analysis] (paper) {Tables, figures,\\IEEE paper};
-
-  % edges
   \draw[arr] (tmpl) -- (tasks);
-  \draw[arr] (tasks.east) -- (trt.west);
-  \draw[arr] (tasks.east) -- (ctl.west);
-  \draw[arr] (trt.east) -- (models.west);
-  \draw[arr] (ctl.east) -- (models.west);
+  \draw[arr] (tasks.south) -- (ctl.north);
+  \draw[arr] (tasks.south) -- (trt.north);
+  \draw[arr] (ctl.south) -- (models.north);
+  \draw[arr] (trt.south) -- (models.north);
   \draw[arr] (models) -- (gen);
   \draw[arr] (gen) -- (val);
-  \draw[arr] (val) -- (metrics);
-  \draw[arr] (metrics) -- (analysis);
-  \draw[arr] (analysis) -- (paper);
+  \draw[arr] (val) -- (analysis);
 
-  % brace note: content parity
-  \node[below=1mm of ctl, text width=30mm, align=center, gray!50!black] {\itshape both arms from the same \texttt{changes.json}};
+  \node[right=2.5mm of tasks.east, align=left, text=black!60, font=\footnotesize\bfseries\itshape, text width=17mm]
+    {same\\changes,\\two formats};
 \end{tikzpicture}

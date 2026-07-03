@@ -195,7 +195,7 @@ The efficiency gain, like the correctness gain, interacts with file size. On sma
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_tokens.png}
-  \caption{Total token usage by arm for each model (lower is better).}
+  \caption{Output-token usage by arm for each model (log scale; lower is better). Panel annotations give paired Wilcoxon significance: *** $p<0.001$, ** $p<0.01$, * $p<0.05$.}
   \label{fig:tokens}
 \end{figure}
 
@@ -206,7 +206,7 @@ The three-level run status reveals \emph{how} FileMark improves local-model outc
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_runstatus.png}
-  \caption{Run-status composition (error / runs-fail / correct) by model and arm. FileMark shrinks the silent \texttt{runs\_fail} category for local models.}
+  \caption{Run status by model, with control and treatment side by side within each category (error / runs-fail / correct). FileMark shrinks the silent \texttt{runs\_fail} category for local models.}
   \label{fig:runstatus}
 \end{figure}
 
