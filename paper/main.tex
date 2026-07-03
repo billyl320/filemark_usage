@@ -19,14 +19,12 @@
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
 \newcommand{\etal}{\textit{et. al.}}
 \graphicspath{{plots/}{../results/plots/}}
-% include a figure only if it has been generated yet (lets the skeleton compile early)
-\newcommand{\figiffound}[2]{\IfFileExists{../results/plots/#1}{\includegraphics[width=\linewidth]{#1}}{\fbox{\parbox{0.9\linewidth}{\centering\vspace{1.5cm}\texttt{#1}\\(pending full-run results)\vspace{1.5cm}}}}}
 
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
 
-\title{Targeted, Line-Anchored Feedback Improves AI-Assisted Code Editing:\\
+\title{Line-Anchored Feedback Improves the Correctness and Token Efficiency of AI-Assisted Code Editing:\\
 A Controlled Study of FileMark Across Local and Frontier Models}
 
 \author{\IEEEauthorblockN{William Franz Lamberti}
@@ -43,170 +41,196 @@ wlamber2@gmu.edu
 \IEEEpubidadjcol
 
 \begin{abstract}
-Generative AI is increasingly used to edit and repair source code, yet it remains
-unclear how the \emph{form} in which feedback is delivered affects outcomes. We
-present a controlled, fully-reproducible experiment comparing two ways of delivering
-the \emph{same} requested code changes to a generative model: a holistic plain prompt
-(control) versus a structured, line-anchored Markdown export produced by FileMark
-(treatment), a VS Code extension that records pull-request-style inline comments on
-any file. Holding the requested content fixed, the only manipulated factor is the
-delivery format. Using a paired design over a tiered benchmark of base-R
-model-building tasks spanning six file-size tiers (from under ten to over one
-thousand lines) and seven models (five local open-weight models served via Ollama
-and two hosted Claude models), we measure a partial-credit correctness score, a
-three-level run status, and generation-token efficiency. % RESULTS-SENTENCE: fill from stats_*.csv
-We find that FileMark's benefit is negligible on small files (where all models
-succeed) but grows substantially on larger files, and is largest for smaller local
-models; frontier models, already at ceiling on correctness, nonetheless become
-markedly more token-efficient under targeted feedback. All code, tasks, generated
-outputs, and analyses are released for reproduction.
+Generative artificial intelligence (AI) is increasingly used to edit and repair source code, yet little is known about how the \emph{form} in which feedback is delivered affects the outcome. We present a controlled, fully reproducible experiment comparing two ways of delivering the \emph{same} requested code changes to a generative model: a holistic plain prompt (control) versus a structured, line-anchored Markdown export produced by FileMark (treatment), a VS Code extension that records pull-request-style inline comments on any file. Because both arms are derived from a single canonical change list, the only manipulated factor is the delivery format. Using a paired design over 36 base-R model-building tasks spanning six file-size tiers (under 10 to over 1{,}000 lines), seven models (five local open-weight models served by Ollama and two hosted Claude models), and 13 replicates per cell (6{,}552 runs), we measure correctness and generation-token cost. FileMark improved pooled binary correctness from 0.638 to 0.709 (McNemar $p \approx 10^{-37}$), with the largest gains for local models on files of 100--500 lines (partial-credit score 0.674 to 0.865). Critically, the benefit is two-dimensional: for frontier models already at a correctness ceiling, line-anchored feedback instead reduced generation tokens by 22\% (Claude Opus) to 35\% (Claude Sonnet), reaching 36--57\% savings on files of 100 lines or more, and five of seven models generated significantly fewer tokens overall. Targeted, line-anchored feedback therefore improves what weaker models get \emph{right} and what stronger models \emph{spend}. All code, tasks, model outputs, and analyses are released for reproduction.
 \end{abstract}
 
 \begin{IEEEkeywords}
-generative AI, code generation, prompt structure, feedback granularity, code review,
-local language models, reproducibility
+Generative AI, Code Editing, Prompt Structure, Feedback Granularity, Token Efficiency, Code Review, Local Language Models, Reproducibility
 \end{IEEEkeywords}
 
 \section{Introduction}
-% MOTIVATION: FileMark, targeted feedback, research question
-Software practitioners increasingly delegate code editing and repair to generative
-AI. In practice, the feedback a developer provides is rarely a single monolithic
-instruction: code review is \emph{localized}, attaching specific comments to specific
-lines. FileMark operationalizes this for arbitrary files, exporting line-anchored
-comments to a structured \texttt{.feedback.md} artifact intended to be handed to an
-AI assistant. This raises a precise empirical question: \emph{holding the requested
-changes constant, does delivering them as structured, line-anchored feedback yield
-better outcomes than an equivalent holistic prompt --- and does this depend on model
-capability and on the size of the file being edited?}
 
-This paper answers that question with a controlled, paired, fully-reproducible
-experiment. Our contributions are: (i) a content-matched experimental design that
-isolates feedback \emph{structure} from feedback \emph{content}; (ii) a tiered,
-parametric benchmark of base-R tasks spanning six file-size tiers; (iii) results
-across seven local and frontier models showing a clear arm$\times$tier interaction;
-and (iv) a complete open-source release.
+Software practitioners increasingly delegate code editing and repair to generative AI (GiA) systems. In practice, however, the feedback a developer provides is rarely one monolithic instruction. Modern code review is \emph{localized}: reviewers attach specific comments to specific lines, and this granularity is central to how review functions as a quality practice \cite{bacchelli_expectations_2013}. FileMark operationalizes this workflow for arbitrary files. It is a VS Code extension that records pull-request-style inline comments on any file --- without requiring a repository or pull request --- and exports them to a structured \texttt{.feedback.md} artifact intended to be handed to an AI assistant.
+
+This raises a precise empirical question: \emph{holding the requested changes constant, does delivering them as structured, line-anchored feedback yield better outcomes than an equivalent holistic prompt --- and does the answer depend on model capability and on the size of the file being edited?} Outcomes here are deliberately two-dimensional. The first is \textbf{correctness}: whether the model actually implements the requested changes. The second is \textbf{token efficiency}: how many tokens the model generates to do so. Generated tokens are the direct driver of inference cost, latency, and energy consumption \cite{schwartz_green_2020, luccioni_power_2024}, so a feedback format that reduces generation while preserving correctness has practical value even when correctness cannot improve.
+
+This paper answers that question with a controlled, paired, fully reproducible experiment. Our contributions are: (i) a content-matched experimental design that isolates feedback \emph{structure} from feedback \emph{content}; (ii) a tiered, parametric benchmark of base-R model-building tasks spanning six file-size tiers from under 10 to over 1{,}000 lines; (iii) results across seven local and frontier models showing that line-anchored feedback improves correctness where models have headroom and reduces token cost where they do not; and (iv) a complete open release of tasks, harness, raw model outputs, and analysis code.
 
 \section{Related Work}
-% LITERATURE-REVIEW: populated from peer-reviewed sources (see main.bib). Placeholder.
-\textit{[Related work to be added from the literature review: LLM code-generation
-evaluation and benchmarks; prompt structuring and prompt engineering; feedback
-granularity (localized vs.\ holistic); AI pair programming and code-review
-assistance; comparisons of local and frontier models for coding; reproducibility in
-LLM studies.]}
+
+\subsection{Code Review and Its Automation}
+Bacchelli and Bird's study of modern code review at Microsoft established that review value concentrates in localized, line-level comments, while also documenting the effort such reviews demand \cite{bacchelli_expectations_2013}. Subsequent work automated parts of the review loop with pre-trained models, learning to generate review comments and to revise code in response to them \cite{tufano_using_2022, li_automating_2022}. Our work inverts this direction: rather than generating review comments, we ask whether \emph{human-authored} line-anchored comments, exported in a structured machine-readable format, make an AI editor more effective than the same feedback expressed holistically.
+
+\subsection{LLM-Based Program Repair and Editing}
+Large pre-trained language models are strong program repairers, outperforming dedicated repair techniques when prompted directly \cite{xia_automated_2023}. Benchmarks such as SWE-bench evaluate models on repository-scale issue resolution \cite{jimenez_swebench_2024}, and EvalPlus shows that rigorous, test-augmented evaluation frequently overturns optimistic correctness claims \cite{liu_is_2023}. We adopt the same execution-based standard --- every generated script is run in a sandbox and validated against ground truth recomputed from the executed data --- but our object of study is the feedback format rather than the model.
+
+\subsection{Prompt Structure and Human--AI Programming}
+Prompt formulation is known to change model behavior substantially \cite{wei_chainofthought_2022}. Studies of AI pair programming find that programmers struggle most when they must locate and repair the \emph{misalignment} between intent and generated code \cite{vaithilingam_expectation_2022, barke_grounded_2023}; line-anchored feedback is a natural mechanism for communicating exactly that misalignment. To our knowledge, no prior controlled experiment isolates the causal effect of line anchoring while holding feedback content fixed.
+
+\subsection{Inference Cost and Efficiency}
+The energy and monetary costs of deep learning have been quantified for training \cite{strubell_energy_2019} and, more recently, for deployment, where inference dominates lifetime cost for widely used systems \cite{luccioni_power_2024}. Green AI argues that efficiency should be a first-class evaluation criterion alongside accuracy \cite{schwartz_green_2020}. We follow that prescription: token efficiency is a co-primary endpoint of this study, not an afterthought. Finally, our fully scripted, seeded, and versioned pipeline responds to persistent reproducibility gaps in AI research \cite{gundersen_state_2018}.
 
 \section{Methods}
 
-\subsection{Conditions and content-matched control}
-Each task provides a flawed or incomplete base-R script (\texttt{seed.R}) and a
-canonical list of requested changes (\texttt{changes.json}). From this single source
-of truth we deterministically derive both arms: the \textbf{treatment} input is a
-FileMark \texttt{feedback.md} export (each change rendered as a line-anchored comment
-with the quoted source span), and the \textbf{control} input is a holistic plain-text
-prompt listing the same changes without line anchoring. A content-parity assertion
-guarantees the two arms carry identical change items, so the only manipulated factor
-is the \emph{delivery format}.
+\subsection{Conditions and Content-Matched Control}
+Each task provides a flawed or incomplete base-R script (\texttt{seed.R}) and a canonical list of requested changes (\texttt{changes.json}). From this single source of truth we deterministically derive both arms. The \textbf{treatment} input is a FileMark \texttt{feedback.md} export: each change is rendered as a comment anchored to its line span, quoting the selected source text, exactly as the extension produces it. The \textbf{control} input is a holistic plain-text prompt listing the same changes without line anchoring. A content-parity assertion guarantees that the two arms carry identical change items, so the only manipulated factor is the \emph{delivery format}. The design is \textbf{paired}: every task instance is run under both arms for every model and replicate.
 
-\subsection{Task bank and size tiers}
-Tasks are generated by parametric templates and committed for inspection. Two
-families are used: small multi-issue composite tasks (statistical models, train/test
-evaluation, NA-aware summaries, regression diagnostics, hand-coded $k$-fold
-cross-validation, and base-R aggregation), and a ``library'' generator that composes
-a coherent program from $K$ named analysis functions plus a driver. The number of
-functions sets the program length, placing each task in one of six \textbf{size
-tiers} by lines of code: T1~($<$10), T2~(10--50), T3~(50--100), T4~(100--500),
-T5~(500--1000), and T6~($\geq$1000). Each task carries a fixed, small number of
-injected flaws ($\approx$3--5) regardless of size, so larger files make the same
-flaws harder to locate --- the regime in which line anchoring should matter most.
+\subsection{Task Bank and Size Tiers}
+Tasks are generated by parametric templates and committed for inspection. Small tasks are multi-issue composites covering common model-building work in base R \cite{rcore_r_2025}: linear and generalized linear modeling, train/test evaluation, missing-data handling, regression diagnostics, hand-coded $k$-fold cross-validation, and group aggregation with base graphics. Larger tasks are produced by a ``library'' generator that composes a coherent program from $K$ named analysis functions plus a driver; $K$ controls program length, placing each of the 36 task instances in one of six \textbf{size tiers} by lines of code: T1 ($<$10), T2 (10--50), T3 (50--100), T4 (100--500), T5 (500--1{,}000), and T6 ($\geq$1{,}000). Each task carries a fixed, small number of injected flaws ($\approx$3--5) regardless of size, so larger files make the same flaws harder to locate --- the regime where line anchoring should matter most. Injected flaws include omitted predictors, missing \texttt{na.rm} handling, wrong summary statistics, wrong standardization denominators, and wrong count thresholds.
 
-\subsection{Output contract}
-The output contract depends on tier. For small tiers (T1--T3) the model returns the
-\emph{entire} corrected script. For large tiers (T4--T6), whose seeds are organized
-as named functions, the model returns \emph{only the corrected functions}, which are
-spliced back into the seed by name (base-R \texttt{parse}/\texttt{getParseData});
-this bounds output length and mirrors FileMark's real targeted-edit use. A patch that
-fails to parse is recorded as an execution error.
+\subsection{Output Contract}
+The output contract depends on tier and is identical across arms within a tier. For small tiers (T1--T3) the model returns the entire corrected script. For large tiers (T4--T6), whose seeds are organized as named functions, the model returns \emph{only the corrected functions}, which are spliced back into the seed by name using base R's parser; a patch that fails to parse is recorded as an execution error. This bounds output length and mirrors FileMark's intended targeted-edit use.
 
 \subsection{Models}
-We evaluate five local open-weight models served by Ollama
-(\texttt{qwen2.5-coder:14b}, \texttt{qwen3-coder:30b}, \texttt{llama3.1},
-\texttt{gemma3:27b}, \texttt{gemma4:26b}) and two hosted Claude models (Sonnet,
-Opus) invoked through the Claude CLI.
+We evaluate five local open-weight models served by Ollama --- \texttt{qwen2.5-coder:14b}, \texttt{qwen3-coder:30b}, \texttt{llama3.1} (8B), \texttt{gemma3:27b}, and \texttt{gemma4:26b} --- and two hosted frontier models, Claude Sonnet and Claude Opus, invoked through the Claude Code command-line interface (model aliases \texttt{sonnet} and \texttt{opus}, accessed June--July 2026). Local generation used temperature 0.4 with a fixed per-replicate seed.
 
 \subsection{Outcomes}
-Each generated script is executed in a time-limited sandbox and graded by a
-task-specific validator that recomputes expected values from the executed objects.
-We record: (1) \textbf{partial-credit score}, the fraction of a task's graded
-sub-checks passed (primary correctness outcome); (2) a three-level \textbf{run
-status} --- \texttt{error} (does not execute), \texttt{runs\_fail} (executes but
-fails validation), \texttt{correct} (executes and passes); (3) \textbf{generation
-(output) tokens} as the efficiency outcome (cache-immune and comparable across
-providers); and (4) \textbf{constraint adherence} (base-R only).
+Each generated script executes in a time-limited sandbox and is graded by a task-specific validator that recomputes expected values from the executed objects (e.g., the stored adjusted $R^2$ must match \texttt{summary(model)} to within $10^{-6}$; a required plot file must exist and be non-empty). We record: (1) \textbf{partial-credit score}, the fraction of a task's graded sub-checks passed; (2) binary \textbf{correctness} (all checks passed); (3) a three-level \textbf{run status} --- \texttt{error} (does not execute), \texttt{runs\_fail} (executes but fails validation), \texttt{correct}; (4) \textbf{output tokens}, the number of tokens the model generated, which is unaffected by prompt caching and therefore comparable across providers; and (5) \textbf{constraint adherence} (base R only, no external packages).
 
-\subsection{Design, power, and analysis}
-The design is \textbf{paired}: every task instance is run under both arms for every
-model, enabling McNemar's test on correctness and paired tests on score and tokens.
-A pilot estimated effect sizes and within-cell variance; a power analysis
-(\texttt{power.prop.test}, \texttt{power.t.test}; $\alpha=0.05$) set the replication
-to $r=13$ per cell. The primary analyses are \texttt{lm(score $\sim$ arm $\times$
-model)} and \texttt{lm(score $\sim$ arm $\times$ tier)} (the headline interaction),
-McNemar tests per model on binary correctness, and paired tests on output tokens.
-All analysis code and figures use base R only.
+\subsection{Design, Power, and Analysis}
+A pilot covering every tier and model estimated effect sizes and within-cell variance. Power analyses at $\alpha = 0.05$ and power $0.80$ (\texttt{power.t.test} on the paired score differences; \texttt{power.prop.test} on binary correctness) required approximately 55 and 92 pairs per cell, respectively; we ran 13 replicates over the 36-task bank, yielding 468 pairs per model per arm --- 6{,}552 runs in total, executed between June 25 and July 3, 2026. Primary analyses are McNemar's test on paired binary correctness per model, linear models \texttt{score $\sim$ arm $\times$ model} and \texttt{score $\sim$ arm $\times$ tier} for the interaction structure, and paired Wilcoxon signed-rank tests on output tokens. All analysis and figure code is base R \cite{rcore_r_2025}.
 
 \begin{figure}[t]
   \centering
   \resizebox{\linewidth}{!}{\input{tikz_workflow.tex}}
-  \caption{Experiment pipeline. Both arms are derived from the same
-  \texttt{changes.json}, so only the feedback \emph{format} differs.}
+  \caption{Experiment pipeline. Both arms are derived from the same \texttt{changes.json}, so only the feedback \emph{format} differs between control and treatment.}
   \label{fig:workflow}
 \end{figure}
 
 \section{Results}
-% RESULTS: fill numbers/tables from results/stats_*.csv after the full run.
-\textit{[Populated after the full run from \texttt{results/stats\_*.csv}.]}
+
+\subsection{Correctness}
+
+Table~\ref{tab:correctness} reports paired binary correctness. Pooled across all seven models, FileMark raised correctness from 0.638 to 0.709 ($+7.1$ percentage points; McNemar $p = 1.2 \times 10^{-37}$). Of the 330 discordant pairs, 282 favored the treatment and 48 favored the control. Four of five local models improved significantly, led by \texttt{llama3.1} ($+16.2$ points) and the two Qwen coder models ($+12$ to $+13$ points); Fig.~\ref{fig:correctness} shows the per-model rates with 95\% confidence intervals. The two Claude models were at a correctness ceiling in \emph{both} arms ($\geq 0.99$), leaving no room for improvement on this dimension --- their benefit appears instead in Section~\ref{sec:tokens}.
 
 \begin{figure}[t]
   \centering
-  \figiffound{fig_tier_effect.png}
-  \caption{Mean partial-credit score by file-size tier for each arm. FileMark's
-  advantage emerges as files grow (arm$\times$tier interaction).}
-  \label{fig:tier}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \figiffound{fig_correctness.png}
-  \caption{Correctness by model and arm, with 95\% confidence intervals.}
+  \includegraphics[width=\linewidth]{fig_correctness.png}
+  \caption{Binary correctness by model and arm with 95\% confidence intervals.}
   \label{fig:correctness}
 \end{figure}
 
+\begin{table}[t]
+\caption{Binary correctness by model and arm (468 pairs per model). $b$/$c$ are discordant pairs favoring treatment/control.}
+\label{tab:correctness}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lccrrl}
+\toprule
+Model & Control & FileMark & $b$ & $c$ & McNemar $p$ \\
+\midrule
+llama3.1 & 0.444 & 0.607 & 82 & 6 & $1.3\times10^{-15}$ \\
+qwen3-coder:30b & 0.556 & 0.682 & 59 & 0 & $4.3\times10^{-14}$ \\
+qwen2.5-coder:14b & 0.545 & 0.667 & 58 & 1 & $3.1\times10^{-13}$ \\
+gemma3:27b & 0.562 & 0.641 & 42 & 5 & $1.5\times10^{-7}$ \\
+gemma4:26b & 0.359 & 0.376 & 40 & 32 & 0.41 \\
+claude-sonnet & 0.998 & 0.992 & 1 & 4 & 0.37 \\
+claude-opus & 1.000 & 1.000 & 0 & 0 & --- \\
+\midrule
+\textbf{Pooled} & \textbf{0.638} & \textbf{0.709} & \textbf{282} & \textbf{48} & $\mathbf{1.2\times10^{-37}}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{The Arm $\times$ Tier Interaction}
+
+The correctness benefit is strongly concentrated by file size (Table~\ref{tab:tier}, Fig.~\ref{fig:tier}). On tiers T1--T3 (under 100 lines) both arms operate near ceiling and the treatment effect on the partial-credit score is at most $+0.02$. On \textbf{T4 (100--500 lines)} the effect is large: 0.674 to 0.865 ($+0.191$; paired $t$-test $p = 1.2\times10^{-45}$). On T5--T6, files of 500 lines and beyond, local models fail in both arms (pooled scores near 0.30, driven to $\approx$0.03--0.08 for local models once the ceiling-level Claude runs are excluded), and line anchoring cannot rescue them. Line-anchored feedback thus pays off precisely where flaws are hard to \emph{locate} but the file is not yet beyond the model's capacity.
+
+\begin{table}[t]
+\caption{Partial-credit score by size tier (546 pairs per tier, all models).}
+\label{tab:tier}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lcccl}
+\toprule
+Tier (lines) & Control & FileMark & $\Delta$ & Paired $t$ $p$ \\
+\midrule
+T1 ($<$10) & 0.946 & 0.956 & $+0.009$ & 0.30 \\
+T2 (10--50) & 0.968 & 0.987 & $+0.019$ & 0.031 \\
+T3 (50--100) & 0.905 & 0.912 & $+0.007$ & 0.51 \\
+\textbf{T4 (100--500)} & \textbf{0.674} & \textbf{0.865} & $\mathbf{+0.191}$ & $\mathbf{1.2\times10^{-45}}$ \\
+T5 (500--1000) & 0.323 & 0.333 & $+0.010$ & 0.23 \\
+T6 ($\geq$1000) & 0.304 & 0.297 & $-0.007$ & 0.11 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
 \begin{figure}[t]
   \centering
-  \figiffound{fig_tokens.png}
-  \caption{Output-token usage by arm per model (lower is better).}
+  \includegraphics[width=\linewidth]{fig_tier_effect.png}
+  \caption{Mean partial-credit score by file-size tier and arm. The FileMark advantage emerges at T4 and both arms collapse for local models at T5--T6.}
+  \label{fig:tier}
+\end{figure}
+
+\subsection{Token Efficiency}
+\label{sec:tokens}
+
+Token efficiency is the second, co-equal result of this study, and for frontier models it is the \emph{primary} one. Table~\ref{tab:tokens} reports paired output-token changes. Five of seven models generated significantly fewer tokens under FileMark. The largest and most consistent savings belong to the Claude models: \textbf{Claude Sonnet generated 35.4\% fewer tokens} (942 to 609 mean output tokens; Wilcoxon $p = 3.6\times10^{-49}$) and \textbf{Claude Opus 22.0\% fewer} ($p = 3.8\times10^{-26}$) --- at no cost to their ceiling-level correctness.
+
+\begin{table}[t]
+\caption{Paired output-token change under FileMark (negative = fewer tokens). Means are output tokens per run.}
+\label{tab:tokens}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lrrrl}
+\toprule
+Model & Control & FileMark & Change & Wilcoxon $p$ \\
+\midrule
+claude-sonnet & 942 & 609 & $-35.4\%$ & $3.6\times10^{-49}$ \\
+claude-opus & 960 & 749 & $-22.0\%$ & $3.8\times10^{-26}$ \\
+llama3.1 & 498 & 432 & $-13.3\%$ & 0.0038 \\
+gemma3:27b & 1423 & 1269 & $-10.8\%$ & $1.1\times10^{-8}$ \\
+gemma4:26b & 3605 & 3416 & $-5.2\%$ & 0.045 \\
+qwen3-coder:30b & 1978 & 2076 & $+4.9\%$ & 0.35 \\
+qwen2.5-coder:14b & 653 & 976 & $+49.4\%$ & $1.0\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+The efficiency gain, like the correctness gain, interacts with file size. On small tiers (T1--T3) there is nothing to save and Claude's token change is between $-5\%$ and $+12\%$. On T4--T6 the anchored feedback allows a targeted edit instead of a broad regeneration: \textbf{Claude Sonnet's output drops by 50.5--56.6\% and Claude Opus's by 36.4--42.8\% on every tier of 100 lines or more}. Several local models show the same shape --- \texttt{gemma3:27b} saves 9--22\% on T4--T6, and \texttt{llama3.1} and \texttt{gemma4:26b} both cut output by more than half on T6 ($-51\%$ and $-64\%$). The clear exception is \texttt{qwen2.5-coder:14b}, whose output balloons ($+78\%$ to $+86\%$) on T5--T6; notably these are tiers where its correctness is near zero in both arms, so the extra tokens buy nothing. Pooled across all models, T4 shows the double win: $+0.19$ score \emph{and} $-14\%$ output tokens. Fig.~\ref{fig:tokens} shows the per-model token distributions by arm.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_tokens.png}
+  \caption{Total token usage by arm for each model (lower is better).}
   \label{fig:tokens}
 \end{figure}
 
+\subsection{Failure-Mode Shift and Constraint Adherence}
+
+The three-level run status reveals \emph{how} FileMark improves local-model outcomes: it converts silent wrongness into either success or loud failure. For \texttt{llama3.1}, the rate of \texttt{runs\_fail} --- code that executes but does the wrong thing --- fell from 0.342 under control to 0.062 under FileMark, while the \texttt{correct} rate rose from 0.444 to 0.607; the hard-\texttt{error} rate rose (0.214 to 0.331) because a failed targeted patch does not run at all, whereas a failed holistic rewrite often runs and is simply wrong. The same pattern holds for the Qwen and Gemma models (Fig.~\ref{fig:runstatus}). For downstream users, this trade is favorable: a script that crashes is noticed, while a script that runs and silently reports the wrong statistic is not. Constraint adherence (base R only) exceeded 97.6\% in every cell (mean 99.7\%) and did not differ meaningfully by arm.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_runstatus.png}
+  \caption{Run-status composition (error / runs-fail / correct) by model and arm. FileMark shrinks the silent \texttt{runs\_fail} category for local models.}
+  \label{fig:runstatus}
+\end{figure}
+
 \section{Discussion}
-% DISCUSSION: per-model heterogeneity, arm x tier, token tradeoff, failure modes, threats to validity
-\textit{[To be completed: where the effect concentrates (smaller/local models and
-larger files), the correctness-vs-token tradeoff, model-specific failure modes
-observed on large files, and threats to validity --- task synthicity, single-shot
-interaction, provider token-accounting caveats.]}
+
+\textbf{Two complementary benefits.} The central finding is that line-anchored feedback helps along whichever dimension has headroom. Local open-weight models, which frequently miss or mislocate requested changes, become substantially more \emph{correct} ($+8$ to $+16$ points on four of five models). Frontier models, which already implement essentially every change, become substantially more \emph{economical}, generating 22--35\% fewer tokens overall and 36--57\% fewer on files of 100 lines or more. Under the Green AI framing \cite{schwartz_green_2020}, and given that deployment-time inference dominates the lifetime cost of widely used models \cite{luccioni_power_2024, strubell_energy_2019}, a zero-accuracy-cost reduction of one-fifth to one-half of generated tokens is a practically important effect: for an organization routing thousands of edit requests per day through a hosted model, the same feedback, differently formatted, does the same work for materially less compute, cost, and latency.
+
+\textbf{Why the T4 sweet spot?} On tiny files, locating a flaw is trivial and both formats saturate. On 100--500-line files, localization is genuinely hard, but the edit itself remains within every model's competence --- so telling the model \emph{where} to act (treatment) outperforms making it search (control), and simultaneously licenses it to regenerate less. Beyond 500 lines, local models fail at the task itself regardless of format; anchoring cannot supply missing capability. The practical guidance for FileMark users follows directly: line-anchored exports are most valuable on moderately large files, and with hosted frontier models they are valuable on \emph{all} non-trivial files as a cost control.
+
+\textbf{Model heterogeneity.} Two local models deviate from the trend. \texttt{gemma4:26b} shows no significant correctness gain --- it earns partial credit but rarely passes every check in either arm, so its all-or-nothing rate barely moves. \texttt{qwen2.5-coder:14b} pays a large token premium on the largest tiers, echoing a broader observation that verbosity under detailed instructions is a model-specific trait. Reporting per-model results, rather than only pooled effects, is therefore essential in studies of this kind \cite{liu_is_2023}.
+
+\textbf{Threats to validity.} Our tasks are synthetic, parametrically generated base-R programs; real codebases have richer structure, and effects may differ in other languages. The interaction is single-shot, whereas practitioners iterate \cite{barke_grounded_2023}. Hosted-model token counts come from the provider's reported usage; we mitigated caching distortions by analyzing \emph{output} tokens only, which are cache-immune, and by pairing every comparison within task and replicate. Hosted models were accessed by alias, so the underlying versions are those served during the study window (June--July 2026). Finally, the large-tier output contract (function patching) is itself part of the FileMark-style workflow; our results measure the combined value of anchored feedback with targeted edits, which is how the tool is intended to be used.
 
 \section{Conclusion}
-\textit{[Summary of findings and practical guidance: targeted, line-anchored feedback
-helps most where models otherwise struggle --- smaller models and larger files ---
-and improves token efficiency even for frontier models at ceiling.]}
+
+Holding feedback content fixed, structured line-anchored delivery --- the format FileMark exports --- causally improves AI-assisted code editing on two fronts. It raises correctness where models have room to improve: $+7.1$ percentage points pooled across seven models, $+16$ points for the weakest local model, and $+0.19$ partial-credit score on 100--500-line files, where the effect concentrates. And it cuts generation cost where correctness is already saturated: 22--35\% fewer output tokens for the frontier Claude models overall, rising to 36--57\% on files of at least 100 lines, with five of seven models generating significantly fewer tokens. Feedback format is thus not a cosmetic choice but a lever on both the quality and the cost of AI-assisted editing. Future work includes multi-turn interactions, real-world repositories and additional languages, and a user study of FileMark in day-to-day review practice.
 
 \section*{Data and Code Availability}
-All templates, generated tasks, model outputs, results, analysis scripts, and this
-paper's source are released at \url{https://github.com/billyl320/filemark_usage}
-(repository name tentative). Experiments were conducted in
-% RUN-DATES: fill from results/run_dates.txt
-\textit{[date range from \texttt{results/run\_dates.txt}]}.
+
+All templates, generated task instances, harness and analysis code, raw model outputs, results, and this paper's source are available at \url{https://github.com/billyl320/filemark_usage}. Experiments were executed between June 25 and July 3, 2026 (6{,}552 timestamped runs over five days); per-day run counts are included in the repository.
 
 \section*{Acknowledgments}
-The following tools were used: R, Ollama, the Claude CLI, \LaTeX, and FileMark.
+
+The following tools were used in this work: R, Ollama, the Claude Code command-line interface, Claude (Opus 4.8 and Fable 5) for experiment orchestration and manuscript preparation assistance, FileMark, \LaTeX{}, Overleaf-compatible IEEEtran class files, VS Code, and Ubuntu Linux. Tools not mentioned were unintentionally omitted.
 
 \bibliographystyle{IEEEtran}
 \bibliography{main}

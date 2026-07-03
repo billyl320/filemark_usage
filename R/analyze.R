@@ -102,6 +102,47 @@ if (!is.null(pr$tier) && any(!is.na(pr$tier))) {
 }
 
 # ---------------------------------------------------------------------------
+# 3c. OUTPUT-token efficiency (generation tokens; cache-immune, the clean
+#     cross-provider efficiency metric). Paired by model / tier / model x tier.
+# ---------------------------------------------------------------------------
+oc <- d[d$arm == "control",   c("model", "task_id", "tier", "rep", "out_tokens")]
+ot <- d[d$arm == "treatment", c("model", "task_id", "tier", "rep", "out_tokens")]
+mo <- merge(oc, ot, by = c("model", "task_id", "tier", "rep"), suffixes = c(".c", ".t"))
+mo <- mo[is.finite(mo$out_tokens.c) & is.finite(mo$out_tokens.t) & mo$out_tokens.c > 0, ]
+
+ot_model <- do.call(rbind, lapply(sort(unique(as.character(mo$model))), function(mm) {
+  s <- mo[mo$model == mm, ]
+  wp <- tryCatch(wilcox.test(s$out_tokens.t, s$out_tokens.c, paired = TRUE)$p.value,
+                 error = function(e) NA)
+  data.frame(model = mm, n_pairs = nrow(s),
+             mean_out_control = round(mean(s$out_tokens.c), 1),
+             mean_out_treatment = round(mean(s$out_tokens.t), 1),
+             pct_change = round(100 * (mean(s$out_tokens.t) / mean(s$out_tokens.c) - 1), 1),
+             wilcoxon_p = signif(wp, 4))
+}))
+write.csv(ot_model, "results/stats_outtokens_by_model.csv", row.names = FALSE)
+
+if (!is.null(mo$tier) && any(!is.na(mo$tier))) {
+  ot_tier <- do.call(rbind, lapply(sort(unique(as.character(mo$tier))), function(tt) {
+    s <- mo[as.character(mo$tier) == tt, ]
+    data.frame(tier = tt, n_pairs = nrow(s),
+               mean_out_control = round(mean(s$out_tokens.c), 1),
+               mean_out_treatment = round(mean(s$out_tokens.t), 1),
+               pct_change = round(100 * (mean(s$out_tokens.t) / mean(s$out_tokens.c) - 1), 1))
+  }))
+  write.csv(ot_tier, "results/stats_outtokens_by_tier.csv", row.names = FALSE)
+
+  cells <- unique(mo[, c("model", "tier")])
+  ot_cell <- do.call(rbind, lapply(seq_len(nrow(cells)), function(i) {
+    s <- mo[mo$model == cells$model[i] & as.character(mo$tier) == as.character(cells$tier[i]), ]
+    data.frame(model = cells$model[i], tier = as.character(cells$tier[i]), n_pairs = nrow(s),
+               pct_change = round(100 * (mean(s$out_tokens.t) / mean(s$out_tokens.c) - 1), 1))
+  }))
+  ot_cell <- ot_cell[order(ot_cell$model, ot_cell$tier), ]
+  write.csv(ot_cell, "results/stats_outtokens_model_by_tier.csv", row.names = FALSE)
+}
+
+# ---------------------------------------------------------------------------
 # 4. Constraint adherence rate by model x arm
 # ---------------------------------------------------------------------------
 con_rows <- list()
