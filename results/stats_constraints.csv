@@ -1,4 +1,8 @@
 "model","arm","n","constraint_ok_rate"
+"claude-opus","control",468,1
+"claude-opus","treatment",468,1
+"claude-sonnet","control",468,1
+"claude-sonnet","treatment",468,1
 "gemma3:27b","control",468,0.9762
 "gemma3:27b","treatment",468,0.9874
 "gemma4:26b","control",468,1

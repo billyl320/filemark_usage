@@ -1,71 +1,87 @@
 === lm(score ~ arm * model) ===
-                                         Estimate Std. Error     t value
-(Intercept)                          0.6362179487 0.02127655 29.90231361
-armtreatment                         0.0280982906 0.03008958  0.93382130
-modelgemma4:26b                     -0.2754630342 0.03008958 -9.15476507
-modelllama3.1:latest                -0.0839739316 0.03008958 -2.79079775
-modelqwen2.5-coder:14b              -0.0008547009 0.03008958 -0.02840521
-modelqwen3-coder:30b                -0.0135683761 0.03008958 -0.45093272
-armtreatment:modelgemma4:26b        -0.0090455128 0.04255309 -0.21257005
-armtreatment:modelllama3.1:latest    0.0722566239 0.04255309  1.69803464
-armtreatment:modelqwen2.5-coder:14b  0.0224358974 0.04255309  0.52724482
-armtreatment:modelqwen3-coder:30b    0.0431623932 0.04255309  1.01431861
+                                         Estimate Std. Error       t value
+(Intercept)                          1.000000e+00 0.01798322  5.560740e+01
+armtreatment                         5.878310e-16 0.02543211  2.311373e-14
+modelclaude-sonnet                  -3.561966e-04 0.02543211 -1.400578e-02
+modelgemma3:27b                     -3.637821e-01 0.02543211 -1.430405e+01
+modelgemma4:26b                     -6.392451e-01 0.02543211 -2.513535e+01
+modelllama3.1:latest                -4.477560e-01 0.02543211 -1.760593e+01
+modelqwen2.5-coder:14b              -3.646368e-01 0.02543211 -1.433765e+01
+modelqwen3-coder:30b                -3.773504e-01 0.02543211 -1.483756e+01
+armtreatment:modelclaude-sonnet     -1.068590e-03 0.03596643 -2.971075e-02
+armtreatment:modelgemma3:27b         2.809829e-02 0.03596643  7.812365e-01
+armtreatment:modelgemma4:26b         1.905278e-02 0.03596643  5.297378e-01
+armtreatment:modelllama3.1:latest    1.003549e-01 0.03596643  2.790238e+00
+armtreatment:modelqwen2.5-coder:14b  5.053419e-02 0.03596643  1.405038e+00
+armtreatment:modelqwen3-coder:30b    7.126068e-02 0.03596643  1.981311e+00
                                          Pr(>|t|)
-(Intercept)                         6.497070e-180
-armtreatment                         3.504444e-01
-modelgemma4:26b                      7.969371e-20
-modelllama3.1:latest                 5.279180e-03
-modelqwen2.5-coder:14b               9.773402e-01
-modelqwen3-coder:30b                 6.520590e-01
-armtreatment:modelgemma4:26b         8.316716e-01
-armtreatment:modelllama3.1:latest    8.956784e-02
-armtreatment:modelqwen2.5-coder:14b  5.980486e-01
-armtreatment:modelqwen3-coder:30b    3.104833e-01
+(Intercept)                          0.000000e+00
+armtreatment                         1.000000e+00
+modelclaude-sonnet                   9.888258e-01
+modelgemma3:27b                      1.005835e-45
+modelgemma4:26b                     3.636279e-133
+modelllama3.1:latest                 7.996865e-68
+modelqwen2.5-coder:14b               6.293423e-46
+modelqwen3-coder:30b                 5.216773e-49
+armtreatment:modelclaude-sonnet      9.762986e-01
+armtreatment:modelgemma3:27b         4.346917e-01
+armtreatment:modelgemma4:26b         5.963118e-01
+armtreatment:modelllama3.1:latest    5.282189e-03
+armtreatment:modelqwen2.5-coder:14b  1.600576e-01
+armtreatment:modelqwen3-coder:30b    4.759825e-02
 
 === lm(score ~ arm * tier)  [headline interaction] ===
-                       Estimate  Std. Error     t value     Pr(>|t|)
-(Intercept)          0.56144594 0.005190438 108.1692759 0.000000e+00
-armtreatment         0.05386017 0.007340388   7.3375100 2.552954e-13
-tier.L              -0.89961361 0.012713925 -70.7581332 0.000000e+00
-tier.Q              -0.20614208 0.012713925 -16.2138816 1.465597e-57
-tier.C               0.23236685 0.012713925  18.2765629 3.954889e-72
-tier^4               0.14126853 0.012713925  11.1113235 2.497175e-28
-tier^5               0.02372178 0.012713925   1.8658107 6.213053e-02
-armtreatment:tier.L  0.01159507 0.017980205   0.6448795 5.190370e-01
-armtreatment:tier.Q -0.12333015 0.017980205  -6.8592181 7.827955e-12
-armtreatment:tier.C -0.07877220 0.017980205  -4.3810513 1.206978e-05
-armtreatment:tier^4  0.08311943 0.017980205   4.6228297 3.887564e-06
-armtreatment:tier^5  0.16505592 0.017980205   9.1798686 6.341251e-20
+                        Estimate  Std. Error     t value     Pr(>|t|)
+(Intercept)          0.686696215 0.005866100 117.0617934 0.000000e+00
+armtreatment         0.038318895 0.008295919   4.6190057 3.929650e-06
+tier.L              -0.642398689 0.014368952 -44.7074130 0.000000e+00
+tier.Q              -0.147410901 0.014368952 -10.2589874 1.652496e-24
+tier.C               0.166090106 0.014368952  11.5589572 1.317221e-30
+tier^4               0.100848398 0.014368952   7.0184934 2.468736e-12
+tier^5               0.016963359 0.014368952   1.1805564 2.378219e-01
+armtreatment:tier.L  0.008829565 0.020320767   0.4345094 6.639329e-01
+armtreatment:tier.Q -0.088592647 0.020320767  -4.3597097 1.322308e-05
+armtreatment:tier.C -0.055924511 0.020320767  -2.7520866 5.938008e-03
+armtreatment:tier^4  0.059197924 0.020320767   2.9131737 3.589871e-03
+armtreatment:tier^5  0.117954786 0.020320767   5.8046423 6.752567e-09
 
 === glm(correct ~ arm * model, binomial) ===
-                                       Estimate Std. Error    z value
-(Intercept)                          0.24914405 0.09316829  2.6741293
-armtreatment                         0.33067444 0.13403747  2.4670299
-modelgemma4:26b                     -0.82896255 0.13403747 -6.1845583
-modelllama3.1:latest                -0.47228760 0.13165932 -3.5871946
-modelqwen2.5-coder:14b              -0.06917267 0.13151705 -0.5259597
-modelqwen3-coder:30b                -0.02600050 0.13165932 -0.1974832
-armtreatment:modelgemma4:26b        -0.25712575 0.19067835 -1.3484790
-armtreatment:modelllama3.1:latest    0.32650759 0.18861548  1.7310753
-armtreatment:modelqwen2.5-coder:14b  0.18250136 0.19025727  0.9592346
-armtreatment:modelqwen3-coder:30b    0.20742680 0.19096096  1.0862262
-                                        Pr(>|z|)
-(Intercept)                         7.492356e-03
-armtreatment                        1.362390e-02
-modelgemma4:26b                     6.227659e-10
-modelllama3.1:latest                3.342548e-04
-modelqwen2.5-coder:14b              5.989162e-01
-modelqwen3-coder:30b                8.434494e-01
-armtreatment:modelgemma4:26b        1.775044e-01
-armtreatment:modelllama3.1:latest   8.343834e-02
-armtreatment:modelqwen2.5-coder:14b 3.374406e-01
-armtreatment:modelqwen3-coder:30b   2.773789e-01
+                                         Estimate Std. Error       z value
+(Intercept)                          1.856607e+01   301.5091  6.157715e-02
+armtreatment                        -3.947823e-07   426.3982 -9.258536e-10
+modelclaude-sonnet                  -1.241974e+01   301.5107 -4.119170e-02
+modelgemma3:27b                     -1.831692e+01   301.5091 -6.075082e-02
+modelgemma4:26b                     -1.914589e+01   301.5091 -6.350020e-02
+modelllama3.1:latest                -1.878921e+01   301.5091 -6.231723e-02
+modelqwen2.5-coder:14b              -1.838610e+01   301.5091 -6.098024e-02
+modelqwen3-coder:30b                -1.834293e+01   301.5091 -6.083706e-02
+armtreatment:modelclaude-sonnet     -1.392739e+00   426.3997 -3.266275e-03
+armtreatment:modelgemma3:27b         3.306748e-01   426.3982  7.755070e-04
+armtreatment:modelgemma4:26b         7.354908e-02   426.3982  1.724892e-04
+armtreatment:modelllama3.1:latest    6.571824e-01   426.3982  1.541241e-03
+armtreatment:modelqwen2.5-coder:14b  5.131762e-01   426.3982  1.203514e-03
+armtreatment:modelqwen3-coder:30b    5.381016e-01   426.3982  1.261970e-03
+                                     Pr(>|z|)
+(Intercept)                         0.9508996
+armtreatment                        1.0000000
+modelclaude-sonnet                  0.9671431
+modelgemma3:27b                     0.9515577
+modelgemma4:26b                     0.9493682
+modelllama3.1:latest                0.9503102
+modelqwen2.5-coder:14b              0.9513749
+modelqwen3-coder:30b                0.9514890
+armtreatment:modelclaude-sonnet     0.9973939
+armtreatment:modelgemma3:27b        0.9993812
+armtreatment:modelgemma4:26b        0.9998624
+armtreatment:modelllama3.1:latest   0.9987703
+armtreatment:modelqwen2.5-coder:14b 0.9990397
+armtreatment:modelqwen3-coder:30b   0.9989931
 
 === anova lm(total_tokens ~ arm * model) ===
-              Df    Sum Sq   Mean Sq F value Pr(>F)    
-arm            1 2.185e+07 2.185e+07   2.534  0.111    
-model          4 5.722e+09 1.430e+09 165.930 <2e-16 ***
-arm:model      4 3.705e+07 9.261e+06   1.074  0.367    
-Residuals   4669 4.025e+10 8.621e+06                   
+              Df    Sum Sq   Mean Sq  F value Pr(>F)    
+arm            1 5.681e+06 5.681e+06    0.318  0.573    
+model          6 6.959e+11 1.160e+11 6490.068 <2e-16 ***
+arm:model      6 6.383e+07 1.064e+07    0.595  0.734    
+Residuals   6537 1.168e+11 1.787e+07                    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1

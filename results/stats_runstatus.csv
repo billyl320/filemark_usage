@@ -1,4 +1,8 @@
 "model","arm","n","error","runs_fail","correct"
+"claude-opus","control",468,0,0,1
+"claude-opus","treatment",468,0,0,1
+"claude-sonnet","control",468,0,0.0021,0.9979
+"claude-sonnet","treatment",468,0,0.0085,0.9915
 "gemma3:27b","control",468,0.1517,0.2863,0.562
 "gemma3:27b","treatment",468,0.2628,0.0962,0.641
 "gemma4:26b","control",468,0.25,0.391,0.359
