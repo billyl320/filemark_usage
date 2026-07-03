@@ -43,12 +43,18 @@ for (mm in models) for (aa in c("control", "treatment")) {
 }
 open_png("fig_correctness.png")
 bold_par(mar = c(7.5, 4.5, 3, 1))
-bp <- barplot(rate, beside = TRUE, col = cols, ylim = c(0, 1.05),
-              names.arg = short(models), las = 2, ylab = "Correctness rate",
-              main = "Correctness by model and arm")
+bp <- barplot(rate, beside = TRUE, col = cols, ylim = c(0, 1.28),
+              names.arg = rep("", length(models)), ylab = "Correctness rate",
+              main = "Correctness by model and arm", yaxt = "n")
+axis(2, at = seq(0, 1, 0.2), font = 2)
+# 45-degree model labels (reviewer feedback)
+text(x = colMeans(bp), y = -0.04, labels = short(models),
+     srt = 45, adj = 1, xpd = TRUE, font = 2, cex = 1.05)
 arrows(bp, lo, bp, hi, angle = 90, code = 3, length = 0.04, col = "black", lwd = 2)
-legend("top", legend = c("control", "treatment (FileMark)"), fill = cols,
-       bty = "n", horiz = TRUE, text.font = 2, cex = 1.05)
+# legend inside the reserved 1.05-1.28 band so it cannot be cut off
+legend(x = mean(range(bp)), y = 1.27, xjust = 0.5,
+       legend = c("Control", "Treatment (FileMark)"), fill = cols,
+       bty = "n", horiz = TRUE, text.font = 2, cex = 1.1, xpd = TRUE)
 dev.off()
 
 # ---------------------------------------------------------------------------
@@ -61,9 +67,11 @@ mtok <- merge(oc, ot, by = c("model", "task_id", "tier", "rep"), suffixes = c(".
 mtok <- mtok[is.finite(mtok$out_tokens.c) & is.finite(mtok$out_tokens.t) &
              mtok$out_tokens.c > 0 & mtok$out_tokens.t > 0, ]
 
-open_png("fig_tokens.png", w = 1700, h = 1250)
+# rendered large and placed as a two-column figure* in the paper
+png(file.path(plotdir, "fig_tokens.png"), width = 2600, height = 1500,
+    res = 150, pointsize = 26)
 nm <- length(models)
-par(mfrow = c(ceiling(nm / 3), 3), oma = c(0, 0, 3, 0))
+par(mfrow = c(2, 4), oma = c(0, 0, 3, 0))
 bold_par(mar = c(2.6, 4.2, 3, 0.8))
 for (mm in models) {
   s <- mtok[mtok$model == mm, ]
@@ -151,9 +159,10 @@ if (!is.null(d$tier) && any(!is.na(d$tier))) {
 # Fig 5: run-status by model — GROUPED bars (control vs treatment side by side
 #        within each status category), one panel per model.
 # ---------------------------------------------------------------------------
-sc_status <- c(error = "firebrick", runs_fail = "gold", correct = "forestgreen")
-open_png("fig_runstatus.png", w = 1700, h = 1250)
-par(mfrow = c(ceiling((length(models) + 1) / 3), 3), oma = c(0, 0, 3, 0))
+# rendered large and placed as a two-column figure* in the paper
+png(file.path(plotdir, "fig_runstatus.png"), width = 2600, height = 1500,
+    res = 150, pointsize = 26)
+par(mfrow = c(2, 4), oma = c(0, 0, 3, 0))
 bold_par(mar = c(3.2, 4.2, 3, 0.8))
 for (mm in models) {
   mat <- sapply(c("control", "treatment"), function(aa) {
@@ -168,8 +177,9 @@ for (mm in models) {
           cex.names = 1.05)
 }
 plot.new()
-legend("center", legend = c("control", "treatment (FileMark)"), fill = cols,
-       bty = "n", cex = 1.2, text.font = 2)
+legend("left", legend = c("Control", "Treatment", "(FileMark)"),
+       fill = c(cols, NA), border = c("black", "black", NA),
+       bty = "n", cex = 1.0, text.font = 2)
 mtext("Run status by model: control vs. treatment within each category",
       outer = TRUE, cex = 1.25, font = 2)
 dev.off()
