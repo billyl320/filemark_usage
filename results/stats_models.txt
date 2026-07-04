@@ -45,6 +45,30 @@ armtreatment:tier.C -0.055924511 0.020320767  -2.7520866 5.938008e-03
 armtreatment:tier^4  0.059197924 0.020320767   2.9131737 3.589871e-03
 armtreatment:tier^5  0.117954786 0.020320767   5.8046423 6.752567e-09
 
+=== two-way ANOVA F-tests on the same model ===
+Analysis of Variance Table
+
+Response: score
+            Df Sum Sq Mean Sq F value    Pr(>F)    
+arm          1   2.41   2.405  21.335 3.930e-06 ***
+tier         5 530.32 106.063 940.854 < 2.2e-16 ***
+arm:tier     5   7.77   1.555  13.790 1.999e-13 ***
+Residuals 6540 737.26   0.113                      
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+=== robustness: rank-transform ANOVA, F on rank(score) ~ arm * tier ===
+Analysis of Variance Table
+
+Response: rank(score)
+            Df     Sum Sq    Mean Sq F value    Pr(>F)    
+arm          1   51376745   51376745  36.061 2.015e-09 ***
+tier         5 6296066361 1259213272 883.825 < 2.2e-16 ***
+arm:tier     5  185972356   37194471  26.106 < 2.2e-16 ***
+Residuals 6540 9317740304    1424731                      
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
 === glm(correct ~ arm * model, binomial) ===
                                          Estimate Std. Error       z value
 (Intercept)                          1.856607e+01   301.5091  6.157715e-02

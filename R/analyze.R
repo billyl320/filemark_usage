@@ -33,6 +33,10 @@ corr_rows <- lapply(c(models, "POOLED"), function(mm) {
              mcnemar_p = signif(mc, 4))
 })
 corr <- do.call(rbind, corr_rows)
+# Holm correction over the per-model family (exclude the pooled row)
+fam <- corr$model != "POOLED"
+corr$mcnemar_p_holm <- NA
+corr$mcnemar_p_holm[fam] <- signif(p.adjust(corr$mcnemar_p[fam], method = "holm"), 4)
 write.csv(corr, "results/stats_correctness.csv", row.names = FALSE)
 
 # ---------------------------------------------------------------------------
@@ -89,6 +93,8 @@ if (!is.null(pr$tier) && any(!is.na(pr$tier))) {
   tier_rows <- lapply(tiers, function(tt) {
     sub <- pr[as.character(pr$tier) == tt, ]
     diff <- sub$score_t - sub$score_c
+    # nonparametric primary (reviewer feedback); paired t kept as sensitivity
+    wp <- tryCatch(wilcox.test(sub$score_t, sub$score_c, paired = TRUE)$p.value, error = function(e) NA)
     tp <- tryCatch(t.test(sub$score_t, sub$score_c, paired = TRUE)$p.value, error = function(e) NA)
     data.frame(tier = tt, n_pairs = nrow(sub),
                score_control = round(mean(sub$score_c), 4),
@@ -96,9 +102,11 @@ if (!is.null(pr$tier) && any(!is.na(pr$tier))) {
                score_diff = round(mean(diff), 4),
                median_tokens_control = round(median(sub$tokens_c, na.rm = TRUE), 0),
                median_tokens_treatment = round(median(sub$tokens_t, na.rm = TRUE), 0),
-               ttest_p = signif(tp, 4))
+               wilcoxon_p = signif(wp, 4), ttest_p_sensitivity = signif(tp, 4))
   })
-  write.csv(do.call(rbind, tier_rows), "results/stats_score_by_tier.csv", row.names = FALSE)
+  tiertab <- do.call(rbind, tier_rows)
+  tiertab$wilcoxon_p_holm <- signif(p.adjust(tiertab$wilcoxon_p, method = "holm"), 4)
+  write.csv(tiertab, "results/stats_score_by_tier.csv", row.names = FALSE)
 }
 
 # ---------------------------------------------------------------------------
@@ -120,6 +128,7 @@ ot_model <- do.call(rbind, lapply(sort(unique(as.character(mo$model))), function
              pct_change = round(100 * (mean(s$out_tokens.t) / mean(s$out_tokens.c) - 1), 1),
              wilcoxon_p = signif(wp, 4))
 }))
+ot_model$wilcoxon_p_holm <- signif(p.adjust(ot_model$wilcoxon_p, method = "holm"), 4)
 write.csv(ot_model, "results/stats_outtokens_by_model.csv", row.names = FALSE)
 
 if (!is.null(mo$tier) && any(!is.na(mo$tier))) {
@@ -165,6 +174,11 @@ if (!is.null(d$tier)) {
   cat("\n=== lm(score ~ arm * tier)  [headline interaction] ===\n")
   ls2 <- tryCatch(lm(score ~ arm * tier, data = d), error = function(e) e)
   if (inherits(ls2, "lm")) print(summary(ls2)$coefficients) else cat("failed:", conditionMessage(ls2), "\n")
+  cat("\n=== two-way ANOVA F-tests on the same model ===\n")
+  if (inherits(ls2, "lm")) print(anova(ls2))
+  cat("\n=== robustness: rank-transform ANOVA, F on rank(score) ~ arm * tier ===\n")
+  lr <- tryCatch(lm(rank(score) ~ arm * tier, data = d), error = function(e) e)
+  if (inherits(lr, "lm")) print(anova(lr)) else cat("failed:", conditionMessage(lr), "\n")
 }
 cat("\n=== glm(correct ~ arm * model, binomial) ===\n")
 g <- tryCatch(glm(correct ~ arm * model, data = d, family = binomial), error = function(e) e)
