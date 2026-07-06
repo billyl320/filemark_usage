@@ -1,0 +1,256 @@
+FileMark experiment — content-parity audit
+Generated: 2026-07-06 09:20:59.756286
+======================================================================
+
+AUDIT 1 — task inputs (treatment comments vs control items)
+
+  t1_diag_01       treatment=5 control=5 OK
+  t1_kfold_01      treatment=3 control=3 OK
+  t1_ml_01         treatment=3 control=3 OK
+  t1_pipe_01       treatment=3 control=3 OK
+  t1_reshape_01    treatment=4 control=4 OK
+  t1_stat_01       treatment=3 control=3 OK
+  t2_lib_01        treatment=2 control=2 OK
+  t2_lib_02        treatment=2 control=2 OK
+  t2_lib_03        treatment=2 control=2 OK
+  t2_lib_04        treatment=2 control=2 OK
+  t2_lib_05        treatment=2 control=2 OK
+  t2_lib_06        treatment=2 control=2 OK
+  t3_lib_01        treatment=3 control=3 OK
+  t3_lib_02        treatment=3 control=3 OK
+  t3_lib_03        treatment=3 control=3 OK
+  t3_lib_04        treatment=3 control=3 OK
+  t3_lib_05        treatment=3 control=3 OK
+  t3_lib_06        treatment=3 control=3 OK
+  t4_lib_01        treatment=4 control=4 OK
+  t4_lib_02        treatment=4 control=4 OK
+  t4_lib_03        treatment=4 control=4 OK
+  t4_lib_04        treatment=4 control=4 OK
+  t4_lib_05        treatment=4 control=4 OK
+  t4_lib_06        treatment=4 control=4 OK
+  t5_lib_01        treatment=4 control=4 OK
+  t5_lib_02        treatment=4 control=4 OK
+  t5_lib_03        treatment=4 control=4 OK
+  t5_lib_04        treatment=4 control=4 OK
+  t5_lib_05        treatment=4 control=4 OK
+  t5_lib_06        treatment=4 control=4 OK
+  t6_lib_01        treatment=5 control=5 OK
+  t6_lib_02        treatment=5 control=5 OK
+  t6_lib_03        treatment=5 control=5 OK
+  t6_lib_04        treatment=5 control=5 OK
+  t6_lib_05        treatment=5 control=5 OK
+  t6_lib_06        treatment=5 control=5 OK
+  => 36/36 tasks matched, 0 mismatches
+
+AUDIT 2 — every stored run prompt (what models actually received)
+
+  prompts audited: 6552
+  complete control/treatment pairs: 3276
+  pairs with mismatched item counts: 0
+
+----------------------------------------------------------------------
+EXAMPLE — t1_stat_01
+----------------------------------------------------------------------
+
+--- TREATMENT input (tasks/t1_stat_01/feedback.md) ---
+# Feedback: seed.R
+File: `/home/billy/Documents/Projects/research/filemark_usage/tasks/t1_stat_01/seed.R`
+Exported: deterministic (generated)
+
+---
+
+## Comment 1 (line 3)
+
+**Selected text:**
+```
+model <- lm(mpg ~ wt, data = d)
+```
+
+**Feedback:** This model omits an important predictor. Add 'hp' so the formula is mpg ~ wt + hp.
+
+---
+
+## Comment 2 (line 4)
+
+**Selected text:**
+```
+print(coef(model))
+```
+
+**Feedback:** Printing only coefficients is insufficient. Replace this with storing summary(model) in a variable named 'model_summary' and printing it.
+
+---
+
+## Comment 3 (line 4)
+
+**Selected text:**
+```
+print(coef(model))
+```
+
+**Feedback:** Also extract the adjusted R-squared and store it in a variable named 'adj_r2'.
+
+---
+
+
+--- CONTROL input (tasks/t1_stat_01/prompt_control.txt) ---
+Please make the following changes to the script:
+
+1. Add predictor 'hp' to the model (formula mpg ~ wt + hp).
+2. Store summary(model) in a variable 'model_summary' and print it (instead of only coefficients).
+3. Store the model's adjusted R-squared in a variable named 'adj_r2'.
+
+Real sent-prompt pair for independent inspection:
+  results/runs/claude_opus__t1_stat_01__rep01__treatment/prompt.txt
+  results/runs/claude_opus__t1_stat_01__rep01__control/prompt.txt
+
+----------------------------------------------------------------------
+EXAMPLE — t4_lib_01
+----------------------------------------------------------------------
+
+--- TREATMENT input (tasks/t4_lib_01/feedback.md) ---
+# Feedback: seed.R
+File: `/home/billy/Documents/Projects/research/filemark_usage/tasks/t4_lib_01/seed.R`
+Exported: deterministic (generated)
+
+---
+
+## Comment 1 (line 36)
+
+**Selected text:**
+```
+gm <- tapply(d$y, d$g, median)       # [block 3]
+```
+
+**Feedback:** This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).
+
+---
+
+## Comment 2 (line 68)
+
+**Selected text:**
+```
+mu <- mean(d$x3)                     # [block 7]
+```
+
+**Feedback:** x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+
+---
+
+## Comment 3 (line 131)
+
+**Selected text:**
+```
+cnt <- sum(d$x1 > 0)                 # [block 15]
+```
+
+**Feedback:** The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+
+---
+
+## Comment 4 (line 138)
+
+**Selected text:**
+```
+m <- lm(y ~ x1, data = d)            # [block 16]
+```
+
+**Feedback:** This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.
+
+---
+
+
+--- CONTROL input (tasks/t4_lib_01/prompt_control.txt) ---
+Please make the following changes to the script:
+
+1. Compute group means of y by g (mean, not median).
+2. Compute the mean of x3 with na.rm = TRUE so it is not NA.
+3. Count observations with x1 > 1 (not > 0).
+4. Include x2 in the linear model (y ~ x1 + x2) for this block.
+
+Real sent-prompt pair for independent inspection:
+  results/runs/claude_opus__t4_lib_01__rep01__treatment/prompt.txt
+  results/runs/claude_opus__t4_lib_01__rep01__control/prompt.txt
+
+----------------------------------------------------------------------
+EXAMPLE — t6_lib_01
+----------------------------------------------------------------------
+
+--- TREATMENT input (tasks/t6_lib_01/feedback.md) ---
+# Feedback: seed.R
+File: `/home/billy/Documents/Projects/research/filemark_usage/tasks/t6_lib_01/seed.R`
+Exported: deterministic (generated)
+
+---
+
+## Comment 1 (line 427)
+
+**Selected text:**
+```
+cnt <- sum(d$x1 > 0)                 # [block 35]
+```
+
+**Feedback:** The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+
+---
+
+## Comment 2 (line 532)
+
+**Selected text:**
+```
+gm <- tapply(d$y, d$g, median)       # [block 48]
+```
+
+**Feedback:** This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).
+
+---
+
+## Comment 3 (line 714)
+
+**Selected text:**
+```
+m <- lm(y ~ x1, data = d)            # [block 71]
+```
+
+**Feedback:** This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.
+
+---
+
+## Comment 4 (line 779)
+
+**Selected text:**
+```
+z <- (d$x1 - mean(d$x1)) / var(d$x1) # [block 79]
+```
+
+**Feedback:** Standardizing divides by the standard deviation, not the variance. Use sd(d$x1) so the result has unit SD.
+
+---
+
+## Comment 5 (line 844)
+
+**Selected text:**
+```
+mu <- mean(d$x3)                     # [block 87]
+```
+
+**Feedback:** x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+
+---
+
+
+--- CONTROL input (tasks/t6_lib_01/prompt_control.txt) ---
+Please make the following changes to the script:
+
+1. Count observations with x1 > 1 (not > 0).
+2. Compute group means of y by g (mean, not median).
+3. Include x2 in the linear model (y ~ x1 + x2) for this block.
+4. Standardize x1 by dividing by sd(x1) (so sdz == 1).
+5. Compute the mean of x3 with na.rm = TRUE so it is not NA.
+
+Real sent-prompt pair for independent inspection:
+  results/runs/claude_opus__t6_lib_01__rep01__treatment/prompt.txt
+  results/runs/claude_opus__t6_lib_01__rep01__control/prompt.txt
+
+======================================================================
+VERDICT: PARITY CONFIRMED — every pair carried identical change items.
