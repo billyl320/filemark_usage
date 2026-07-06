@@ -1,0 +1,33 @@
+# Citation audit — paper/main.bib
+
+Date: 2026-07-06. Method: every bibliography entry independently verified against authoritative
+records (publisher pages, DOI resolvers, ACM/IEEE digital libraries, ACL Anthology, Crossref,
+OpenReview/proceedings pages, live URLs) by a fan-out of 19 verification agents, one per entry.
+
+**Result: 19/19 VERIFIED. No fabricated references. No field discrepancies requiring correction.**
+
+| Key | Verdict | Authoritative source checked |
+|---|---|---|
+| bacchelli_expectations_2013 | VERIFIED | ACM DL + IEEE DOI 10.1109/ICSE.2013.6606617 |
+| tufano_using_2022 | VERIFIED | ACM DL 10.1145/3510003.3510621; ICSE'22 program |
+| li_automating_2022 | VERIFIED | dblp; ACM DL 10.1145/3540250.3549081 |
+| xia_automated_2023 | VERIFIED | Illinois Experts; ICSE 2023 program |
+| barke_grounded_2023 | VERIFIED | Crossref 10.1145/3586030 |
+| vaithilingam_expectation_2022 | VERIFIED | ACM DL 10.1145/3491101.3519665 |
+| jimenez_swebench_2024 | VERIFIED | ICLR 2024 proceedings; OpenReview |
+| liu_is_2023 | VERIFIED | OpenReview (NeurIPS 2023 spotlight) |
+| wei_chainofthought_2022 | VERIFIED | NeurIPS 2022 proceedings; dblp |
+| schwartz_green_2020 | VERIFIED | CACM 63(12) via DOI 10.1145/3381831 |
+| strubell_energy_2019 | VERIFIED | ACL Anthology P19-1355 |
+| luccioni_power_2024 | VERIFIED | ACM DL 10.1145/3630106.3658542; FAccT 2024 proceedings |
+| wilcoxon_individual_1945 | VERIFIED | Crossref/JSTOR 10.2307/3001968 |
+| mcnemar_note_1947 | VERIFIED | Springer 10.1007/BF02295996 |
+| holm_simple_1979 | VERIFIED | Semantic Scholar + corroborating bibliographic sources |
+| shadish_experimental_2002 | VERIFIED | Publisher/bibliographic records |
+| gundersen_state_2018 | VERIFIED | AAAI paper page + OJS citation record |
+| lamberti_filemark_2026 | VERIFIED | Live VS Code Marketplace listing (fetched) |
+| rcore_r_2025 | VERIFIED | https://www.R-project.org/ (live) |
+
+Cosmetic notes (not corrected — both forms acceptable): ICSE'23 title casing "Pre-trained" vs
+"Pre-Trained"; SWE-bench official casing "Real-world Github"; optional fuller author first names
+for liu_is_2023. Raw per-entry verification details are preserved in the session workflow journal.

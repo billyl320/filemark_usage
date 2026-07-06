@@ -1,0 +1,28 @@
+% tikz_scoring.tex — scoring pipeline (print version of the slides flowchart).
+\begin{tikzpicture}[
+    font=\small\bfseries,
+    >={Stealth[length=2.4mm]},
+    node distance=3.5mm and 5mm,
+    box/.style={draw, line width=0.5pt, rounded corners=2pt, align=center,
+                inner sep=3.5pt, minimum height=8mm, fill=gray!8, text=black,
+                text width=34mm},
+    bad/.style={box, fill=red!12, text width=30mm},
+    good/.style={box, fill=green!12, text width=30mm},
+    arr/.style={->, line width=1pt, black!70}
+  ]
+  \node[box] (out) {model output};
+  \node[box, below=of out] (splice) {T4--T6: parse $+$\\splice by name};
+  \node[bad, right=of splice] (perr) {fails $\Rightarrow$ \texttt{error}};
+  \node[box, below=of splice] (run) {sandboxed\\\texttt{Rscript} run};
+  \node[bad, right=of run] (rerr) {throws $\Rightarrow$ \texttt{error}};
+  \node[box, below=of run] (val) {validator's\\graded checks};
+  \node[good, below left=3.5mm and -10mm of val] (score) {score $= n_{\text{pass}}/n_{\text{total}}$};
+  \node[good, below right=3.5mm and -10mm of val] (corr) {all pass $\Rightarrow$\\\texttt{correct}};
+  \draw[arr] (out) -- (splice);
+  \draw[arr] (splice) -- (perr);
+  \draw[arr] (splice) -- (run);
+  \draw[arr] (run) -- (rerr);
+  \draw[arr] (run) -- (val);
+  \draw[arr] (val) -- (score);
+  \draw[arr] (val) -- (corr);
+\end{tikzpicture}
