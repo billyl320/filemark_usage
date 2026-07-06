@@ -5,7 +5,7 @@
 
 # ---- prompt construction ----------------------------------------------------
 
-build_prompt <- function(task_dir, arm) {
+build_prompt <- function(task_dir, arm, contract = "patch") {
   meta <- json_read_file(file.path(task_dir, "meta.json"))
   seed <- paste(readLines(file.path(task_dir, "seed.R"), warn = FALSE), collapse = "\n")
   arm_block <- if (arm == "treatment") {
@@ -15,12 +15,22 @@ build_prompt <- function(task_dir, arm) {
   }
   instr <- if (nzchar(meta$task_instruction)) paste0("- ", meta$task_instruction, "\n") else ""
 
-  # output contract differs by tier size
-  out_rule <- if ((meta$output_mode %||% "full") == "patch") paste0(
+  # output contract differs by tier size; for large tiers the contract style is
+  # selectable: "patch" (function definitions; the main experiment) or
+  # "editblock" (aider-style SEARCH/REPLACE; see docs/EDITBLOCK_VALIDATION.md).
+  out_rule <- if ((meta$output_mode %||% "full") != "patch") paste0(
+    "Return the COMPLETE corrected script (every line), ready to run with Rscript.\n"
+  ) else if (identical(contract, "editblock")) paste0(
+    "This script is large. Return your changes ONLY as one or more edit blocks, nothing else. ",
+    "Each block has exactly this form:\n",
+    "<<<<<<< SEARCH\n(exact lines copied verbatim from the current script)\n",
+    "=======\n(the replacement lines)\n>>>>>>> REPLACE\n",
+    "The SEARCH text must match the current script exactly (including whitespace) and must be ",
+    "unique in the file. Use one block per change. Do not include any other text.\n"
+  ) else paste0(
     "This script is large. Return ONLY the corrected, COMPLETE definitions of the ",
     "function(s) you changed — each as a top-level assignment `name <- function(...) { ... }`. ",
-    "Do NOT return the unchanged functions, the data generator, the driver, or any commentary.\n") else paste0(
-    "Return the COMPLETE corrected script (every line), ready to run with Rscript.\n")
+    "Do NOT return the unchanged functions, the data generator, the driver, or any commentary.\n")
 
   paste0(
     "You are an expert R programmer. You are given an R script that is flawed or ",
@@ -125,10 +135,10 @@ call_claude <- function(call_id, prompt) {
 # ---- one model call end-to-end ---------------------------------------------
 # For patch-mode tasks, splice the returned functions into the seed (apply_patch).
 # Returns list with ok/patch_ok/reason, candidate path, tokens, time.
-call_model <- function(model, task_dir, arm, rep, run_dir) {
+call_model <- function(model, task_dir, arm, rep, run_dir, contract = "patch") {
   meta <- json_read_file(file.path(task_dir, "meta.json"))
   omode <- meta$output_mode %||% "full"
-  prompt <- build_prompt(task_dir, arm)
+  prompt <- build_prompt(task_dir, arm, contract)
   t0 <- Sys.time()
   resp <- if (model$provider == "ollama") call_ollama(model$call_id, prompt, rep)
           else                            call_claude(model$call_id, prompt)
@@ -147,7 +157,8 @@ call_model <- function(model, task_dir, arm, rep, run_dir) {
       writeLines("stop('no model output')", file.path(run_dir, "candidate.R"))
     } else {
       seed_lines <- readLines(file.path(task_dir, "seed.R"), warn = FALSE)
-      pr <- apply_patch(seed_lines, code)
+      pr <- if (identical(contract, "editblock")) apply_editblocks(seed_lines, code)
+            else apply_patch(seed_lines, code)
       patch_ok <- isTRUE(pr$ok); patch_reason <- pr$reason
       if (patch_ok) writeLines(pr$lines, file.path(run_dir, "candidate.R"))
       else writeLines(sprintf("stop('patch failed: %s')", gsub("'", "", pr$reason)),

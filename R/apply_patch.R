@@ -45,6 +45,55 @@ extract_functions <- function(code_text) {
   out
 }
 
+# ---- edit-block contract (aider-style SEARCH/REPLACE) ----------------------
+# See docs/EDITBLOCK_VALIDATION.md for the authoritative spec.
+# Parse blocks of the form:
+#   <<<<<<< SEARCH\n...\n=======\n...\n>>>>>>> REPLACE
+# and apply them to seed_lines by exact, unique fixed-string match.
+# Returns list(ok, lines, n_applied, n_blocks, reason).
+apply_editblocks <- function(seed_lines, patch_code_text) {
+  lines <- strsplit(patch_code_text, "\n", fixed = TRUE)[[1]]
+  is_f <- function(l, tag) grepl(paste0("^\\s*", tag), l)
+  blocks <- list(); i <- 1L; n <- length(lines)
+  while (i <= n) {
+    if (is_f(lines[i], "<{7}\\s*SEARCH")) {
+      j <- i + 1L; search <- character(0)
+      while (j <= n && !is_f(lines[j], "={7}")) { search <- c(search, lines[j]); j <- j + 1L }
+      if (j > n) break
+      k <- j + 1L; repl <- character(0)
+      while (k <= n && !is_f(lines[k], ">{7}\\s*REPLACE")) { repl <- c(repl, lines[k]); k <- k + 1L }
+      if (k > n) break
+      blocks[[length(blocks) + 1L]] <- list(search = search, replace = repl)
+      i <- k + 1L
+    } else i <- i + 1L
+  }
+  if (length(blocks) == 0L)
+    return(list(ok = FALSE, n_applied = 0L, n_blocks = 0L,
+                reason = "no parseable SEARCH/REPLACE blocks"))
+
+  text <- paste(seed_lines, collapse = "\n")
+  applied <- 0L; fails <- character(0)
+  for (b in seq_along(blocks)) {
+    st <- paste(blocks[[b]]$search, collapse = "\n")
+    if (!nzchar(trimws(st))) { fails <- c(fails, sprintf("block %d: empty search", b)); next }
+    hits <- gregexpr(st, text, fixed = TRUE)[[1]]
+    nhit <- if (identical(as.integer(hits[1]), -1L)) 0L else length(hits)
+    if (nhit == 0L) { fails <- c(fails, sprintf("block %d: no match", b)); next }
+    if (nhit > 1L)  { fails <- c(fails, sprintf("block %d: ambiguous (%d matches)", b, nhit)); next }
+    rt <- paste(blocks[[b]]$replace, collapse = "\n")
+    pre  <- substr(text, 1L, hits[1] - 1L)
+    post <- substr(text, hits[1] + attr(hits, "match.length")[1], nchar(text))
+    text <- paste0(pre, rt, post)
+    applied <- applied + 1L
+  }
+  if (applied == 0L)
+    return(list(ok = FALSE, n_applied = 0L, n_blocks = length(blocks),
+                reason = paste("no block applied:", paste(fails, collapse = "; "))))
+  list(ok = TRUE, lines = strsplit(text, "\n", fixed = TRUE)[[1]],
+       n_applied = applied, n_blocks = length(blocks),
+       reason = if (length(fails)) paste("partial:", paste(fails, collapse = "; ")) else "ok")
+}
+
 # Splice corrected functions (from model output) into the seed.
 # Returns list(ok, lines, n_replaced, reason).
 apply_patch <- function(seed_lines, patch_code_text) {

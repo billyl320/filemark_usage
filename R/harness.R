@@ -32,6 +32,7 @@ if (!mode_pilot && !mode_full) stop("specify --pilot or --full")
 target_n <- as.numeric(get_opt("--target", "100"))
 pilot_tasks_n <- as.numeric(get_opt("--pilot-tasks", "1"))  # tasks PER TIER in pilot
 reps_opt  <- get_opt("--reps")            # force exact reps (overrides --target)
+contract  <- get_opt("--contract", "patch")   # "patch" (main) or "editblock" (validation)
 out_csv   <- get_opt("--out", RESULTS_CSV) # separate CSVs for parallel local/claude jobs
 max_calls <- as.numeric(get_opt("--max-calls", "0"))  # 0 = unlimited; else stop after N new runs (batching)
 
@@ -130,11 +131,13 @@ for (ci in seq_len(nrow(grid))) {
   meta <- json_read_file(file.path(task_dir, "meta.json"))
 
   run_id <- sprintf("%s__%s__rep%02d__%s", sanitize(model$name), tid, rep, arm)
+  # non-default contracts get their own run_ids/dirs so main-run artifacts are never touched
+  if (!identical(contract, "patch")) run_id <- paste0(run_id, "__", contract)
   if (run_id %in% done_ids) { skipped <- skipped + 1L; next }
   run_dir <- file.path(RUNS_DIR, run_id)
   ts <- format(Sys.time(), "%Y-%m-%d %H:%M:%S%z")   # when this run was performed
 
-  cm <- tryCatch(call_model(model, task_dir, arm, rep, run_dir),
+  cm <- tryCatch(call_model(model, task_dir, arm, rep, run_dir, contract),
                  error = function(e) list(ok = FALSE, rate_limited = FALSE, candidate = NA,
                    prompt_tokens = NA, out_tokens = NA, total_tokens = NA, time_sec = NA))
 
