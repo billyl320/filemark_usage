@@ -1,0 +1,5 @@
+"contract","model","n_pairs","tok_control","tok_treatment","tok_pct","score_control","score_treatment","wilcoxon_p"
+"patch (main)","claude-opus",36,1241,754,-39.3,1,1,1.46e-10
+"patch (main)","claude-sonnet",36,474,408,-14.1,1,1,0.00963
+"editblock","claude-opus",36,1872,1175,-37.2,1,1,5.54e-07
+"editblock","claude-sonnet",36,1830,394,-78.5,1,0.914,1.75e-07

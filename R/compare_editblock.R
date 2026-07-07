@@ -46,9 +46,10 @@ summarize_contract <- function(d, label) {
 
 res <- rbind(summarize_contract(mm, "patch (main)"),
              summarize_contract(eb, "editblock"))
-# error rates by contract/arm (patch-parse or edit-apply failures show up here)
-err <- aggregate(list(error_rate = eb$run_status == "error"),
-                 by = list(contract = "editblock", model = eb$model, arm = eb$arm), FUN = mean)
+# error rates by model/arm (patch-parse or edit-apply failures show up here)
+err <- aggregate(list(error_rate = eb$run_status == "error",
+                      runs_fail_rate = eb$run_status == "runs_fail"),
+                 by = list(model = eb$model, arm = eb$arm), FUN = mean)
 
 write.csv(res, "results/stats_editblock_compare.csv", row.names = FALSE)
 cat("=== Token & score comparison (same cells: T4-T6, Claude, reps as run) ===\n")
