@@ -1,5 +1,6 @@
 analyze_block_2 <- function(d) {
-  m <- lm(y ~ x1 + x2, data = d)      # [block 2]
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 2]
   preds <- predict(m)
   resid <- d$y - preds
   rmse  <- sqrt(mean(resid^2))
@@ -8,13 +9,15 @@ analyze_block_2 <- function(d) {
 }
 
 analyze_block_9 <- function(d) {
-  gm <- tapply(d$y, d$g, mean)        # [block 9]
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 9]
   counts <- table(d$g)
   list(gm = gm, counts = counts)
 }
 
 analyze_block_12 <- function(d) {
-  m <- lm(y ~ x1 + x2, data = d)      # [block 12]
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 12]
   preds <- predict(m)
   resid <- d$y - preds
   rmse  <- sqrt(mean(resid^2))
@@ -23,7 +26,8 @@ analyze_block_12 <- function(d) {
 }
 
 analyze_block_16 <- function(d) {
-  cnt <- sum(d$x1 > 1)                # [block 16]
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 16]
   prop <- cnt / nrow(d)
   list(cnt = cnt, prop = prop)
 }

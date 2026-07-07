@@ -15,7 +15,7 @@ analyze_block_6 <- function(d) {
 
 analyze_block_9 <- function(d) {
   # two-predictor linear model and its in-sample RMSE
-  m <- lm(y ~ x1 + x2, data = d)      # [block 9]
+  m <- lm(y ~ x1 + x2, data = d)       # [block 9]
   preds <- predict(m)
   resid <- d$y - preds
   rmse  <- sqrt(mean(resid^2))
@@ -25,7 +25,7 @@ analyze_block_9 <- function(d) {
 
 analyze_block_12 <- function(d) {
   # standardize x1 to unit standard deviation
-  z <- (d$x1 - mean(d$x1)) / sd(d$x1) # [block 12]
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 12]
   sdz <- sd(z)
   mnz <- mean(z)
   list(sdz = sdz, mnz = mnz)

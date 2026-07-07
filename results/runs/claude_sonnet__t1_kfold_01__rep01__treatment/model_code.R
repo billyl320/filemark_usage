@@ -5,15 +5,25 @@ d <- mtcars
 
 set.seed(1)
 k <- 5
-folds <- sample(rep(1:k, length.out = nrow(d)))
+n <- nrow(d)
+folds <- sample(rep(1:k, length.out = n))
 
 fold_rmse <- numeric(k)
+
 for (i in 1:k) {
-  train <- d[folds != i, ]
-  test  <- d[folds == i, ]
-  fit   <- lm(mpg ~ wt + hp, data = train)
-  preds <- predict(fit, newdata = test)
-  fold_rmse[i] <- sqrt(mean((test$mpg - preds)^2))
+  test_idx <- which(folds == i)
+  train_idx <- which(folds != i)
+
+  train_data <- d[train_idx, ]
+  test_data <- d[test_idx, ]
+
+  fit <- lm(mpg ~ wt + hp, data = train_data)
+  preds <- predict(fit, newdata = test_data)
+
+  fold_rmse[i] <- sqrt(mean((test_data$mpg - preds)^2))
 }
 
 cv_rmse <- mean(fold_rmse)
+
+print(fold_rmse)
+print(cv_rmse)

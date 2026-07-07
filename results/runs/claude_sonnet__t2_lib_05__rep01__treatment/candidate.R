@@ -22,7 +22,7 @@ analyze_block_1 <- function(d) {
 
 analyze_block_2 <- function(d) {
   # two-predictor linear model and its in-sample RMSE
-  m <- lm(y ~ x1 + x2, data = d)            # [block 2]
+  m <- lm(y ~ x1 + x2, data = d)       # [block 2]
   preds <- predict(m)
   resid <- d$y - preds
   rmse  <- sqrt(mean(resid^2))

@@ -1,5 +1,6 @@
 analyze_block_1 <- function(d) {
-  m <- lm(y ~ x1 + x2, data = d)
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 1]
   preds <- predict(m)
   resid <- d$y - preds
   rmse  <- sqrt(mean(resid^2))
@@ -8,13 +9,15 @@ analyze_block_1 <- function(d) {
 }
 
 analyze_block_5 <- function(d) {
-  cnt <- sum(d$x1 > 1)
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 5]
   prop <- cnt / nrow(d)
   list(cnt = cnt, prop = prop)
 }
 
 analyze_block_6 <- function(d) {
-  m <- lm(y ~ x1 + x2, data = d)
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 6]
   preds <- predict(m)
   resid <- d$y - preds
   rmse  <- sqrt(mean(resid^2))
@@ -23,7 +26,8 @@ analyze_block_6 <- function(d) {
 }
 
 analyze_block_7 <- function(d) {
-  mu <- mean(d$x3, na.rm = TRUE)
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 7]
   sdv <- sd(d$x3, na.rm = TRUE)
   rng <- range(d$x3, na.rm = TRUE)
   list(mu = mu, sdv = sdv, rng = rng)

@@ -30,7 +30,7 @@ analyze_block_2 <- function(d) {
 
 analyze_block_3 <- function(d) {
   # standardize x1 to unit standard deviation
-  z <- (d$x1 - mean(d$x1)) / sd(d$x1) # [block 3]
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 3]
   sdz <- sd(z)
   mnz <- mean(z)
   list(sdz = sdz, mnz = mnz)

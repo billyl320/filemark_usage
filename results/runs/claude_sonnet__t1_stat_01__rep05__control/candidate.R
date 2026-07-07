@@ -1,4 +1,3 @@
-# Linear modeling for mtcars
 d <- mtcars
 model <- lm(mpg ~ wt + hp, data = d)
 model_summary <- summary(model)

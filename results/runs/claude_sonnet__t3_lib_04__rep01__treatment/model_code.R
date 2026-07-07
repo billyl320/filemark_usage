@@ -30,7 +30,7 @@ analyze_block_2 <- function(d) {
 
 analyze_block_3 <- function(d) {
   # two-predictor linear model and its in-sample RMSE
-  m <- lm(y ~ x1 + x2, data = d)            # [block 3]
+  m <- lm(y ~ x1 + x2, data = d)       # [block 3]
   preds <- predict(m)
   resid <- d$y - preds
   rmse  <- sqrt(mean(resid^2))
@@ -40,7 +40,7 @@ analyze_block_3 <- function(d) {
 
 analyze_block_4 <- function(d) {
   # average of x3, which contains missing values
-  mu <- mean(d$x3, na.rm = TRUE)                     # [block 4]
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 4]
   sdv <- sd(d$x3, na.rm = TRUE)
   rng <- range(d$x3, na.rm = TRUE)
   list(mu = mu, sdv = sdv, rng = rng)
