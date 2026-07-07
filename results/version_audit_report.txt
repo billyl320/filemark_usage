@@ -1,0 +1,73 @@
+=== Version & integrity audit — 2026-07-07 08:26:12-0400 ===
+
+Claude raw responses scanned: 2808
+Responses with >1 sonnet/opus id (should be 0): 0
+
+CSV rows joined: 2808 (main 1872 + editblock 936) | rows with NO resolved id: 0
+
+--- resolved version x experiment x model ---
+                            
+                             claude-opus-4-8 claude-sonnet-4-6 claude-sonnet-5
+  editblock claude-opus                  468                 0               0
+  editblock claude-sonnet                  0                 0             468
+  main (patch) claude-opus               936                 0               0
+  main (patch) claude-sonnet               0               142             794
+
+--- resolved version x day (sonnet, main experiment) ---
+            
+             claude-sonnet-4-6 claude-sonnet-5
+  2026-06-25               104               0
+  2026-06-26                38               0
+  2026-06-30                 0              10
+  2026-07-01                 0             202
+  2026-07-02                 0             278
+  2026-07-03                 0             304
+
+--- resolved version x tier (sonnet, main experiment) ---
+    
+     claude-sonnet-4-6 claude-sonnet-5
+  T1                44             112
+  T2                12             144
+  T3                15             141
+  T4                24             132
+  T5                24             132
+  T6                23             133
+
+--- within-pair version consistency (control vs treatment share a version) ---
+  main (patch)  claude-opus    complete pairs: 468 | version mismatches: 0
+  main (patch)  claude-sonnet  complete pairs: 468 | version mismatches: 2
+       task_id rep resolved_version.control resolved_version.treatment
+1823 t3_lib_05   2          claude-sonnet-5          claude-sonnet-4-6
+2761 t6_lib_06   2        claude-sonnet-4-6            claude-sonnet-5
+  editblock     claude-opus    complete pairs: 234 | version mismatches: 0
+  editblock     claude-sonnet  complete pairs: 234 | version mismatches: 0
+
+--- dataset integrity (rows vs target, dupes, call_ok) ---
+  main local (patch)           4680/4680 rows (COMPLETE) | dupes: 0 | call_ok==FALSE: 1 | errors: 1017
+  main Claude (patch)          1872/1872 rows (COMPLETE) | dupes: 0 | call_ok==FALSE: 0 | errors: 0
+  Claude edit-block             936/ 936 rows (COMPLETE) | dupes: 0 | call_ok==FALSE: 0 | errors: 0
+  local edit-block             1461/2340 rows (IN PROGRESS) | dupes: 0 | call_ok==FALSE: 0 | errors: 1168
+
+--- local edit-block format compliance (>=1 SEARCH/REPLACE block parsed+applied) ---
+  model             applied      
+1 gemma3:27b        0/57 = 0%    
+2 llama3.1:latest   2/468 = 0%   
+3 qwen2.5-coder:14b 135/468 = 29%
+4 qwen3-coder:30b   156/468 = 33%
+  (snapshot at 1461/2340 rows — re-run this audit once the local job completes)
+
+--- re-run list for version uniformity ---
+  142 sonnet-4-6 run_ids -> results/rerun_sonnet5_ids.txt
+  goal: main paper uniformly claude-sonnet-5 + claude-opus-4-8 (opus already uniform)
+
+--- experiment -> paper placement (paper/main.tex) ---
+  main local (4,680) + main Claude (1,872)  -> Results Sec. IV: tab:tokens, fig:tokens,
+      tab:correctness, fig:correctness, tab:tier, fig:tier, fig:runstatus;
+      Methods Sec. III: tab:models, tab:tiers, fig:patch, fig:scoring, fig:workflow  [PUBLISHED IN DRAFT]
+  Claude edit-block (936)                   -> Appendix A tab:editblock, to be REBUILT same-model
+      (currently shows the 144-run validation with the confounded sonnet row)  [IN DRAFT, NEEDS REBUILD]
+  local edit-block (2,340)                  -> Appendix A combined 7-model analysis:
+      format-compliance outcome + token/score on applied runs  [INTENDED, NOT YET WRITTEN]
+  preserved sonnet-4-6 rows (142)           -> Appendix A supplementary version-sensitivity note  [INTENDED]
+  version disclosure                        -> Methods III tab:models + Experimental Environment
+      + Threats paragraph (currently hedged as 'versions served during the study window')  [TO UPDATE]
