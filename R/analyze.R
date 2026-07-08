@@ -195,7 +195,7 @@ if (!is.null(d$timestamp) && any(nzchar(d$timestamp))) {
   ts <- as.POSIXct(d$timestamp, format = "%Y-%m-%d %H:%M:%S", tz = "")
   ts <- ts[!is.na(ts)]
   if (length(ts)) {
-    day <- as.Date(ts)
+    day <- as.Date(ts, tz = "")  # bucket by LOCAL day (timestamps carry -0400; as.Date defaults to UTC)
     per_day <- as.data.frame(table(date = day), stringsAsFactors = FALSE)
     names(per_day) <- c("date", "n_runs")
     write.csv(per_day, "results/run_dates.csv", row.names = FALSE)

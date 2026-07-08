@@ -1,0 +1,33 @@
+# ... (previous code)
+
+# Block 2: Updated to include x2
+# [Lines 160-165 approx]
+# ...
+m <- lm(y ~ x1 + x2, data = d) 
+# ...
+
+# Block 25: Updated to use sd() instead of var()
+# [Lines 340-345 approx]
+# ...
+z <- (x - mean(x)) / sd(x)
+# ...
+
+# Block 50: Updated to use sd() instead of var()
+# [Lines 540-545 approx]
+# ...
+z <- (x - mean(x)) / sd(x)
+# ...
+
+# Block 73: Updated to handle NAs
+# [Lines 730-735 approx]
+# ...
+mu <- mean(d$x3, na.rm = TRUE)
+# ...
+
+# Block 76: Updated threshold from 0 to 1
+# [Lines 760-765 approx]
+# ...
+cnt <- sum(d$x1 > 1)
+# ...
+
+# ... (rest of the code)

@@ -1,0 +1,15 @@
+# ---- driver ----
+set.seed(42)
+d <- make_data()
+
+# Analyze block 15: Count observations with x1 > 1
+res_15 <- analyze_block_15(d)
+
+# Analyze block 16: Compute group means of y by g (mean, not median)
+res_13 <- analyze_block_13(d) # Changed to mean
+
+# Analyze block 20: Count observations with x1 > 1
+res_20 <- analyze_block_20(d)
+
+# Analyze block 26: Compute group means of y by g (mean, not median)
+res_16 <- analyze_block_16(d) # Changed to mean

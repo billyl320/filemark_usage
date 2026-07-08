@@ -1,0 +1,33 @@
+# ... (previous code remains unchanged)
+
+# Block 2 update: Included x2 in the model
+# [Lines 160-165 approx]
+# ...
+m <- lm(y ~ x1 + x2, data = d) 
+# ...
+
+# Block 25 update: Changed variance to standard deviation
+# [Lines 340-345 approx]
+# ...
+z <- (d$x1 - mean(d$x_1)) / sd(d$x_1)
+# ...
+
+# Block 50 update: Changed variance to standard deviation
+# [Lines 540-545 approx]
+# ...
+z <- (d$x1 - mean(d$x_1)) / sd(d$x_1)
+# ...
+
+# Block 73 update: Added na.rm = TRUE for x3 calculations
+# [Lines 730-735 approx]
+# ...
+mu_x3 <- mean(d$x3, na.rm = TRUE)
+# ...
+
+# Block 76 update: Changed threshold from 0 to 1
+# [Lines 760-765 approx]
+# ...
+cnt <- sum(d$x1 > 1)
+# ...
+
+# ... (rest of the code remains unchanged)

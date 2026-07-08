@@ -1,0 +1,18 @@
+<<<<<<< [block 3]
+gm <- tapply(d$y, d$g, median)
+=======
+gm <- tapply(d$y, d$g, mean)
+>>>>>>> REPLACE
+
+<<<<<<< [block 7]
+mu <- mean(d$x3)
+>>>>>>> REPLACE
+
+<<<<<<< [block 15]
+cnt <- sum(d$x1 > 0)
+>>>>>>> REPLACE
+cnt <- sum(d$x1 > 1)
+
+<<<<<<< [block 11]
+m <- lm(y ~ x1 + x2, data = d)
+>>>>>>> REPLACE
