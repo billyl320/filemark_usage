@@ -11,7 +11,7 @@
     arr/.style={->, line width=1pt, black!70}
   ]
   \node[box] (out) {model output};
-  \node[box, below=of out] (splice) {T4--T6: parse $+$\\splice by name};
+  \node[box, below=of out] (splice) {T4--T6: apply\\\texttt{SEARCH}/\texttt{REPLACE}};
   \node[bad, right=of splice] (perr) {fails $\Rightarrow$ \texttt{error}};
   \node[box, below=of splice] (run) {sandboxed\\\texttt{Rscript} run};
   \node[bad, right=of run] (rerr) {throws $\Rightarrow$ \texttt{error}};

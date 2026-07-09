@@ -12,7 +12,7 @@
     arr/.style={->, line width=1pt, black!70}
   ]
 
-  \node[box] (tmpl) {Parametric templates\\(6 size tiers, T1--T6)};
+  \node[box] (tmpl) {Parameterized templates\\(6 size tiers, T1--T6)};
   \node[box, below=of tmpl, fill=blue!6] (tasks) {36 task instances\\\texttt{seed.R} + \texttt{changes.json}};
 
   % two content-matched arms, side by side
@@ -20,7 +20,7 @@
   \node[armbox, below=7mm of tasks, xshift=14.5mm] (trt) {TREATMENT\\FileMark\\\texttt{feedback.md}};
 
   \node[box, below=29mm of tasks, fill=orange!8] (models) {7 models: Ollama $\times$5, Claude $\times$2\\(paired, 13 replicates)};
-  \node[box, below=of models, fill=gray!12] (gen) {Output: full rewrite (T1--T3)\\function-patch $+$ splice (T4--T6)};
+  \node[box, below=of models, fill=gray!12] (gen) {Output: full rewrite (T1--T3)\\\texttt{SEARCH}/\texttt{REPLACE} blocks (T4--T6)};
   \node[box, below=of gen, fill=red!6] (val) {Sandboxed run $+$ graded validation\\$\Rightarrow$ correctness, score, \textbf{output tokens}};
   \node[box, below=of val] (analysis) {Base-R analysis: McNemar,\\arm$\times$tier, paired Wilcoxon};
 

@@ -1,0 +1,23 @@
+% tikz_generator.tex — the "library" task generator for large tiers, \input by main.tex.
+% Style matches tikz_patch/tikz_scoring (box styles, small bold font).
+\begin{tikzpicture}[
+    font=\small\bfseries,
+    >={Stealth[length=2.4mm]},
+    node distance=4mm and 6mm,
+    box/.style={draw, line width=0.5pt, rounded corners=2pt, align=center,
+                inner sep=4pt, minimum height=9mm, fill=gray!8, text=black,
+                text width=34mm},
+    code/.style={draw, line width=0.5pt, rounded corners=2pt, align=left,
+                 inner sep=4pt, fill=blue!5, text=black, text width=44mm,
+                 font=\footnotesize\ttfamily},
+    arr/.style={->, line width=1pt, black!70}
+  ]
+  \node[box] (params) {template parameters:\\$K$ functions, seed,\\flaw list};
+  \node[box, right=of params, fill=orange!8] (gen) {library\\generator};
+  \node[code, right=of gen] (script) {make\_data()\\analyze\_block\_1()\\analyze\_block\_2()\\\quad$\vdots$\\analyze\_block\_K()\\res\_1 $\leftarrow$ \ldots\ \# driver\\\quad$\vdots$\\res\_K $\leftarrow$ \ldots};
+  \node[box, below=of script, fill=green!8, text width=44mm]
+       (tier) {$K$ sets program length\\$\Rightarrow$ size tier (T2--T6)};
+  \draw[arr] (params) -- (gen);
+  \draw[arr] (gen) -- (script);
+  \draw[arr] (script) -- (tier);
+\end{tikzpicture}
