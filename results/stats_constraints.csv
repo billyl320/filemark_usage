@@ -3,13 +3,13 @@
 "claude-opus","treatment",468,1
 "claude-sonnet","control",468,1
 "claude-sonnet","treatment",468,1
-"gemma3:27b","control",468,0.9762
-"gemma3:27b","treatment",468,0.9874
+"gemma3:27b","control",468,1
+"gemma3:27b","treatment",468,1
 "gemma4:26b","control",468,1
 "gemma4:26b","treatment",468,1
 "llama3.1:latest","control",468,1
 "llama3.1:latest","treatment",468,1
 "qwen2.5-coder:14b","control",468,1
-"qwen2.5-coder:14b","treatment",468,0.9952
-"qwen3-coder:30b","control",468,0.9975
+"qwen2.5-coder:14b","treatment",468,1
+"qwen3-coder:30b","control",468,1
 "qwen3-coder:30b","treatment",468,1

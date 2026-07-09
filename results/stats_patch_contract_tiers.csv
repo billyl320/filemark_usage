@@ -1,0 +1,4 @@
+"tier","n_pairs","score_control","score_treatment","score_diff","wilcoxon_p"
+"T4",546,0.674,0.865,0.191,3.39e-36
+"T5",546,0.323,0.333,0.01,0.3
+"T6",546,0.304,0.297,-0.007,0.0313
