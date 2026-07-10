@@ -36,3 +36,6 @@ old_feedback_slides/
 
 # Harness run logs are tracked under logs/ (exception to *.log)
 !logs/*.log
+
+# generated submission artifacts
+paper/*.tar.gz
