@@ -1,77 +1,136 @@
-# FileMark vs. Direct Prompting — An Experiment in AI-Assisted R Model Building
+# Line-Anchored Feedback for AI Code Editing — the FileMark Experiment
 
-This repository contains a fully reproducible experiment comparing two ways of
-delivering the **same** requested code changes to generative-AI models when
-performing R model-building tasks:
+This repository contains the complete data, code, and paper for a controlled, paired
+experiment measuring how the **format** of feedback changes what generative-AI models
+**spend** (output tokens) and what they get **right** (validated correctness) when editing
+R code:
 
 - **CONTROL** — the requested changes delivered as a single holistic plain prompt.
-- **TREATMENT (FileMark)** — the *identical* changes delivered as a structured,
-  line-anchored [FileMark](https://github.com/billyl320/filemark) `.feedback.md` file.
+- **TREATMENT** — the *identical* changes delivered as the structured, line-anchored
+  `.feedback.md` export of [FileMark](https://marketplace.visualstudio.com/items?itemName=billyl320.filemark),
+  a VS Code / VSCodium extension for pull-request-style inline comments on any file.
 
-Because both arms are generated from the same canonical `changes.json`, the only
-difference between them is the **delivery format** — isolating the effect of
-FileMark's targeted, line-anchored feedback structure.
+Both arms are generated from the same canonical `changes.json`, so the only difference is
+the **delivery format**. A content-parity assertion plus a post-hoc audit of all stored
+prompts guarantee identical change items in every control–treatment pair.
 
-The study runs across **7 models** (5 local via Ollama, 2 Claude via the `claude`
-CLI), uses a **paired design** (every task instance is run under both arms for
-every model), and reports:
+**Headline results** (main experiment): line anchoring cut generated tokens by 22.5 %
+(Claude Opus 4.8) and 57.5 % (Claude Sonnet 5) — 24–80 % on files of 100+ lines — while
+pooled correctness *rose* by 2.0 points, with +5 to +7 points for three of five local
+models. An exploratory function-patch experiment (paper Appendix A) shows local-model
+correctness on 100+-line files roughly **triples** under anchoring when the harness, not
+the model, applies the edits.
 
-- **`run_status`** (3 levels): `error` (corrected code does not run) /
-  `runs_fail` (runs but fails validation) / `correct` (runs and passes validation).
-- **Efficiency**: token usage (smaller is better).
-- **Constraint adherence**: generated scripts must be base R only.
+## Design in one paragraph
 
-All analysis code and figures are **base R** (no ggplot2, no tidyverse).
-
-## Requirements
-
-- R (≥ 4.5)
-- [Ollama](https://ollama.com) with the local models pulled (see `R/config.R`)
-- The `claude` CLI (Claude Code), authenticated
-- `curl`
-- A LaTeX toolchain (`pdflatex`, `bibtex`) for the paper and slides
+36 template-generated base-R tasks across six file-size tiers (<10 to ≥1,000 lines), seven
+models, both arms, 13 replicates — fully paired (each task × replicate × model runs under
+both arms with the same seed). Small tiers (T1–T3) use a full-rewrite output contract; large
+tiers (T4–T6) use an **agentic edit-block contract** (the model returns `SEARCH`/`REPLACE`
+blocks of its own choosing, applied by exact unique match). The **exploratory function-patch
+contract** (model returns whole corrected functions; harness splices them by name) covers the
+same T4–T6 cells and is reported in the paper's Appendix A. Every generated script executes
+in a sandbox and is graded by a task-specific validator. In total: **9,828 runs**
+(6,552 main + 3,276 function-patch), executed June 25 – July 7, 2026.
 
 ## Models
 
-Local (Ollama): `qwen2.5-coder:14b`, `qwen3-coder:30b`, `llama3.1:latest`,
-`gemma3:27b`, `gemma4:26b`.
-Claude (`claude -p --model`): `sonnet`, `opus`.
+| Model | Access | Version |
+|---|---|---|
+| Claude Sonnet | Claude Code CLI (hosted) | `claude-sonnet-5` (audited) |
+| Claude Opus | Claude Code CLI (hosted) | `claude-opus-4-8` (audited) |
+| qwen3-coder:30b, qwen2.5-coder:14b, gemma3:27b, gemma4:26b, llama3.1:latest | Ollama (local, default quantized weights) | pinned Ollama tags |
 
-## Reproduce end-to-end
-
-```bash
-# 1. Generate task instances from parametric templates (deterministic)
-Rscript R/gen_tasks.R
-
-# 2. (sanity) drive the whole downstream pipeline on synthetic data — no model calls
-Rscript R/synth_check.R
-
-# 3. Pilot + power analysis (small; estimates required N)
-Rscript R/harness.R --pilot
-Rscript R/power.R
-
-# 4. Full run (long; resumable — re-run to fill missing cells)
-Rscript R/harness.R --full
-
-# 5. Analysis + figures
-Rscript R/analyze.R
-Rscript R/figures.R
-
-# 6. Build the paper and slides
-( cd paper  && pdflatex main && bibtex main && pdflatex main && pdflatex main )
-( cd slides && pdflatex main )
-```
+Hosted models are called by alias; the resolved model ID of **every** hosted response is
+recorded in its `response_raw.txt` and audited post hoc (`R/audit_versions.R`,
+`results/version_audit.csv`). 142 early runs that resolved to `claude-sonnet-4-6` were
+re-executed on `claude-sonnet-5`; the superseded originals are preserved in
+`results/results_claude_sonnet46.csv` and `results/runs_sonnet46/` and feed the paper's
+version-sensitivity analysis.
 
 ## Layout
 
 ```
-templates/   parametric task templates (the generators)
-tasks/       generated, committed task instances (full provenance)
-R/           generation, harness, scoring, power, analysis, figures
-results/     per-run artifacts, results.csv, power.txt, stats CSVs, plots
-paper/       IEEE conference paper (LaTeX)
-slides/      45-minute Beamer talk
+templates/    parameterized task templates (the generators)
+tasks/        generated, committed task instances (seed.R, changes.json, both arm inputs)
+R/            generation, harness, scoring, power, analysis, figures, audits
+results/      one dir per run (prompt, raw response, extracted code, candidate script),
+              per-run CSVs, stats tables, plots, version audit, archived sonnet-4.6 wave
+docs/         EDITBLOCK_VALIDATION.md — edit-block contract grammar, applier semantics,
+              re-run recipe
+logs/         live harness stdout for every batch (timestamps, rate-limit stops, resumes)
+paper/        IEEE-format paper source + PDF (arXiv version)
+old_feedback/ FileMark .feedback.md review exports used to revise the paper itself —
+              the manuscript was edited with the tool under study
 ```
+
+## Key data files
+
+| File | Contents |
+|---|---|
+| `results/results_main_agentic.csv` | The main experiment (6,552 rows): T1–T3 full-rewrite + T4–T6 edit-block |
+| `results/results_local.csv`, `results/results_claude.csv` | Raw per-wave data: T1–T3 plus the exploratory function-patch T4–T6 wave |
+| `results/results_local_editblock.csv`, `results/results_claude_editblock.csv` | The agentic edit-block T4–T6 wave |
+| `results/results_claude_sonnet46.csv` + `results/runs_sonnet46/` | Superseded Sonnet 4.6 responses (version-uniformity re-run) |
+| `results/stats_*.csv`, `results/stats_models.txt` | All tables/statistics used in the paper (regenerable) |
+| `results/version_audit.csv`, `results/version_audit_report.txt` | Resolved model ID per hosted run + integrity checks |
+| `results/run_dates.csv` | Runs per day for the main design |
+
+Row schema (`results_*.csv`): `run_id, timestamp, model, provider, arm, task_id,
+template_id, task_type, tier, output_mode, rep, run_status (error / runs_fail / correct),
+reason, n_pass, n_total, score, constraint_ok, constraint_reason, out_tokens,
+prompt_tokens, total_tokens, time_sec, call_ok`.
+
+## Requirements
+
+- R ≥ 4.5 (analysis is base R only — no ggplot2/tidyverse)
+- [Ollama](https://ollama.com) with the five local models pulled (see `R/config.R`)
+- The `claude` CLI (Claude Code), authenticated — only for re-running hosted cells
+- `curl`; a LaTeX toolchain (`pdflatex`, `bibtex`) for the paper
+
+## Reproduce
+
+The analysis and paper reproduce **without any model calls** from the committed data:
+
+```bash
+Rscript R/build_agentic_main.R                                # composite main dataset
+Rscript R/analyze.R results/results_main_agentic.csv          # main stats tables
+Rscript R/figures.R results/results_main_agentic.csv          # figures
+Rscript R/compare_editblock.R                                 # contract comparison + version note
+Rscript R/appendix_patch_stats.R                              # Appendix A tables
+Rscript R/audit_versions.R                                    # model-version audit
+( cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main )
+```
+
+To re-run the experiment itself (long; every step is resumable and lockfile-guarded):
+
+```bash
+Rscript R/gen_tasks.R                       # regenerate task instances (deterministic)
+Rscript R/harness.R --pilot                 # pilot
+Rscript R/power.R                           # power analysis
+Rscript R/harness.R --full --reps 13        # T1-T6 function-patch wave (exploratory appendix)
+Rscript R/harness.R --full --reps 13 --contract editblock \
+        --tasks <t4..t6 ids> --out results/results_local_editblock.csv   # agentic wave
+```
+
+Useful harness flags: `--models a,b`, `--tasks t4_lib_01,...`, `--order model|balanced`,
+`--max-calls N` (budget-limited batches), `--contract patch|editblock`, `--out CSV`.
+See `docs/EDITBLOCK_VALIDATION.md` for the full edit-block recipe.
+
+## Provenance notes
+
+- Raw prompt/response artifacts are committed **verbatim** for fidelity. Treatment prompts
+  embed FileMark's `File:` header, which contains the author's local absolute paths; this is
+  intentional and disclosed rather than rewritten.
+- `logs/` contains the unedited harness stdout of every batch, including rate-limit stops
+  and resumptions — the run history is auditable end to end.
+- The talk slides for this work are not distributed in this repository.
+
+## Citation
+
+Paper: *Line-Anchored Feedback Cuts Token Costs and Improves Correctness in AI Code
+Editing*, William Franz Lamberti, 2026. arXiv ID forthcoming; until then, please cite this
+repository.
 
 ## License
 

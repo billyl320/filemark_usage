@@ -27,3 +27,12 @@ scratch/
 # NOTE: we intentionally KEEP results/, tasks/, and generated artifacts
 # under version control for full reproducibility / traceability.
 results/*.csv.lock
+
+# Private content lives in ../filemark_slides (local-only repo) — never re-add here
+slides/
+example/
+example_slides/
+old_feedback_slides/
+
+# Harness run logs are tracked under logs/ (exception to *.log)
+!logs/*.log

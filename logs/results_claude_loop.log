@@ -1,0 +1,741 @@
+[loop Wed 01 Jul 2026 03:11:16 PM EDT] initial delay 39600s (deferred start)
+[loop Thu 02 Jul 2026 02:11:16 AM EDT] START rows=691/1872  cap=300 new
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 300
+[   1] claude-opus            treatment t5_lib_01          rep05 -> correct (out 454 tok)
+[   2] claude-sonnet          control   t5_lib_02          rep05 -> correct (out 958 tok)
+[   3] claude-opus            control   t5_lib_02          rep05 -> correct (out 770 tok)
+[   4] claude-sonnet          treatment t5_lib_02          rep05 -> correct (out 443 tok)
+[   5] claude-opus            treatment t5_lib_02          rep05 -> correct (out 483 tok)
+[   6] claude-sonnet          control   t5_lib_03          rep05 -> correct (out 1526 tok)
+[   7] claude-opus            control   t5_lib_03          rep05 -> correct (out 961 tok)
+[   8] claude-sonnet          treatment t5_lib_03          rep05 -> correct (out 491 tok)
+[   9] claude-opus            treatment t5_lib_03          rep05 -> correct (out 770 tok)
+[  10] claude-sonnet          control   t5_lib_04          rep05 -> correct (out 1455 tok)
+[  11] claude-opus            control   t5_lib_04          rep05 -> correct (out 1687 tok)
+[  12] claude-sonnet          treatment t5_lib_04          rep05 -> correct (out 562 tok)
+[  13] claude-opus            treatment t5_lib_04          rep05 -> correct (out 775 tok)
+[  14] claude-sonnet          control   t5_lib_05          rep05 -> correct (out 1181 tok)
+[  15] claude-opus            control   t5_lib_05          rep05 -> correct (out 1391 tok)
+[  16] claude-sonnet          treatment t5_lib_05          rep05 -> correct (out 604 tok)
+[  17] claude-opus            treatment t5_lib_05          rep05 -> correct (out 771 tok)
+[  18] claude-sonnet          control   t5_lib_06          rep05 -> correct (out 1020 tok)
+[  19] claude-opus            control   t5_lib_06          rep05 -> correct (out 874 tok)
+[  20] claude-sonnet          treatment t5_lib_06          rep05 -> correct (out 713 tok)
+[  21] claude-opus            treatment t5_lib_06          rep05 -> correct (out 738 tok)
+[  22] claude-sonnet          control   t6_lib_01          rep05 -> correct (out 1189 tok)
+[  23] claude-opus            control   t6_lib_01          rep05 -> correct (out 928 tok)
+[  24] claude-sonnet          treatment t6_lib_01          rep05 -> correct (out 618 tok)
+[  25] claude-opus            treatment t6_lib_01          rep05 -> correct (out 680 tok)
+[  26] claude-sonnet          control   t6_lib_02          rep05 -> correct (out 1525 tok)
+[  27] claude-opus            control   t6_lib_02          rep05 -> correct (out 952 tok)
+[  28] claude-sonnet          treatment t6_lib_02          rep05 -> correct (out 671 tok)
+[  29] claude-opus            treatment t6_lib_02          rep05 -> correct (out 913 tok)
+[  30] claude-sonnet          control   t6_lib_03          rep05 -> correct (out 1472 tok)
+[  31] claude-opus            control   t6_lib_03          rep05 -> correct (out 1161 tok)
+[  32] claude-sonnet          treatment t6_lib_03          rep05 -> correct (out 785 tok)
+[  33] claude-opus            treatment t6_lib_03          rep05 -> correct (out 901 tok)
+[  34] claude-sonnet          control   t6_lib_04          rep05 -> correct (out 1932 tok)
+[  35] claude-opus            control   t6_lib_04          rep05 -> correct (out 1887 tok)
+[  36] claude-sonnet          treatment t6_lib_04          rep05 -> correct (out 671 tok)
+[  37] claude-opus            treatment t6_lib_04          rep05 -> correct (out 810 tok)
+[  38] claude-sonnet          control   t6_lib_05          rep05 -> correct (out 1076 tok)
+[  39] claude-opus            control   t6_lib_05          rep05 -> correct (out 1152 tok)
+[  40] claude-sonnet          treatment t6_lib_05          rep05 -> correct (out 711 tok)
+[  41] claude-opus            treatment t6_lib_05          rep05 -> correct (out 895 tok)
+[  42] claude-sonnet          control   t6_lib_06          rep05 -> correct (out 921 tok)
+[  43] claude-opus            control   t6_lib_06          rep05 -> correct (out 1277 tok)
+[  44] claude-sonnet          treatment t6_lib_06          rep05 -> correct (out 617 tok)
+[  45] claude-opus            treatment t6_lib_06          rep05 -> correct (out 869 tok)
+[  46] claude-opus            control   t1_stat_01         rep06 -> correct (out 91 tok)
+[  47] claude-opus            treatment t1_stat_01         rep06 -> correct (out 239 tok)
+[  48] claude-sonnet          control   t1_ml_01           rep06 -> correct (out 597 tok)
+[  49] claude-opus            control   t1_ml_01           rep06 -> correct (out 237 tok)
+[  50] claude-sonnet          treatment t1_ml_01           rep06 -> correct (out 348 tok)
+[  51] claude-opus            treatment t1_ml_01           rep06 -> correct (out 421 tok)
+[  52] claude-sonnet          control   t1_pipe_01         rep06 -> correct (out 187 tok)
+[  53] claude-opus            control   t1_pipe_01         rep06 -> correct (out 238 tok)
+[  54] claude-sonnet          treatment t1_pipe_01         rep06 -> correct (out 203 tok)
+[  55] claude-opus            treatment t1_pipe_01         rep06 -> correct (out 305 tok)
+[  56] claude-sonnet          control   t1_diag_01         rep06 -> correct (out 657 tok)
+[  57] claude-opus            control   t1_diag_01         rep06 -> correct (out 504 tok)
+[  58] claude-sonnet          treatment t1_diag_01         rep06 -> correct (out 779 tok)
+[  59] claude-opus            treatment t1_diag_01         rep06 -> correct (out 738 tok)
+[  60] claude-sonnet          control   t1_kfold_01        rep06 -> correct (out 439 tok)
+[  61] claude-opus            control   t1_kfold_01        rep06 -> correct (out 399 tok)
+[  62] claude-sonnet          treatment t1_kfold_01        rep06 -> correct (out 729 tok)
+[  63] claude-opus            treatment t1_kfold_01        rep06 -> correct (out 469 tok)
+[  64] claude-sonnet          control   t1_reshape_01      rep06 -> correct (out 461 tok)
+[  65] claude-opus            control   t1_reshape_01      rep06 -> correct (out 786 tok)
+[  66] claude-sonnet          treatment t1_reshape_01      rep06 -> correct (out 328 tok)
+[  67] claude-opus            treatment t1_reshape_01      rep06 -> correct (out 514 tok)
+[  68] claude-sonnet          control   t2_lib_01          rep06 -> correct (out 685 tok)
+[  69] claude-opus            control   t2_lib_01          rep06 -> correct (out 784 tok)
+[  70] claude-sonnet          treatment t2_lib_01          rep06 -> correct (out 665 tok)
+[  71] claude-opus            treatment t2_lib_01          rep06 -> correct (out 781 tok)
+[  72] claude-sonnet          control   t2_lib_02          rep06 -> correct (out 599 tok)
+[  73] claude-opus            control   t2_lib_02          rep06 -> correct (out 575 tok)
+[  74] claude-sonnet          treatment t2_lib_02          rep06 -> correct (out 613 tok)
+[  75] claude-opus            treatment t2_lib_02          rep06 -> correct (out 734 tok)
+[  76] claude-sonnet          control   t2_lib_03          rep06 -> correct (out 571 tok)
+[  77] claude-opus            control   t2_lib_03          rep06 -> correct (out 555 tok)
+[  78] claude-sonnet          treatment t2_lib_03          rep06 -> correct (out 580 tok)
+[  79] claude-opus            treatment t2_lib_03          rep06 -> correct (out 675 tok)
+[  80] claude-sonnet          control   t2_lib_04          rep06 -> correct (out 581 tok)
+[  81] claude-opus            control   t2_lib_04          rep06 -> correct (out 560 tok)
+[  82] claude-sonnet          treatment t2_lib_04          rep06 -> correct (out 576 tok)
+[  83] claude-opus            treatment t2_lib_04          rep06 -> correct (out 589 tok)
+[  84] claude-sonnet          control   t2_lib_05          rep06 -> correct (out 629 tok)
+[  85] claude-opus            control   t2_lib_05          rep06 -> correct (out 601 tok)
+[  86] claude-sonnet          treatment t2_lib_05          rep06 -> correct (out 601 tok)
+[  87] claude-opus            treatment t2_lib_05          rep06 -> correct (out 601 tok)
+[  88] claude-sonnet          control   t2_lib_06          rep06 -> correct (out 659 tok)
+[  89] claude-opus            control   t2_lib_06          rep06 -> correct (out 641 tok)
+[  90] claude-sonnet          treatment t2_lib_06          rep06 -> correct (out 675 tok)
+[  91] claude-opus            treatment t2_lib_06          rep06 -> correct (out 642 tok)
+[  92] claude-sonnet          control   t3_lib_01          rep06 -> correct (out 1132 tok)
+[  93] claude-opus            control   t3_lib_01          rep06 -> correct (out 1205 tok)
+[  94] claude-sonnet          treatment t3_lib_01          rep06 -> correct (out 1032 tok)
+[  95] claude-opus            treatment t3_lib_01          rep06 -> correct (out 1184 tok)
+[  96] claude-sonnet          control   t3_lib_02          rep06 -> correct (out 1127 tok)
+[  97] claude-opus            control   t3_lib_02          rep06 -> correct (out 1217 tok)
+[  98] claude-sonnet          treatment t3_lib_02          rep06 -> correct (out 1019 tok)
+[  99] claude-opus            treatment t3_lib_02          rep06 -> correct (out 994 tok)
+[ 100] claude-sonnet          control   t3_lib_03          rep06 -> correct (out 1143 tok)
+[ 101] claude-opus            control   t3_lib_03          rep06 -> correct (out 1131 tok)
+[ 102] claude-sonnet          treatment t3_lib_03          rep06 -> correct (out 1034 tok)
+[ 103] claude-opus            treatment t3_lib_03          rep06 -> correct (out 1272 tok)
+[ 104] claude-sonnet          control   t3_lib_04          rep06 -> correct (out 1023 tok)
+[ 105] claude-opus            control   t3_lib_04          rep06 -> correct (out 1140 tok)
+[ 106] claude-sonnet          treatment t3_lib_04          rep06 -> correct (out 1186 tok)
+[ 107] claude-opus            treatment t3_lib_04          rep06 -> correct (out 1182 tok)
+[ 108] claude-sonnet          control   t3_lib_05          rep06 -> correct (out 1125 tok)
+[ 109] claude-opus            control   t3_lib_05          rep06 -> correct (out 992 tok)
+[ 110] claude-sonnet          treatment t3_lib_05          rep06 -> correct (out 1029 tok)
+[ 111] claude-opus            treatment t3_lib_05          rep06 -> correct (out 1209 tok)
+[ 112] claude-sonnet          control   t3_lib_06          rep06 -> correct (out 1141 tok)
+[ 113] claude-opus            control   t3_lib_06          rep06 -> correct (out 1174 tok)
+[ 114] claude-sonnet          treatment t3_lib_06          rep06 -> correct (out 1027 tok)
+[ 115] claude-opus            treatment t3_lib_06          rep06 -> correct (out 1246 tok)
+[ 116] claude-sonnet          control   t4_lib_01          rep06 -> correct (out 935 tok)
+[ 117] claude-opus            control   t4_lib_01          rep06 -> correct (out 1085 tok)
+[ 118] claude-sonnet          treatment t4_lib_01          rep06 -> correct (out 504 tok)
+[ 119] claude-opus            treatment t4_lib_01          rep06 -> correct (out 760 tok)
+[ 120] claude-sonnet          control   t4_lib_02          rep06 -> correct (out 841 tok)
+[ 121] claude-opus            control   t4_lib_02          rep06 -> correct (out 1161 tok)
+[ 122] claude-sonnet          treatment t4_lib_02          rep06 -> correct (out 486 tok)
+[ 123] claude-opus            treatment t4_lib_02          rep06 -> correct (out 801 tok)
+[ 124] claude-sonnet          control   t4_lib_03          rep06 -> correct (out 869 tok)
+[ 125] claude-opus            control   t4_lib_03          rep06 -> correct (out 874 tok)
+[ 126] claude-sonnet          treatment t4_lib_03          rep06 -> correct (out 711 tok)
+[ 127] claude-opus            treatment t4_lib_03          rep06 -> correct (out 800 tok)
+[ 128] claude-sonnet          control   t4_lib_04          rep06 -> correct (out 1981 tok)
+[ 129] claude-opus            control   t4_lib_04          rep06 -> correct (out 1312 tok)
+[ 130] claude-sonnet          treatment t4_lib_04          rep06 -> correct (out 632 tok)
+[ 131] claude-opus            treatment t4_lib_04          rep06 -> correct (out 613 tok)
+[ 132] claude-sonnet          control   t4_lib_05          rep06 -> correct (out 1387 tok)
+[ 133] claude-opus            control   t4_lib_05          rep06 -> correct (out 1295 tok)
+[ 134] claude-sonnet          treatment t4_lib_05          rep06 -> correct (out 598 tok)
+[ 135] claude-opus            treatment t4_lib_05          rep06 -> correct (out 586 tok)
+[ 136] claude-sonnet          control   t4_lib_06          rep06 -> correct (out 1166 tok)
+[ 137] claude-opus            control   t4_lib_06          rep06 -> correct (out 1533 tok)
+[ 138] claude-sonnet          treatment t4_lib_06          rep06 -> correct (out 596 tok)
+[ 139] claude-opus            treatment t4_lib_06          rep06 -> correct (out 888 tok)
+[ 140] claude-sonnet          control   t5_lib_01          rep06 -> correct (out 735 tok)
+[ 141] claude-opus            control   t5_lib_01          rep06 -> correct (out 757 tok)
+[ 142] claude-sonnet          treatment t5_lib_01          rep06 -> correct (out 432 tok)
+[ 143] claude-opus            treatment t5_lib_01          rep06 -> correct (out 615 tok)
+[ 144] claude-sonnet          control   t5_lib_02          rep06 -> correct (out 778 tok)
+[ 145] claude-opus            control   t5_lib_02          rep06 -> correct (out 664 tok)
+[ 146] claude-sonnet          treatment t5_lib_02          rep06 -> correct (out 487 tok)
+[ 147] claude-opus            treatment t5_lib_02          rep06 -> correct (out 737 tok)
+[ 148] claude-sonnet          control   t5_lib_03          rep06 -> correct (out 1050 tok)
+[ 149] claude-opus            control   t5_lib_03          rep06 -> correct (out 848 tok)
+[ 150] claude-sonnet          treatment t5_lib_03          rep06 -> correct (out 508 tok)
+[ 151] claude-opus            treatment t5_lib_03          rep06 -> correct (out 523 tok)
+[ 152] claude-sonnet          control   t5_lib_04          rep06 -> correct (out 1753 tok)
+[ 153] claude-opus            control   t5_lib_04          rep06 -> correct (out 1039 tok)
+[ 154] claude-sonnet          treatment t5_lib_04          rep06 -> correct (out 610 tok)
+[ 155] claude-opus            treatment t5_lib_04          rep06 -> correct (out 705 tok)
+[ 156] claude-sonnet          control   t5_lib_05          rep06 -> correct (out 2397 tok)
+[ 157] claude-opus            control   t5_lib_05          rep06 -> correct (out 1884 tok)
+[ 158] claude-sonnet          treatment t5_lib_05          rep06 -> correct (out 597 tok)
+[ 159] claude-opus            treatment t5_lib_05          rep06 -> correct (out 767 tok)
+[ 160] claude-sonnet          control   t5_lib_06          rep06 -> correct (out 747 tok)
+[ 161] claude-opus            control   t5_lib_06          rep06 -> correct (out 849 tok)
+[ 162] claude-sonnet          treatment t5_lib_06          rep06 -> correct (out 528 tok)
+[ 163] claude-opus            treatment t5_lib_06          rep06 -> correct (out 550 tok)
+[ 164] claude-sonnet          control   t6_lib_01          rep06 -> correct (out 996 tok)
+[ 165] claude-opus            control   t6_lib_01          rep06 -> correct (out 1039 tok)
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep06__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/RtmpvHSeWP/file2ee8b7104501b.err' < '/tmp/RtmpvHSeWP/file2ee8b41bec55.txt'' had status 1
+Done. New runs: 165, skipped (already present): 677
+[loop Thu 02 Jul 2026 02:40:47 AM EDT] attempt 1: 691 -> 856 (new total 165)
+[loop Thu 02 Jul 2026 02:40:47 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 135
+[   1] claude-sonnet          treatment t6_lib_01          rep06 -> correct (out 642 tok)
+[   2] claude-opus            treatment t6_lib_01          rep06 -> correct (out 923 tok)
+[   3] claude-sonnet          control   t6_lib_02          rep06 -> correct (out 1082 tok)
+[   4] claude-opus            control   t6_lib_02          rep06 -> correct (out 1758 tok)
+[   5] claude-sonnet          treatment t6_lib_02          rep06 -> correct (out 594 tok)
+[   6] claude-opus            treatment t6_lib_02          rep06 -> correct (out 922 tok)
+[   7] claude-sonnet          control   t6_lib_03          rep06 -> correct (out 2956 tok)
+RATE LIMIT hit on claude-opus (claude_opus__t6_lib_03__rep06__control) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model opus --output-format json 2> '/tmp/Rtmp0hgEbv/file339b12e2777ff.err' < '/tmp/Rtmp0hgEbv/file339b1da14ad6.txt'' had status 1
+Done. New runs: 7, skipped (already present): 842
+[loop Thu 02 Jul 2026 03:12:19 AM EDT] attempt 2: 856 -> 863 (new total 172)
+[loop Thu 02 Jul 2026 03:12:19 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 128
+RATE LIMIT hit on claude-opus (claude_opus__t6_lib_03__rep06__control) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model opus --output-format json 2> '/tmp/RtmpCPGEPt/file3433f5cb1d8eb.err' < '/tmp/RtmpCPGEPt/file3433f6cef039e.txt'' had status 1
+Done. New runs: 0, skipped (already present): 849
+[loop Thu 02 Jul 2026 03:42:20 AM EDT] attempt 3: 863 -> 863 (new total 172)
+[loop Thu 02 Jul 2026 03:42:20 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 128
+RATE LIMIT hit on claude-opus (claude_opus__t6_lib_03__rep06__control) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model opus --output-format json 2> '/tmp/RtmptE2dwa/file349bd2c80a28e.err' < '/tmp/RtmptE2dwa/file349bd2046f32e.txt'' had status 1
+Done. New runs: 0, skipped (already present): 849
+[loop Thu 02 Jul 2026 04:12:22 AM EDT] attempt 4: 863 -> 863 (new total 172)
+[loop Thu 02 Jul 2026 04:12:22 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 128
+RATE LIMIT hit on claude-opus (claude_opus__t6_lib_03__rep06__control) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model opus --output-format json 2> '/tmp/RtmpOEtBq3/file3504b566200ea.err' < '/tmp/RtmpOEtBq3/file3504b3abdc2e5.txt'' had status 1
+Done. New runs: 0, skipped (already present): 849
+[loop Thu 02 Jul 2026 04:42:23 AM EDT] attempt 5: 863 -> 863 (new total 172)
+[loop Thu 02 Jul 2026 04:42:23 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 128
+RATE LIMIT hit on claude-opus (claude_opus__t6_lib_03__rep06__control) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model opus --output-format json 2> '/tmp/RtmpdBwxBP/file357ab537023d9.err' < '/tmp/RtmpdBwxBP/file357ab1929268a.txt'' had status 1
+Done. New runs: 0, skipped (already present): 849
+[loop Thu 02 Jul 2026 05:12:25 AM EDT] attempt 6: 863 -> 863 (new total 172)
+[loop Thu 02 Jul 2026 05:12:25 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 128
+RATE LIMIT hit on claude-opus (claude_opus__t6_lib_03__rep06__control) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model opus --output-format json 2> '/tmp/RtmpjAqMBV/file35e493a48e6d4.err' < '/tmp/RtmpjAqMBV/file35e4957f28786.txt'' had status 1
+Done. New runs: 0, skipped (already present): 849
+[loop Thu 02 Jul 2026 05:42:26 AM EDT] attempt 7: 863 -> 863 (new total 172)
+[loop Thu 02 Jul 2026 05:42:26 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 128
+RATE LIMIT hit on claude-opus (claude_opus__t6_lib_03__rep06__control) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model opus --output-format json 2> '/tmp/Rtmpwz8pFd/file3652c6d508ff7.err' < '/tmp/Rtmpwz8pFd/file3652c59ac9f5c.txt'' had status 1
+Done. New runs: 0, skipped (already present): 849
+[loop Thu 02 Jul 2026 06:12:28 AM EDT] attempt 8: 863 -> 863 (new total 172)
+[loop Thu 02 Jul 2026 06:12:28 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 128
+RATE LIMIT hit on claude-opus (claude_opus__t6_lib_03__rep06__control) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model opus --output-format json 2> '/tmp/Rtmpa5mRS6/file3820b62480ae4.err' < '/tmp/Rtmpa5mRS6/file3820bc994277.txt'' had status 1
+Done. New runs: 0, skipped (already present): 849
+[loop Thu 02 Jul 2026 06:42:30 AM EDT] attempt 9: 863 -> 863 (new total 172)
+[loop Thu 02 Jul 2026 06:42:30 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 128
+[   1] claude-opus            control   t6_lib_03          rep06 -> correct (out 1419 tok)
+[   2] claude-sonnet          treatment t6_lib_03          rep06 -> correct (out 747 tok)
+[   3] claude-opus            treatment t6_lib_03          rep06 -> correct (out 839 tok)
+[   4] claude-sonnet          control   t6_lib_04          rep06 -> correct (out 1552 tok)
+[   5] claude-opus            control   t6_lib_04          rep06 -> correct (out 1781 tok)
+[   6] claude-sonnet          treatment t6_lib_04          rep06 -> correct (out 632 tok)
+[   7] claude-opus            treatment t6_lib_04          rep06 -> correct (out 990 tok)
+[   8] claude-sonnet          control   t6_lib_05          rep06 -> correct (out 2613 tok)
+[   9] claude-opus            control   t6_lib_05          rep06 -> correct (out 1167 tok)
+[  10] claude-sonnet          treatment t6_lib_05          rep06 -> correct (out 723 tok)
+[  11] claude-opus            treatment t6_lib_05          rep06 -> correct (out 974 tok)
+[  12] claude-sonnet          control   t6_lib_06          rep06 -> correct (out 1154 tok)
+[  13] claude-opus            control   t6_lib_06          rep06 -> correct (out 1195 tok)
+[  14] claude-sonnet          treatment t6_lib_06          rep06 -> correct (out 652 tok)
+[  15] claude-opus            treatment t6_lib_06          rep06 -> correct (out 895 tok)
+[  16] claude-opus            control   t1_stat_01         rep07 -> correct (out 91 tok)
+[  17] claude-opus            treatment t1_stat_01         rep07 -> correct (out 91 tok)
+[  18] claude-sonnet          control   t1_ml_01           rep07 -> correct (out 627 tok)
+[  19] claude-opus            control   t1_ml_01           rep07 -> correct (out 290 tok)
+[  20] claude-sonnet          treatment t1_ml_01           rep07 -> correct (out 325 tok)
+[  21] claude-opus            treatment t1_ml_01           rep07 -> correct (out 319 tok)
+[  22] claude-sonnet          control   t1_pipe_01         rep07 -> correct (out 215 tok)
+[  23] claude-opus            control   t1_pipe_01         rep07 -> correct (out 329 tok)
+[  24] claude-sonnet          treatment t1_pipe_01         rep07 -> correct (out 282 tok)
+[  25] claude-opus            treatment t1_pipe_01         rep07 -> correct (out 189 tok)
+[  26] claude-sonnet          control   t1_diag_01         rep07 -> correct (out 557 tok)
+[  27] claude-opus            control   t1_diag_01         rep07 -> correct (out 928 tok)
+[  28] claude-sonnet          treatment t1_diag_01         rep07 -> correct (out 563 tok)
+[  29] claude-opus            treatment t1_diag_01         rep07 -> correct (out 812 tok)
+[  30] claude-sonnet          control   t1_kfold_01        rep07 -> correct (out 911 tok)
+[  31] claude-opus            control   t1_kfold_01        rep07 -> correct (out 418 tok)
+[  32] claude-sonnet          treatment t1_kfold_01        rep07 -> correct (out 355 tok)
+[  33] claude-opus            treatment t1_kfold_01        rep07 -> correct (out 357 tok)
+[  34] claude-sonnet          control   t1_reshape_01      rep07 -> correct (out 588 tok)
+[  35] claude-opus            control   t1_reshape_01      rep07 -> correct (out 364 tok)
+[  36] claude-sonnet          treatment t1_reshape_01      rep07 -> correct (out 326 tok)
+[  37] claude-opus            treatment t1_reshape_01      rep07 -> correct (out 544 tok)
+[  38] claude-sonnet          control   t2_lib_01          rep07 -> correct (out 676 tok)
+[  39] claude-opus            control   t2_lib_01          rep07 -> correct (out 796 tok)
+[  40] claude-sonnet          treatment t2_lib_01          rep07 -> correct (out 666 tok)
+[  41] claude-opus            treatment t2_lib_01          rep07 -> correct (out 781 tok)
+[  42] claude-sonnet          control   t2_lib_02          rep07 -> correct (out 593 tok)
+[  43] claude-opus            control   t2_lib_02          rep07 -> correct (out 575 tok)
+[  44] claude-sonnet          treatment t2_lib_02          rep07 -> correct (out 604 tok)
+[  45] claude-opus            treatment t2_lib_02          rep07 -> correct (out 622 tok)
+[  46] claude-sonnet          control   t2_lib_03          rep07 -> correct (out 571 tok)
+[  47] claude-opus            control   t2_lib_03          rep07 -> correct (out 555 tok)
+[  48] claude-sonnet          treatment t2_lib_03          rep07 -> correct (out 555 tok)
+[  49] claude-opus            treatment t2_lib_03          rep07 -> correct (out 671 tok)
+[  50] claude-sonnet          control   t2_lib_04          rep07 -> correct (out 585 tok)
+[  51] claude-opus            control   t2_lib_04          rep07 -> correct (out 560 tok)
+[  52] claude-sonnet          treatment t2_lib_04          rep07 -> correct (out 581 tok)
+[  53] claude-opus            treatment t2_lib_04          rep07 -> correct (out 560 tok)
+[  54] claude-sonnet          control   t2_lib_05          rep07 -> correct (out 617 tok)
+[  55] claude-opus            control   t2_lib_05          rep07 -> correct (out 601 tok)
+[  56] claude-sonnet          treatment t2_lib_05          rep07 -> correct (out 619 tok)
+[  57] claude-opus            treatment t2_lib_05          rep07 -> correct (out 780 tok)
+[  58] claude-sonnet          control   t2_lib_06          rep07 -> correct (out 641 tok)
+[  59] claude-opus            control   t2_lib_06          rep07 -> correct (out 740 tok)
+[  60] claude-sonnet          treatment t2_lib_06          rep07 -> correct (out 657 tok)
+[  61] claude-opus            treatment t2_lib_06          rep07 -> correct (out 642 tok)
+[  62] claude-sonnet          control   t3_lib_01          rep07 -> correct (out 1107 tok)
+[  63] claude-opus            control   t3_lib_01          rep07 -> correct (out 1293 tok)
+[  64] claude-sonnet          treatment t3_lib_01          rep07 -> correct (out 1028 tok)
+[  65] claude-opus            treatment t3_lib_01          rep07 -> correct (out 1178 tok)
+[  66] claude-sonnet          control   t3_lib_02          rep07 -> correct (out 1031 tok)
+[  67] claude-opus            control   t3_lib_02          rep07 -> correct (out 994 tok)
+[  68] claude-sonnet          treatment t3_lib_02          rep07 -> correct (out 1032 tok)
+[  69] claude-opus            treatment t3_lib_02          rep07 -> correct (out 1216 tok)
+[  70] claude-sonnet          control   t3_lib_03          rep07 -> correct (out 993 tok)
+[  71] claude-opus            control   t3_lib_03          rep07 -> correct (out 993 tok)
+[  72] claude-sonnet          treatment t3_lib_03          rep07 -> correct (out 993 tok)
+[  73] claude-opus            treatment t3_lib_03          rep07 -> correct (out 1225 tok)
+[  74] claude-sonnet          control   t3_lib_04          rep07 -> correct (out 993 tok)
+[  75] claude-opus            control   t3_lib_04          rep07 -> correct (out 993 tok)
+[  76] claude-sonnet          treatment t3_lib_04          rep07 -> correct (out 993 tok)
+[  77] claude-opus            treatment t3_lib_04          rep07 -> correct (out 1192 tok)
+[  78] claude-sonnet          control   t3_lib_05          rep07 -> correct (out 1122 tok)
+[  79] claude-opus            control   t3_lib_05          rep07 -> correct (out 1171 tok)
+[  80] claude-sonnet          treatment t3_lib_05          rep07 -> correct (out 1027 tok)
+[  81] claude-opus            treatment t3_lib_05          rep07 -> correct (out 1176 tok)
+[  82] claude-sonnet          control   t3_lib_06          rep07 -> correct (out 1027 tok)
+[  83] claude-opus            control   t3_lib_06          rep07 -> correct (out 1302 tok)
+[  84] claude-sonnet          treatment t3_lib_06          rep07 -> correct (out 1017 tok)
+[  85] claude-opus            treatment t3_lib_06          rep07 -> correct (out 1212 tok)
+[  86] claude-sonnet          control   t4_lib_01          rep07 -> correct (out 758 tok)
+[  87] claude-opus            control   t4_lib_01          rep07 -> correct (out 758 tok)
+[  88] claude-sonnet          treatment t4_lib_01          rep07 -> correct (out 527 tok)
+[  89] claude-opus            treatment t4_lib_01          rep07 -> correct (out 669 tok)
+[  90] claude-sonnet          control   t4_lib_02          rep07 -> correct (out 762 tok)
+[  91] claude-opus            control   t4_lib_02          rep07 -> correct (out 973 tok)
+[  92] claude-sonnet          treatment t4_lib_02          rep07 -> correct (out 536 tok)
+[  93] claude-opus            treatment t4_lib_02          rep07 -> correct (out 688 tok)
+[  94] claude-sonnet          control   t4_lib_03          rep07 -> correct (out 971 tok)
+[  95] claude-opus            control   t4_lib_03          rep07 -> correct (out 833 tok)
+[  96] claude-sonnet          treatment t4_lib_03          rep07 -> correct (out 636 tok)
+[  97] claude-opus            treatment t4_lib_03          rep07 -> correct (out 744 tok)
+[  98] claude-sonnet          control   t4_lib_04          rep07 -> correct (out 1137 tok)
+[  99] claude-opus            control   t4_lib_04          rep07 -> correct (out 1270 tok)
+[ 100] claude-sonnet          treatment t4_lib_04          rep07 -> correct (out 542 tok)
+[ 101] claude-opus            treatment t4_lib_04          rep07 -> correct (out 760 tok)
+[ 102] claude-sonnet          control   t4_lib_05          rep07 -> correct (out 2068 tok)
+[ 103] claude-opus            control   t4_lib_05          rep07 -> correct (out 1359 tok)
+[ 104] claude-sonnet          treatment t4_lib_05          rep07 -> correct (out 537 tok)
+[ 105] claude-opus            treatment t4_lib_05          rep07 -> correct (out 787 tok)
+[ 106] claude-sonnet          control   t4_lib_06          rep07 -> correct (out 2195 tok)
+[ 107] claude-opus            control   t4_lib_06          rep07 -> correct (out 1991 tok)
+[ 108] claude-sonnet          treatment t4_lib_06          rep07 -> correct (out 583 tok)
+[ 109] claude-opus            treatment t4_lib_06          rep07 -> correct (out 918 tok)
+[ 110] claude-sonnet          control   t5_lib_01          rep07 -> correct (out 937 tok)
+[ 111] claude-opus            control   t5_lib_01          rep07 -> correct (out 806 tok)
+[ 112] claude-sonnet          treatment t5_lib_01          rep07 -> correct (out 411 tok)
+[ 113] claude-opus            treatment t5_lib_01          rep07 -> correct (out 461 tok)
+[ 114] claude-sonnet          control   t5_lib_02          rep07 -> correct (out 664 tok)
+[ 115] claude-opus            control   t5_lib_02          rep07 -> correct (out 697 tok)
+[ 116] claude-sonnet          treatment t5_lib_02          rep07 -> correct (out 473 tok)
+[ 117] claude-opus            treatment t5_lib_02          rep07 -> correct (out 490 tok)
+[ 118] claude-sonnet          control   t5_lib_03          rep07 -> correct (out 1024 tok)
+[ 119] claude-opus            control   t5_lib_03          rep07 -> correct (out 866 tok)
+[ 120] claude-sonnet          treatment t5_lib_03          rep07 -> correct (out 497 tok)
+[ 121] claude-opus            treatment t5_lib_03          rep07 -> correct (out 543 tok)
+[ 122] claude-sonnet          control   t5_lib_04          rep07 -> correct (out 1017 tok)
+[ 123] claude-opus            control   t5_lib_04          rep07 -> correct (out 922 tok)
+[ 124] claude-sonnet          treatment t5_lib_04          rep07 -> correct (out 560 tok)
+[ 125] claude-opus            treatment t5_lib_04          rep07 -> correct (out 799 tok)
+[ 126] claude-sonnet          control   t5_lib_05          rep07 -> correct (out 1337 tok)
+[ 127] claude-opus            control   t5_lib_05          rep07 -> correct (out 1806 tok)
+[ 128] claude-sonnet          treatment t5_lib_05          rep07 -> correct (out 560 tok)
+Reached --max-calls=128 for this batch — stopping (resumable).
+Done. New runs: 128, skipped (already present): 851
+[loop Thu 02 Jul 2026 07:32:52 AM EDT] attempt 10: 863 -> 991 (new total 300)
+[loop Thu 02 Jul 2026 07:32:52 AM EDT] sleeping 1800s (awaiting usage reset)
+[loop Thu 02 Jul 2026 08:02:52 AM EDT] hit run cap (300>=300 new) — stopping (resumable).
+[loop Thu 02 Jul 2026 08:02:52 AM EDT] stopped at 991/1872 (cap or interrupted); resumable. No analysis yet.
+[loop Thu 02 Jul 2026 02:11:50 PM EDT] initial delay 42490s (deferred start)
+[loop Fri 03 Jul 2026 02:00:00 AM EDT] START rows=1255/1872  cap=300 new
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 300
+[   1] claude-opus            treatment t4_lib_06          rep09 -> correct (out 871 tok)
+[   2] claude-sonnet          control   t5_lib_01          rep09 -> correct (out 1059 tok)
+[   3] claude-opus            control   t5_lib_01          rep09 -> correct (out 759 tok)
+[   4] claude-sonnet          treatment t5_lib_01          rep09 -> correct (out 429 tok)
+[   5] claude-opus            treatment t5_lib_01          rep09 -> correct (out 478 tok)
+[   6] claude-sonnet          control   t5_lib_02          rep09 -> correct (out 1208 tok)
+[   7] claude-opus            control   t5_lib_02          rep09 -> correct (out 769 tok)
+[   8] claude-sonnet          treatment t5_lib_02          rep09 -> correct (out 450 tok)
+[   9] claude-opus            treatment t5_lib_02          rep09 -> correct (out 501 tok)
+[  10] claude-sonnet          control   t5_lib_03          rep09 -> correct (out 768 tok)
+[  11] claude-opus            control   t5_lib_03          rep09 -> correct (out 780 tok)
+[  12] claude-sonnet          treatment t5_lib_03          rep09 -> correct (out 525 tok)
+[  13] claude-opus            treatment t5_lib_03          rep09 -> correct (out 697 tok)
+[  14] claude-sonnet          control   t5_lib_04          rep09 -> correct (out 1775 tok)
+[  15] claude-opus            control   t5_lib_04          rep09 -> correct (out 1828 tok)
+[  16] claude-sonnet          treatment t5_lib_04          rep09 -> correct (out 597 tok)
+[  17] claude-opus            treatment t5_lib_04          rep09 -> correct (out 758 tok)
+[  18] claude-sonnet          control   t5_lib_05          rep09 -> correct (out 1996 tok)
+[  19] claude-opus            control   t5_lib_05          rep09 -> correct (out 1515 tok)
+[  20] claude-sonnet          treatment t5_lib_05          rep09 -> correct (out 609 tok)
+[  21] claude-opus            treatment t5_lib_05          rep09 -> correct (out 808 tok)
+[  22] claude-sonnet          control   t5_lib_06          rep09 -> correct (out 819 tok)
+[  23] claude-opus            control   t5_lib_06          rep09 -> correct (out 966 tok)
+[  24] claude-sonnet          treatment t5_lib_06          rep09 -> correct (out 523 tok)
+[  25] claude-opus            treatment t5_lib_06          rep09 -> correct (out 649 tok)
+[  26] claude-sonnet          control   t6_lib_01          rep09 -> correct (out 936 tok)
+[  27] claude-opus            control   t6_lib_01          rep09 -> correct (out 1022 tok)
+[  28] claude-sonnet          treatment t6_lib_01          rep09 -> correct (out 701 tok)
+[  29] claude-opus            treatment t6_lib_01          rep09 -> correct (out 760 tok)
+[  30] claude-sonnet          control   t6_lib_02          rep09 -> correct (out 1162 tok)
+[  31] claude-opus            control   t6_lib_02          rep09 -> correct (out 1083 tok)
+[  32] claude-sonnet          treatment t6_lib_02          rep09 -> correct (out 683 tok)
+[  33] claude-opus            treatment t6_lib_02          rep09 -> correct (out 959 tok)
+[  34] claude-sonnet          control   t6_lib_03          rep09 -> correct (out 1454 tok)
+[  35] claude-opus            control   t6_lib_03          rep09 -> correct (out 1483 tok)
+[  36] claude-sonnet          treatment t6_lib_03          rep09 -> correct (out 767 tok)
+[  37] claude-opus            treatment t6_lib_03          rep09 -> correct (out 992 tok)
+[  38] claude-sonnet          control   t6_lib_04          rep09 -> correct (out 1828 tok)
+[  39] claude-opus            control   t6_lib_04          rep09 -> correct (out 1694 tok)
+[  40] claude-sonnet          treatment t6_lib_04          rep09 -> correct (out 633 tok)
+[  41] claude-opus            treatment t6_lib_04          rep09 -> correct (out 770 tok)
+[  42] claude-sonnet          control   t6_lib_05          rep09 -> correct (out 2376 tok)
+[  43] claude-opus            control   t6_lib_05          rep09 -> correct (out 1499 tok)
+[  44] claude-sonnet          treatment t6_lib_05          rep09 -> correct (out 723 tok)
+[  45] claude-opus            treatment t6_lib_05          rep09 -> correct (out 723 tok)
+[  46] claude-sonnet          control   t6_lib_06          rep09 -> correct (out 833 tok)
+[  47] claude-opus            control   t6_lib_06          rep09 -> correct (out 1872 tok)
+[  48] claude-sonnet          treatment t6_lib_06          rep09 -> correct (out 637 tok)
+[  49] claude-opus            treatment t6_lib_06          rep09 -> correct (out 803 tok)
+[  50] claude-opus            control   t1_stat_01         rep10 -> correct (out 91 tok)
+[  51] claude-opus            treatment t1_stat_01         rep10 -> correct (out 267 tok)
+[  52] claude-sonnet          control   t1_ml_01           rep10 -> correct (out 328 tok)
+[  53] claude-opus            control   t1_ml_01           rep10 -> correct (out 446 tok)
+[  54] claude-sonnet          treatment t1_ml_01           rep10 -> correct (out 640 tok)
+[  55] claude-opus            treatment t1_ml_01           rep10 -> correct (out 492 tok)
+[  56] claude-sonnet          control   t1_pipe_01         rep10 -> correct (out 189 tok)
+[  57] claude-opus            control   t1_pipe_01         rep10 -> correct (out 207 tok)
+[  58] claude-sonnet          treatment t1_pipe_01         rep10 -> correct (out 300 tok)
+[  59] claude-opus            treatment t1_pipe_01         rep10 -> correct (out 191 tok)
+[  60] claude-sonnet          control   t1_diag_01         rep10 -> correct (out 451 tok)
+[  61] claude-opus            control   t1_diag_01         rep10 -> correct (out 959 tok)
+[  62] claude-sonnet          treatment t1_diag_01         rep10 -> correct (out 678 tok)
+[  63] claude-opus            treatment t1_diag_01         rep10 -> correct (out 738 tok)
+[  64] claude-sonnet          control   t1_kfold_01        rep10 -> correct (out 482 tok)
+[  65] claude-opus            control   t1_kfold_01        rep10 -> correct (out 449 tok)
+[  66] claude-sonnet          treatment t1_kfold_01        rep10 -> correct (out 488 tok)
+[  67] claude-opus            treatment t1_kfold_01        rep10 -> correct (out 372 tok)
+[  68] claude-sonnet          control   t1_reshape_01      rep10 -> correct (out 562 tok)
+[  69] claude-opus            control   t1_reshape_01      rep10 -> correct (out 569 tok)
+[  70] claude-sonnet          treatment t1_reshape_01      rep10 -> correct (out 575 tok)
+[  71] claude-opus            treatment t1_reshape_01      rep10 -> correct (out 391 tok)
+[  72] claude-sonnet          control   t2_lib_01          rep10 -> correct (out 678 tok)
+[  73] claude-opus            control   t2_lib_01          rep10 -> correct (out 804 tok)
+[  74] claude-sonnet          treatment t2_lib_01          rep10 -> correct (out 674 tok)
+[  75] claude-opus            treatment t2_lib_01          rep10 -> correct (out 822 tok)
+[  76] claude-sonnet          control   t2_lib_02          rep10 -> correct (out 676 tok)
+[  77] claude-opus            control   t2_lib_02          rep10 -> correct (out 575 tok)
+[  78] claude-sonnet          treatment t2_lib_02          rep10 -> correct (out 575 tok)
+[  79] claude-opus            treatment t2_lib_02          rep10 -> correct (out 744 tok)
+[  80] claude-sonnet          control   t2_lib_03          rep10 -> correct (out 571 tok)
+[  81] claude-opus            control   t2_lib_03          rep10 -> correct (out 555 tok)
+[  82] claude-sonnet          treatment t2_lib_03          rep10 -> correct (out 555 tok)
+[  83] claude-opus            treatment t2_lib_03          rep10 -> correct (out 666 tok)
+[  84] claude-sonnet          control   t2_lib_04          rep10 -> correct (out 560 tok)
+[  85] claude-opus            control   t2_lib_04          rep10 -> correct (out 560 tok)
+[  86] claude-sonnet          treatment t2_lib_04          rep10 -> correct (out 580 tok)
+[  87] claude-opus            treatment t2_lib_04          rep10 -> correct (out 720 tok)
+[  88] claude-sonnet          control   t2_lib_05          rep10 -> correct (out 616 tok)
+[  89] claude-opus            control   t2_lib_05          rep10 -> correct (out 601 tok)
+[  90] claude-sonnet          treatment t2_lib_05          rep10 -> correct (out 618 tok)
+[  91] claude-opus            treatment t2_lib_05          rep10 -> correct (out 601 tok)
+[  92] claude-sonnet          control   t2_lib_06          rep10 -> correct (out 641 tok)
+[  93] claude-opus            control   t2_lib_06          rep10 -> correct (out 641 tok)
+[  94] claude-sonnet          treatment t2_lib_06          rep10 -> correct (out 641 tok)
+[  95] claude-opus            treatment t2_lib_06          rep10 -> correct (out 642 tok)
+[  96] claude-sonnet          control   t3_lib_01          rep10 -> correct (out 1018 tok)
+[  97] claude-opus            control   t3_lib_01          rep10 -> correct (out 993 tok)
+[  98] claude-sonnet          treatment t3_lib_01          rep10 -> correct (out 1029 tok)
+[  99] claude-opus            treatment t3_lib_01          rep10 -> correct (out 1269 tok)
+[ 100] claude-sonnet          control   t3_lib_02          rep10 -> correct (out 1151 tok)
+[ 101] claude-opus            control   t3_lib_02          rep10 -> correct (out 994 tok)
+[ 102] claude-sonnet          treatment t3_lib_02          rep10 -> correct (out 1033 tok)
+[ 103] claude-opus            treatment t3_lib_02          rep10 -> correct (out 1216 tok)
+[ 104] claude-sonnet          control   t3_lib_03          rep10 -> correct (out 1127 tok)
+[ 105] claude-opus            control   t3_lib_03          rep10 -> correct (out 993 tok)
+[ 106] claude-sonnet          treatment t3_lib_03          rep10 -> correct (out 1018 tok)
+[ 107] claude-opus            treatment t3_lib_03          rep10 -> correct (out 1148 tok)
+[ 108] claude-sonnet          control   t3_lib_04          rep10 -> correct (out 1025 tok)
+[ 109] claude-opus            control   t3_lib_04          rep10 -> correct (out 1242 tok)
+[ 110] claude-sonnet          treatment t3_lib_04          rep10 -> correct (out 1033 tok)
+[ 111] claude-opus            treatment t3_lib_04          rep10 -> correct (out 993 tok)
+[ 112] claude-sonnet          control   t3_lib_05          rep10 -> correct (out 1012 tok)
+[ 113] claude-opus            control   t3_lib_05          rep10 -> correct (out 992 tok)
+[ 114] claude-sonnet          treatment t3_lib_05          rep10 -> correct (out 1023 tok)
+[ 115] claude-opus            treatment t3_lib_05          rep10 -> correct (out 1162 tok)
+[ 116] claude-sonnet          control   t3_lib_06          rep10 -> correct (out 1134 tok)
+[ 117] claude-opus            control   t3_lib_06          rep10 -> correct (out 992 tok)
+[ 118] claude-sonnet          treatment t3_lib_06          rep10 -> correct (out 1024 tok)
+[ 119] claude-opus            treatment t3_lib_06          rep10 -> correct (out 1407 tok)
+[ 120] claude-sonnet          control   t4_lib_01          rep10 -> correct (out 1028 tok)
+[ 121] claude-opus            control   t4_lib_01          rep10 -> correct (out 819 tok)
+[ 122] claude-sonnet          treatment t4_lib_01          rep10 -> correct (out 535 tok)
+[ 123] claude-opus            treatment t4_lib_01          rep10 -> correct (out 568 tok)
+[ 124] claude-sonnet          control   t4_lib_02          rep10 -> correct (out 1066 tok)
+[ 125] claude-opus            control   t4_lib_02          rep10 -> correct (out 961 tok)
+[ 126] claude-sonnet          treatment t4_lib_02          rep10 -> correct (out 484 tok)
+[ 127] claude-opus            treatment t4_lib_02          rep10 -> correct (out 686 tok)
+[ 128] claude-sonnet          control   t4_lib_03          rep10 -> correct (out 920 tok)
+[ 129] claude-opus            control   t4_lib_03          rep10 -> correct (out 1452 tok)
+[ 130] claude-sonnet          treatment t4_lib_03          rep10 -> correct (out 672 tok)
+[ 131] claude-opus            treatment t4_lib_03          rep10 -> correct (out 740 tok)
+[ 132] claude-sonnet          control   t4_lib_04          rep10 -> correct (out 1394 tok)
+[ 133] claude-opus            control   t4_lib_04          rep10 -> correct (out 1218 tok)
+[ 134] claude-sonnet          treatment t4_lib_04          rep10 -> correct (out 484 tok)
+[ 135] claude-opus            treatment t4_lib_04          rep10 -> correct (out 666 tok)
+[ 136] claude-sonnet          control   t4_lib_05          rep10 -> correct (out 2558 tok)
+[ 137] claude-opus            control   t4_lib_05          rep10 -> correct (out 1293 tok)
+[ 138] claude-sonnet          treatment t4_lib_05          rep10 -> correct (out 554 tok)
+[ 139] claude-opus            treatment t4_lib_05          rep10 -> correct (out 817 tok)
+[ 140] claude-sonnet          control   t4_lib_06          rep10 -> correct (out 1351 tok)
+[ 141] claude-opus            control   t4_lib_06          rep10 -> correct (out 1554 tok)
+[ 142] claude-sonnet          treatment t4_lib_06          rep10 -> correct (out 771 tok)
+[ 143] claude-opus            treatment t4_lib_06          rep10 -> correct (out 895 tok)
+[ 144] claude-sonnet          control   t5_lib_01          rep10 -> correct (out 717 tok)
+[ 145] claude-opus            control   t5_lib_01          rep10 -> correct (out 735 tok)
+[ 146] claude-sonnet          treatment t5_lib_01          rep10 -> correct (out 430 tok)
+[ 147] claude-opus            treatment t5_lib_01          rep10 -> correct (out 559 tok)
+[ 148] claude-sonnet          control   t5_lib_02          rep10 -> correct (out 908 tok)
+[ 149] claude-opus            control   t5_lib_02          rep10 -> correct (out 742 tok)
+[ 150] claude-sonnet          treatment t5_lib_02          rep10 -> correct (out 476 tok)
+[ 151] claude-opus            treatment t5_lib_02          rep10 -> correct (out 634 tok)
+[ 152] claude-sonnet          control   t5_lib_03          rep10 -> correct (out 1247 tok)
+[ 153] claude-opus            control   t5_lib_03          rep10 -> correct (out 1166 tok)
+[ 154] claude-sonnet          treatment t5_lib_03          rep10 -> correct (out 540 tok)
+[ 155] claude-opus            treatment t5_lib_03          rep10 -> correct (out 681 tok)
+[ 156] claude-sonnet          control   t5_lib_04          rep10 -> correct (out 2090 tok)
+[ 157] claude-opus            control   t5_lib_04          rep10 -> correct (out 1464 tok)
+[ 158] claude-sonnet          treatment t5_lib_04          rep10 -> correct (out 568 tok)
+[ 159] claude-opus            treatment t5_lib_04          rep10 -> correct (out 604 tok)
+[ 160] claude-sonnet          control   t5_lib_05          rep10 -> correct (out 1684 tok)
+[ 161] claude-opus            control   t5_lib_05          rep10 -> correct (out 1929 tok)
+[ 162] claude-sonnet          treatment t5_lib_05          rep10 -> correct (out 620 tok)
+[ 163] claude-opus            treatment t5_lib_05          rep10 -> correct (out 740 tok)
+[ 164] claude-sonnet          control   t5_lib_06          rep10 -> correct (out 2328 tok)
+[ 165] claude-opus            control   t5_lib_06          rep10 -> correct (out 848 tok)
+[ 166] claude-sonnet          treatment t5_lib_06          rep10 -> correct (out 505 tok)
+[ 167] claude-opus            treatment t5_lib_06          rep10 -> correct (out 554 tok)
+[ 168] claude-sonnet          control   t6_lib_01          rep10 -> correct (out 960 tok)
+[ 169] claude-opus            control   t6_lib_01          rep10 -> correct (out 1048 tok)
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep10__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/RtmpRsMXAl/file4f97753c79807.err' < '/tmp/RtmpRsMXAl/file4f9777198e79c.txt'' had status 1
+Done. New runs: 169, skipped (already present): 1249
+[loop Fri 03 Jul 2026 02:28:29 AM EDT] attempt 1: 1255 -> 1424 (new total 169)
+[loop Fri 03 Jul 2026 02:28:29 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 131
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep10__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/RtmpZbDiT9/file544ee6203e34d.err' < '/tmp/RtmpZbDiT9/file544ee24ba0741.txt'' had status 1
+Done. New runs: 0, skipped (already present): 1418
+[loop Fri 03 Jul 2026 02:58:31 AM EDT] attempt 2: 1424 -> 1424 (new total 169)
+[loop Fri 03 Jul 2026 02:58:31 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 131
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep10__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/RtmpdZezgF/file54b00b8e9bf7.err' < '/tmp/RtmpdZezgF/file54b0042eae337.txt'' had status 1
+Done. New runs: 0, skipped (already present): 1418
+[loop Fri 03 Jul 2026 03:28:32 AM EDT] attempt 3: 1424 -> 1424 (new total 169)
+[loop Fri 03 Jul 2026 03:28:32 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 131
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep10__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/RtmptTza20/file5510329dc0766.err' < '/tmp/RtmptTza20/file55103799b9c2e.txt'' had status 1
+Done. New runs: 0, skipped (already present): 1418
+[loop Fri 03 Jul 2026 03:58:34 AM EDT] attempt 4: 1424 -> 1424 (new total 169)
+[loop Fri 03 Jul 2026 03:58:34 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 131
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep10__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/RtmpmzdAjG/file557174a026209.err' < '/tmp/RtmpmzdAjG/file55717f5f8ae6.txt'' had status 1
+Done. New runs: 0, skipped (already present): 1418
+[loop Fri 03 Jul 2026 04:28:36 AM EDT] attempt 5: 1424 -> 1424 (new total 169)
+[loop Fri 03 Jul 2026 04:28:36 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 131
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep10__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/RtmpeeJhlb/file55d1c6e0ba741.err' < '/tmp/RtmpeeJhlb/file55d1c430954c9.txt'' had status 1
+Done. New runs: 0, skipped (already present): 1418
+[loop Fri 03 Jul 2026 04:58:38 AM EDT] attempt 6: 1424 -> 1424 (new total 169)
+[loop Fri 03 Jul 2026 04:58:38 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 131
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep10__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/Rtmp1kseB1/file563254d99afb9.err' < '/tmp/Rtmp1kseB1/file563253f7d4250.txt'' had status 1
+Done. New runs: 0, skipped (already present): 1418
+[loop Fri 03 Jul 2026 05:28:40 AM EDT] attempt 7: 1424 -> 1424 (new total 169)
+[loop Fri 03 Jul 2026 05:28:40 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 131
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep10__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/RtmpWmlsVA/file5692b2501cc54.err' < '/tmp/RtmpWmlsVA/file5692b38d17a0e.txt'' had status 1
+Done. New runs: 0, skipped (already present): 1418
+[loop Fri 03 Jul 2026 05:58:42 AM EDT] attempt 8: 1424 -> 1424 (new total 169)
+[loop Fri 03 Jul 2026 05:58:42 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 131
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep10__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/RtmpvimPdy/file56f787e95fe9c.err' < '/tmp/RtmpvimPdy/file56f784c776214.txt'' had status 1
+Done. New runs: 0, skipped (already present): 1418
+[loop Fri 03 Jul 2026 06:28:44 AM EDT] attempt 9: 1424 -> 1424 (new total 169)
+[loop Fri 03 Jul 2026 06:28:44 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 131
+RATE LIMIT hit on claude-sonnet (claude_sonnet__t6_lib_01__rep10__treatment) — stopping this job cleanly (resumable).
+Warning message:
+In system2("timeout", c(as.character(CLAUDE_TIMEOUT_S), "claude",  :
+  running command ''timeout' 300 claude -p --model sonnet --output-format json 2> '/tmp/Rtmp0IMJtV/file57d55798731e7.err' < '/tmp/Rtmp0IMJtV/file57d555319de99.txt'' had status 1
+Done. New runs: 0, skipped (already present): 1418
+[loop Fri 03 Jul 2026 06:58:46 AM EDT] attempt 10: 1424 -> 1424 (new total 169)
+[loop Fri 03 Jul 2026 06:58:46 AM EDT] sleeping 1800s (awaiting usage reset)
+Mode: full | models: 2 | tasks: 36 | reps: 13 | runs to consider: 1872
+Output: results/results_claude.csv | reps: 13 | max-calls: 81
+[   1] claude-sonnet          treatment t2_lib_02          rep11 -> correct (out 575 tok)
+[   2] claude-opus            treatment t2_lib_02          rep11 -> correct (out 575 tok)
+[   3] claude-sonnet          control   t2_lib_03          rep11 -> correct (out 667 tok)
+[   4] claude-opus            control   t2_lib_03          rep11 -> correct (out 555 tok)
+[   5] claude-sonnet          treatment t2_lib_03          rep11 -> correct (out 591 tok)
+[   6] claude-opus            treatment t2_lib_03          rep11 -> correct (out 625 tok)
+[   7] claude-sonnet          control   t2_lib_04          rep11 -> correct (out 578 tok)
+[   8] claude-opus            control   t2_lib_04          rep11 -> correct (out 560 tok)
+[   9] claude-sonnet          treatment t2_lib_04          rep11 -> correct (out 584 tok)
+[  10] claude-opus            treatment t2_lib_04          rep11 -> correct (out 664 tok)
+[  11] claude-sonnet          control   t2_lib_05          rep11 -> correct (out 624 tok)
+[  12] claude-opus            control   t2_lib_05          rep11 -> correct (out 601 tok)
+[  13] claude-sonnet          treatment t2_lib_05          rep11 -> correct (out 601 tok)
+[  14] claude-opus            treatment t2_lib_05          rep11 -> correct (out 601 tok)
+[  15] claude-sonnet          control   t2_lib_06          rep11 -> correct (out 641 tok)
+[  16] claude-opus            control   t2_lib_06          rep11 -> correct (out 641 tok)
+[  17] claude-sonnet          treatment t2_lib_06          rep11 -> correct (out 673 tok)
+[  18] claude-opus            treatment t2_lib_06          rep11 -> correct (out 810 tok)
+[  19] claude-sonnet          control   t3_lib_01          rep11 -> correct (out 1106 tok)
+[  20] claude-opus            control   t3_lib_01          rep11 -> correct (out 993 tok)
+[  21] claude-sonnet          treatment t3_lib_01          rep11 -> correct (out 1031 tok)
+[  22] claude-opus            treatment t3_lib_01          rep11 -> correct (out 1215 tok)
+[  23] claude-sonnet          control   t3_lib_02          rep11 -> correct (out 1013 tok)
+[  24] claude-opus            control   t3_lib_02          rep11 -> correct (out 994 tok)
+[  25] claude-sonnet          treatment t3_lib_02          rep11 -> correct (out 994 tok)
+[  26] claude-opus            treatment t3_lib_02          rep11 -> correct (out 1215 tok)
+[  27] claude-sonnet          control   t3_lib_03          rep11 -> correct (out 1099 tok)
+[  28] claude-opus            control   t3_lib_03          rep11 -> correct (out 993 tok)
+[  29] claude-sonnet          treatment t3_lib_03          rep11 -> correct (out 1160 tok)
+[  30] claude-opus            treatment t3_lib_03          rep11 -> correct (out 1141 tok)
+[  31] claude-sonnet          control   t3_lib_04          rep11 -> correct (out 1149 tok)
+[  32] claude-opus            control   t3_lib_04          rep11 -> correct (out 993 tok)
+[  33] claude-sonnet          treatment t3_lib_04          rep11 -> correct (out 993 tok)
+[  34] claude-opus            treatment t3_lib_04          rep11 -> correct (out 1227 tok)
+[  35] claude-sonnet          control   t3_lib_05          rep11 -> correct (out 992 tok)
+[  36] claude-opus            control   t3_lib_05          rep11 -> correct (out 1265 tok)
+[  37] claude-sonnet          treatment t3_lib_05          rep11 -> correct (out 1031 tok)
+[  38] claude-opus            treatment t3_lib_05          rep11 -> correct (out 1174 tok)
+[  39] claude-sonnet          control   t3_lib_06          rep11 -> correct (out 1025 tok)
+[  40] claude-opus            control   t3_lib_06          rep11 -> correct (out 1296 tok)
+[  41] claude-sonnet          treatment t3_lib_06          rep11 -> correct (out 1026 tok)
+[  42] claude-opus            treatment t3_lib_06          rep11 -> correct (out 1282 tok)
+[  43] claude-sonnet          control   t4_lib_01          rep11 -> correct (out 832 tok)
+[  44] claude-opus            control   t4_lib_01          rep11 -> correct (out 1002 tok)
+[  45] claude-sonnet          treatment t4_lib_01          rep11 -> correct (out 633 tok)
+[  46] claude-opus            treatment t4_lib_01          rep11 -> correct (out 563 tok)
+[  47] claude-sonnet          control   t4_lib_02          rep11 -> correct (out 754 tok)
+[  48] claude-opus            control   t4_lib_02          rep11 -> correct (out 829 tok)
+[  49] claude-sonnet          treatment t4_lib_02          rep11 -> correct (out 631 tok)
+[  50] claude-opus            treatment t4_lib_02          rep11 -> correct (out 533 tok)
+[  51] claude-sonnet          control   t4_lib_03          rep11 -> correct (out 873 tok)
+[  52] claude-opus            control   t4_lib_03          rep11 -> correct (out 850 tok)
+[  53] claude-sonnet          treatment t4_lib_03          rep11 -> correct (out 645 tok)
+[  54] claude-opus            treatment t4_lib_03          rep11 -> correct (out 653 tok)
+[  55] claude-sonnet          control   t4_lib_04          rep11 -> correct (out 1439 tok)
+[  56] claude-opus            control   t4_lib_04          rep11 -> correct (out 1188 tok)
+[  57] claude-sonnet          treatment t4_lib_04          rep11 -> correct (out 534 tok)
+[  58] claude-opus            treatment t4_lib_04          rep11 -> correct (out 739 tok)
+[  59] claude-sonnet          control   t4_lib_05          rep11 -> correct (out 3358 tok)
+[  60] claude-opus            control   t4_lib_05          rep11 -> correct (out 1684 tok)
+[  61] claude-sonnet          treatment t4_lib_05          rep11 -> correct (out 563 tok)
+[  62] claude-opus            treatment t4_lib_05          rep11 -> correct (out 794 tok)
+[  63] claude-sonnet          control   t4_lib_06          rep11 -> correct (out 1988 tok)
+[  64] claude-opus            control   t4_lib_06          rep11 -> correct (out 1961 tok)
+[  65] claude-sonnet          treatment t4_lib_06          rep11 -> correct (out 587 tok)
+[  66] claude-opus            treatment t4_lib_06          rep11 -> correct (out 901 tok)
+[  67] claude-sonnet          control   t5_lib_01          rep11 -> correct (out 1154 tok)
+[  68] claude-opus            control   t5_lib_01          rep11 -> correct (out 669 tok)
+[  69] claude-sonnet          treatment t5_lib_01          rep11 -> correct (out 447 tok)
+[  70] claude-opus            treatment t5_lib_01          rep11 -> correct (out 619 tok)
+[  71] claude-sonnet          control   t5_lib_02          rep11 -> correct (out 664 tok)
+[  72] claude-opus            control   t5_lib_02          rep11 -> correct (out 697 tok)
+[  73] claude-sonnet          treatment t5_lib_02          rep11 -> correct (out 493 tok)
+[  74] claude-opus            treatment t5_lib_02          rep11 -> correct (out 644 tok)
+[  75] claude-sonnet          control   t5_lib_03          rep11 -> correct (out 910 tok)
+[  76] claude-opus            control   t5_lib_03          rep11 -> correct (out 862 tok)
+[  77] claude-sonnet          treatment t5_lib_03          rep11 -> correct (out 495 tok)
+[  78] claude-opus            treatment t5_lib_03          rep11 -> correct (out 691 tok)
+[  79] claude-sonnet          control   t5_lib_04          rep11 -> correct (out 2126 tok)
+[  80] claude-opus            control   t5_lib_04          rep11 -> correct (out 1902 tok)
+[  81] claude-sonnet          treatment t5_lib_04          rep11 -> correct (out 585 tok)
+Reached --max-calls=81 for this batch — stopping (resumable).
+Done. New runs: 81, skipped (already present): 1470
+[loop Fri 03 Jul 2026 07:42:38 AM EDT] attempt 11: 1474 -> 1555 (new total 300)
+[loop Fri 03 Jul 2026 07:42:38 AM EDT] sleeping 1800s (awaiting usage reset)
+[loop Fri 03 Jul 2026 08:12:38 AM EDT] hit run cap (300>=300 new) — stopping (resumable).
+[loop Fri 03 Jul 2026 08:12:38 AM EDT] stopped at 1555/1872 (cap or interrupted); resumable. No analysis yet.
