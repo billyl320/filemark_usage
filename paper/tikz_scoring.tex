@@ -1,26 +1,31 @@
 % tikz_scoring.tex — scoring pipeline (print version of the slides flowchart).
+% Both arms and all tiers pass through this identical pipeline: T1–T3 outputs
+% are already full scripts; T4–T6 outputs are edit blocks applied to the file.
 \begin{tikzpicture}[
     font=\small\bfseries,
     >={Stealth[length=2.4mm]},
-    node distance=3.5mm and 5mm,
+    node distance=3.5mm and 4mm,
     box/.style={draw, line width=0.5pt, rounded corners=2pt, align=center,
                 inner sep=3.5pt, minimum height=8mm, fill=gray!8, text=black,
                 text width=34mm},
-    bad/.style={box, fill=red!12, text width=30mm},
+    bad/.style={box, fill=red!12, text width=26mm},
     good/.style={box, fill=green!12, text width=30mm},
     arr/.style={->, line width=1pt, black!70}
   ]
-  \node[box] (out) {model output};
-  \node[box, below=of out] (splice) {T4--T6: apply\\\texttt{SEARCH}/\texttt{REPLACE}};
-  \node[bad, right=of splice] (perr) {fails $\Rightarrow$ \texttt{error}};
-  \node[box, below=of splice] (run) {sandboxed\\\texttt{Rscript} run};
+  \node[box, text width=44mm] (out) {model output (either arm)};
+  \node[box, below left=4mm and -14mm of out] (small) {T1--T3: returned\\script \emph{is} the candidate};
+  \node[box, below right=4mm and -14mm of out] (large) {T4--T6: edit blocks\\applied to the file};
+  \node[bad, right=of large] (perr) {no block applies\\$\Rightarrow$ \texttt{error}};
+  \node[box, below=26mm of out] (run) {sandboxed\\\texttt{Rscript} run};
   \node[bad, right=of run] (rerr) {throws $\Rightarrow$ \texttt{error}};
   \node[box, below=of run] (val) {validator's\\graded checks};
   \node[good, below left=3.5mm and -10mm of val] (score) {score $= n_{\text{pass}}/n_{\text{total}}$};
   \node[good, below right=3.5mm and -10mm of val] (corr) {all pass $\Rightarrow$\\\texttt{correct}};
-  \draw[arr] (out) -- (splice);
-  \draw[arr] (splice) -- (perr);
-  \draw[arr] (splice) -- (run);
+  \draw[arr] (out) -- (small);
+  \draw[arr] (out) -- (large);
+  \draw[arr] (large) -- (perr);
+  \draw[arr] (small) -- (run);
+  \draw[arr] (large) -- (run);
   \draw[arr] (run) -- (rerr);
   \draw[arr] (run) -- (val);
   \draw[arr] (val) -- (score);

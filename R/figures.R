@@ -86,12 +86,12 @@ for (mm in models) {
   text(1.5, 10^(usr[4] - 0.10 * (usr[4] - usr[3])), sig, cex = 1.6, font = 2,
        col = if (sig %in% c("", "n.s.")) "grey40" else "black")
 }
-# legend panel in the last (empty) grid cell
-plot.new(); par(font = 2)
+# legend panel in the last (empty) grid cell (short lines so nothing clips)
+plot.new(); par(font = 2, xpd = NA)
 legend("center", legend = c("control", "treatment (FileMark)",
-       "*** p<0.001   ** p<0.01", "* p<0.05   n.s. otherwise"),
-       fill = c(cols, NA, NA), border = c("black", "black", NA, NA),
-       bty = "n", cex = 1.15, text.font = 2)
+       "*** p<0.001", "** p<0.01", "* p<0.05", "n.s. = not significant"),
+       fill = c(cols, NA, NA, NA, NA), border = c("black", "black", NA, NA, NA, NA),
+       bty = "n", cex = 1.05, text.font = 2)
 mtext("Output-token usage by arm (log scale; lower is better)",
       outer = TRUE, cex = 1.25, font = 2)
 dev.off()

@@ -31,3 +31,8 @@ OpenReview/proceedings pages, live URLs) by a fan-out of 19 verification agents,
 Cosmetic notes (not corrected — both forms acceptable): ICSE'23 title casing "Pre-trained" vs
 "Pre-Trained"; SWE-bench official casing "Real-world Github"; optional fuller author first names
 for liu_is_2023. Raw per-entry verification details are preserved in the session workflow journal.
+
+**Addendum 2026-07-10 (round 6):** entry 20 `bhattacharyya_statistical_1977`
+(Bhattacharyya & Johnson, *Statistical Concepts and Methods*, John Wiley & Sons, New York,
+1977) VERIFIED against the Wiley product page (ISBN 9780471072041), WorldCat (OCLC 2597235),
+and the Internet Archive scan. Added per author request as the ANOVA reference.
