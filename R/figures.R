@@ -31,7 +31,8 @@ stars_of <- function(p) {
 }
 
 # ---------------------------------------------------------------------------
-# Fig 1: grouped barplot of correctness rate by model x arm, with CI bars
+# fig_correctness — correctness rate by model x arm with CI bars
+# (paper: \ref{fig:correctness}; float numbers shift, so no hard numbers here)
 # ---------------------------------------------------------------------------
 rate <- matrix(NA, 2, length(models), dimnames = list(c("control", "treatment"), models))
 lo <- hi <- rate
@@ -58,8 +59,10 @@ legend(x = mean(range(bp)), y = 1.27, xjust = 0.5,
 dev.off()
 
 # ---------------------------------------------------------------------------
-# Fig 2: OUTPUT-token boxplots by arm, per model (log scale, lower is better),
-#        with paired-Wilcoxon significance cues per panel.
+# fig_tokens — OUTPUT-token boxplots by arm, per model, with paired-Wilcoxon
+# significance cues per panel (paper: \ref{fig:tokens}). The y-axis is
+# log-scaled for VISUALIZATION ONLY; primary analyses are rank-based tests on
+# untransformed counts (see R/diagnostics_tokens.R for the sensitivity checks).
 # ---------------------------------------------------------------------------
 oc <- d[d$arm == "control",   c("model", "task_id", "tier", "rep", "out_tokens")]
 ot <- d[d$arm == "treatment", c("model", "task_id", "tier", "rep", "out_tokens")]
@@ -83,7 +86,9 @@ for (mm in models) {
           col = cols, log = "y", ylab = "output tokens",
           main = short(mm), cex.main = 1.25, outcol = "grey55", lwd = 1.6)
   usr <- par("usr")   # y-limits are log10 under log="y"
-  text(1.5, 10^(usr[4] - 0.10 * (usr[4] - usr[3])), sig, cex = 1.6, font = 2,
+  # significance annotation at a FIXED spot near the panel bottom (consistent
+  # across models; never overlaps the boxes, which sit higher on the log axis)
+  text(1.5, 10^(usr[3] + 0.06 * (usr[4] - usr[3])), sig, cex = 1.6, font = 2,
        col = if (sig %in% c("", "n.s.")) "grey40" else "black")
 }
 # legend panel in the last (empty) grid cell (short lines so nothing clips)
@@ -92,12 +97,13 @@ legend("center", legend = c("control", "treatment (FileMark)",
        "*** p<0.001", "** p<0.01", "* p<0.05", "n.s. = not significant"),
        fill = c(cols, NA, NA, NA, NA), border = c("black", "black", NA, NA, NA, NA),
        bty = "n", cex = 1.05, text.font = 2)
-mtext("Output-token usage by arm (log scale; lower is better)",
+mtext("Output-token usage by arm (log-scaled axis for display; lower is better)",
       outer = TRUE, cex = 1.25, font = 2)
 dev.off()
 
 # ---------------------------------------------------------------------------
-# Fig 3: interaction plot of arm x model on correctness
+# fig_interaction — arm x model interaction on correctness (diagnostic; not
+# placed in the paper)
 # ---------------------------------------------------------------------------
 open_png("fig_interaction.png", w = 1500, h = 1000)
 bold_par(mar = c(4, 4.5, 3, 9.5))
@@ -112,7 +118,8 @@ legend("right", legend = short(levels(droplevels(d$model))), lty = 1, pch = 19,
 dev.off()
 
 # ---------------------------------------------------------------------------
-# Fig 4: forest plot of per-model risk differences (treatment - control)
+# fig_forest — per-model correctness risk differences (diagnostic; not placed
+# in the paper)
 # ---------------------------------------------------------------------------
 rd <- lapply(models, function(mm) {
   sub <- pr[pr$model == mm, ]
@@ -134,7 +141,7 @@ axis(2, at = yy, labels = short(models), las = 2)
 dev.off()
 
 # ---------------------------------------------------------------------------
-# Fig 4b: effect-vs-tier — mean score by tier for each arm (the headline)
+# fig_tier_effect — mean score by tier for each arm (paper: \ref{fig:tier})
 # ---------------------------------------------------------------------------
 if (!is.null(d$tier) && any(!is.na(d$tier))) {
   tiers <- sort(unique(as.character(d$tier)))
@@ -156,8 +163,9 @@ if (!is.null(d$tier) && any(!is.na(d$tier))) {
 }
 
 # ---------------------------------------------------------------------------
-# Fig 5: run-status by model — GROUPED bars (control vs treatment side by side
-#        within each status category), one panel per model.
+# fig_runstatus — run-status by model, GROUPED bars (control vs treatment side
+# by side within each status category), one panel per model
+# (paper: \ref{fig:runstatus})
 # ---------------------------------------------------------------------------
 # rendered large and placed as a two-column figure* in the paper
 png(file.path(plotdir, "fig_runstatus.png"), width = 2600, height = 1500,
@@ -181,6 +189,38 @@ legend("left", legend = c("Control", "Treatment", "(FileMark)"),
        fill = c(cols, NA), border = c("black", "black", NA),
        bty = "n", cex = 1.0, text.font = 2)
 mtext("Run status by model: control vs. treatment within each category",
+      outer = TRUE, cex = 1.25, font = 2)
+dev.off()
+
+# ---------------------------------------------------------------------------
+# fig_runstatus_patch — run-status by model under the exploratory
+# FUNCTION-PATCH contract, T4-T6 wave only (paper: \ref{fig:runstatus_patch},
+# Appendix). Reads the patch-wave CSVs directly; independent of `d`.
+# ---------------------------------------------------------------------------
+patch <- rbind(read.csv("results/results_local.csv",  stringsAsFactors = FALSE),
+               read.csv("results/results_claude.csv", stringsAsFactors = FALSE))
+patch <- patch[patch$tier %in% c("T4", "T5", "T6"), ]
+png(file.path(plotdir, "fig_runstatus_patch.png"), width = 2600, height = 1500,
+    res = 150, pointsize = 26)
+par(mfrow = c(2, 4), oma = c(0, 0, 3, 0))
+bold_par(mar = c(3.2, 4.2, 3, 0.8))
+for (mm in sort(unique(patch$model))) {
+  mat <- sapply(c("control", "treatment"), function(aa) {
+    sub <- patch[patch$model == mm & patch$arm == aa, ]
+    c(error = mean(sub$run_status == "error"),
+      fail  = mean(sub$run_status == "runs_fail"),
+      correct = mean(sub$run_status == "correct"))
+  })
+  barplot(t(mat), beside = TRUE, col = rep(cols, 3), ylim = c(0, 1.1),
+          names.arg = c("error", "fail", "correct"),
+          ylab = "Proportion", main = short(mm), cex.main = 1.25,
+          cex.names = 1.05)
+}
+plot.new()
+legend("left", legend = c("Control", "Treatment", "(FileMark)"),
+       fill = c(cols, NA), border = c("black", "black", NA),
+       bty = "n", cex = 1.0, text.font = 2)
+mtext("Run status under the function-patch contract (T4-T6)",
       outer = TRUE, cex = 1.25, font = 2)
 dev.off()
 

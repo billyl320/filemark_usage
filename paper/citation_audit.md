@@ -36,3 +36,8 @@ for liu_is_2023. Raw per-entry verification details are preserved in the session
 (Bhattacharyya & Johnson, *Statistical Concepts and Methods*, John Wiley & Sons, New York,
 1977) VERIFIED against the Wiley product page (ISBN 9780471072041), WorldCat (OCLC 2597235),
 and the Internet Archive scan. Added per author request as the ANOVA reference.
+
+**Addendum 2026-07-11 (round 7):** entry 21 `lamberti_ai_policy_2024` (Lamberti,
+*Artificial Intelligence Policy Framework for Institutions*, arXiv:2412.02834, 2024, cs.CY)
+VERIFIED against the arXiv landing page and the full PDF (title page inspected; author,
+year, ID confirmed). Added as the source of the paper's AI/GAI definitions.
