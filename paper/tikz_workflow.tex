@@ -17,9 +17,9 @@
 
   % two content-matched arms, side by side
   \node[armbox, below=7mm of tasks, xshift=-14.5mm] (ctl) {CONTROL\\holistic prompt};
-  \node[armbox, below=7mm of tasks, xshift=14.5mm] (trt) {TREATMENT\\FileMark\\\texttt{feedback.md}};
+  \node[armbox, below=7mm of tasks, xshift=14.5mm] (trt) {TREATMENT\\FileMark};
 
-  \node[box, below=29mm of tasks, fill=orange!8] (models) {7 models: Ollama $\times$5, Claude $\times$2\\(paired, 13 replicates)};
+  \node[box, below=29mm of tasks, fill=orange!8] (models) {7 models: Ollama $\times$5, Claude $\times$2\\(paired)};
   \node[box, below=of models, fill=gray!12] (gen) {Model output --- same contract both arms:\\T1--T3 rewrite $\cdot$ T4--T6 edit blocks};
   \node[box, below=of gen, fill=red!6] (val) {Sandboxed run $+$ graded validation\\$\Rightarrow$ correctness, score, \textbf{output tokens}};
   \node[box, below=of val] (analysis) {Base-R analysis: McNemar,\\arm$\times$tier, paired Wilcoxon};

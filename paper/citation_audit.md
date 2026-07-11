@@ -41,3 +41,9 @@ and the Internet Archive scan. Added per author request as the ANOVA reference.
 *Artificial Intelligence Policy Framework for Institutions*, arXiv:2412.02834, 2024, cs.CY)
 VERIFIED against the arXiv landing page and the full PDF (title page inspected; author,
 year, ID confirmed). Added as the source of the paper's AI/GAI definitions.
+
+**Addendum 2026-07-11 (round 8):** entry 22 `liang_survey_2024` (Liang, Yang & Myers,
+*A Large-Scale Survey on the Usability of AI Programming Assistants: Successes and
+Challenges*, ICSE 2024) VERIFIED against the ACM Digital Library (DOI 10.1145/3597503.3608128),
+the ICSE 2024 research-track program, and arXiv:2303.17125. Added as the adoption citation for
+the paper's opening claim.
