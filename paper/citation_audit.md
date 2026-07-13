@@ -53,3 +53,9 @@ the paper's opening claim.
 VERIFIED against Wiley Online Library (DOI 10.1111/j.1469-8137.1912.tb05611.x), the NASA ADS
 record (1912NewPh..11...37J), and corroborating bibliographic databases. Added as the source
 of the Jaccard similarity index used in the Appendix D task-distinctness audit.
+
+**Addendum 2026-07-13 (round 12):** entry swap. `shadish_experimental_2002` RETIRED together
+with the paper's causal-inference framing (no longer cited). New entry `montgomery_design_2020`
+(Douglas C. Montgomery, *Design and Analysis of Experiments*, 10th ed., John Wiley & Sons, 2020)
+VERIFIED against the Wiley product page (9781119492443) and VitalSource (copyright 2020).
+Cited as the experimental-design framing of the renamed Design Safeguards subsection.
