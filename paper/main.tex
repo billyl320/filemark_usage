@@ -492,4 +492,30 @@ T6 & 1010 & 1010 & 1010 & 1010 & 1010 & 874 & 874 & 874 & 874 & 874 & 136 & 13.5
   \label{fig:seed_lines}
 \end{figure}
 
+\subsection*{Are the six tasks in a tier the same question?}
+
+The near-constant seed lengths within a tier prompt a fair validity question: are a tier's six tasks effectively one question repeated, which would overstate the per-tier sample size? We audited this directly (\texttt{R/audit\_task\_distinctness.R}), defining a \emph{question} as the pair (seed program, requested change set) and measuring both exact identity, via MD5 hashes, and structural overlap, via the Jaccard index of padding-free code lines \cite{jaccard_distribution_1912}. The answer is no: \textbf{all 36 seeds are distinct} (36/36 unique hashes), so no two of the 36 tasks pose the same (seed, change-set) question, and each tier's six tasks carry six distinct themes (Table~\ref{tab:distinct}; T6, for instance, spans sensor calibration, a clinical trial, a marketing funnel, sales forecasting, sensor drift, and genomics QC). The requested change sets are themselves 35/36 distinct; the sole exception is one T2 pair (\texttt{t2\_lib\_01}, \texttt{t2\_lib\_06}) that shares an identical two-edit instruction set applied to two different seed programs, so even those two remain different questions.
+
+What the tasks \emph{do} share is deliberate, and we disclose its extent rather than minimize it. By construction the tasks are variants drawn from one parameterized family, so within a tier they reuse a common structural skeleton --- the data generator, the driver, and block types from a fixed pool. This produces substantial line-level overlap: mean pairwise Jaccard $0.57$--$0.80$ on tiers T2--T6 (near zero only on the tiny T1 files), and the most similar pairs reach $0.86$--$0.94$ --- near-duplicate seeds that differ mainly in the injected flaw and the dataset theme (Table~\ref{tab:distinct}, ``Jac.\ max''). The injected flaws are likewise drawn from a finite taxonomy (omitted predictor, missing \texttt{na.rm}, wrong summary statistic, wrong standardization denominator, wrong threshold), so the same \emph{type} of flaw, and often the same instruction text, recurs across tasks: of 129 change items only 26 feedback strings are distinct (20\%). Each instance is nonetheless bound to a different function, line, and themed dataset, and on the short tiers a few tasks even share a flawed-line \emph{position} set (Table~\ref{tab:distinct}, T1--T3), an artifact of there being few candidate lines in a short file. This uniformity of \emph{structure} with variation of \emph{content} is what lets file size stand alone as the tier construct; each task remains a distinct problem, but they are deliberately near-relatives, not independent draws. The intentional repetition in the design is the 13 replicates \emph{per task} --- the same question re-asked, which is what a replicate is, and which the paired analysis treats as such --- whereas the six tasks within a tier are distinct questions, not repeats of one another.
+
+\begin{table}[t]
+\caption{Within-tier task distinctness (six tasks per tier), from \texttt{R/audit\_task\_distinctness.R}. ``Change sets'' counts distinct requested-edit instruction sets (array content only, excluding task metadata); ``flaw-pos.'' counts distinct sets of flawed line numbers (below six only on short files, where candidate lines are few); the Jaccard columns give the mean and maximum pairwise similarity of padding-free code lines within the tier.}
+\label{tab:distinct}
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{lcccccc}
+\toprule
+Tier & Seeds & Change sets & Themes & Flaw-pos. & Jac.\ mean & Jac.\ max \\
+\midrule
+T1 & 6/6 & 6/6 & 6/6 & 3/6 & 0.06 & 0.29 \\
+T2 & 6/6 & 5/6 & 6/6 & 3/6 & 0.57 & 0.94 \\
+T3 & 6/6 & 6/6 & 6/6 & 5/6 & 0.80 & 0.89 \\
+T4 & 6/6 & 6/6 & 6/6 & 6/6 & 0.67 & 0.86 \\
+T5 & 6/6 & 6/6 & 6/6 & 6/6 & 0.59 & 0.91 \\
+T6 & 6/6 & 6/6 & 6/6 & 6/6 & 0.57 & 0.93 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
 \end{document}

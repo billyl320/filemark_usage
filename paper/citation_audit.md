@@ -47,3 +47,9 @@ year, ID confirmed). Added as the source of the paper's AI/GAI definitions.
 Challenges*, ICSE 2024) VERIFIED against the ACM Digital Library (DOI 10.1145/3597503.3608128),
 the ICSE 2024 research-track program, and arXiv:2303.17125. Added as the adoption citation for
 the paper's opening claim.
+
+**Addendum 2026-07-13 (round 11):** entry 23 `jaccard_distribution_1912` (Paul Jaccard,
+*The Distribution of the Flora in the Alpine Zone*, New Phytologist 11(2):37--50, 1912)
+VERIFIED against Wiley Online Library (DOI 10.1111/j.1469-8137.1912.tb05611.x), the NASA ADS
+record (1912NewPh..11...37J), and corroborating bibliographic databases. Added as the source
+of the Jaccard similarity index used in the Appendix D task-distinctness audit.
