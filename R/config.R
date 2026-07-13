@@ -23,6 +23,8 @@ TIER_BOUNDS <- list(T1 = c(1, 9), T2 = c(10, 50), T3 = c(51, 100),
 PATCH_LINE_THRESHOLD <- 100
 output_mode_for <- function(n_lines) if (n_lines < PATCH_LINE_THRESHOLD) "full" else "patch"
 
+# Ollama's default local endpoint: loopback address + default port + public API
+# path, straight from the Ollama docs — contains no machine-identifying info.
 OLLAMA_URL       <- "http://127.0.0.1:11434/api/generate"
 OLLAMA_TEMP      <- 0.4
 OLLAMA_NUM_PREDICT <- 8192  # cap generation length (bounds time; ample for patches/rewrites)

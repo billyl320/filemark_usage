@@ -3,8 +3,19 @@
 # diagnostics and the parametric sensitivity check quoted in the paper's
 # Token Efficiency section: kurtosis and Shapiro-Wilk of the paired
 # output-token differences, and per-model paired t-tests on log-ratios
-# (geometric-mean change). Primary analyses remain the rank-based tests in
-# analyze.R; these are secondary/sensitivity numbers. Base R only.
+# (geometric-mean change).
+#
+# Why log-ratios / a geometric mean, given the nonparametric analysis plan?
+# These t-tests are NOT primary analyses — they are the parametric SENSITIVITY
+# check the paper's analysis plan promises (Sec. II-G: "Parametric analogues
+# are computed only as sensitivity checks"). Raw paired token differences are
+# grossly non-normal (kurtosis ~12), which is exactly why the primary tests
+# are rank-based; a paired t-test is only defensible after a
+# variance-stabilizing transform. Token counts are positive and treatment
+# effects are multiplicative, so the natural transform is the log of the
+# per-pair ratio, and the mean of log-ratios back-transforms to the
+# geometric-mean change (e.g., "treatment multiplies output by x0.49").
+# Primary analyses remain the rank-based tests in analyze.R. Base R only.
 #
 # Usage: Rscript R/diagnostics_tokens.R [results CSV]   (default: main composite)
 

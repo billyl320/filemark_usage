@@ -224,4 +224,39 @@ mtext("Run status under the function-patch contract (T4-T6)",
       outer = TRUE, cex = 1.25, font = 2)
 dev.off()
 
+# ---------------------------------------------------------------------------
+# fig_seed_lines + stats_seed_lines.csv — seed length by tier (paper:
+# \ref{fig:seed_lines}, padding appendix). Reads tasks/*/seed.R directly;
+# reports total lines, padding lines (inert "# (analysis library continues)"
+# filler used to reach tier minima), and code-only lines, plus five-number
+# summaries per tier. Independent of `d`.
+# ---------------------------------------------------------------------------
+seed_files <- list.files("tasks", pattern = "^seed\\.R$", recursive = TRUE,
+                         full.names = TRUE)
+seed_stats <- do.call(rbind, lapply(seed_files, function(f) {
+  ln <- readLines(f, warn = FALSE)
+  data.frame(task = basename(dirname(f)),
+             tier = toupper(sub("^(t[0-9]).*$", "\\1", basename(dirname(f)))),
+             total = length(ln),
+             pad = sum(trimws(ln) == "# (analysis library continues)"),
+             stringsAsFactors = FALSE)
+}))
+seed_stats$code <- seed_stats$total - seed_stats$pad
+five <- function(x) setNames(fivenum(x), c("min", "q1", "median", "q3", "max"))
+sum_rows <- do.call(rbind, lapply(sort(unique(seed_stats$tier)), function(tt) {
+  s <- seed_stats[seed_stats$tier == tt, ]
+  data.frame(tier = tt, n_seeds = nrow(s),
+             t(five(s$total)), t(setNames(five(s$code), paste0("code_", c("min", "q1", "median", "q3", "max")))),
+             pad_lines = round(mean(s$pad), 1),
+             pad_pct = round(100 * mean(s$pad / s$total), 1))
+}))
+write.csv(sum_rows, "results/stats_seed_lines.csv", row.names = FALSE)
+
+open_png("fig_seed_lines.png", w = 1500, h = 1000)
+bold_par(mar = c(4.5, 4.5, 3, 1))
+boxplot(total ~ tier, data = seed_stats, log = "y", col = "steelblue",
+        xlab = "Size tier", ylab = "seed lines (log-scaled axis for display)",
+        main = "Seed length by tier (6 seeds per tier)", lwd = 1.6)
+dev.off()
+
 cat("Figures written to", plotdir, "\n")
