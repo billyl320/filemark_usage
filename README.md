@@ -129,8 +129,21 @@ See `docs/EDITBLOCK_VALIDATION.md` for the full edit-block recipe.
 ## Citation
 
 Paper: *Line-Anchored Feedback Cuts Token Costs and Improves Correctness in AI Code
-Editing*, William Franz Lamberti, 2026. arXiv ID forthcoming; until then, please cite this
-repository.
+Editing*, William Franz Lamberti, 2026. arXiv:2607.12713 [cs.SE].
+https://doi.org/10.48550/arXiv.2607.12713
+
+```bibtex
+@misc{lamberti_lineanchored_2026,
+  author        = {Lamberti, William Franz},
+  title         = {Line-Anchored Feedback Cuts Token Costs and Improves
+                   Correctness in {AI} Code Editing},
+  year          = {2026},
+  eprint        = {2607.12713},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  doi           = {10.48550/arXiv.2607.12713}
+}
+```
 
 ## License
 
