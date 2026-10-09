@@ -1,0 +1,38 @@
+Power analysis revisited (original_lenient, results/results_main_agentic.csv)
+
+(A) The original calculation (R/power.R, results/power.txt, 2026-06-25), reproduced:
+  score: power.t.test(delta = 0.119, sd = 0.309, one-sample) -> n = 54.9 pairs (reported 55)
+  correctness: power.prop.test(p1 = 0.595, p2 = 0.786) -> n = 90.8 per arm (reported 92)
+  Limits: the pilot had 42 pairs (one task per tier, one replicate, seven models), and its
+  local large-tier prompts were truncated like the full runs; the correctness formula is the
+  unpaired two-sample one; both treat pairs as independent; the script recommended 2
+  replicates (1,008 runs), and the 13 replicates actually run were an explicit choice that
+  no script derives.
+
+(B, C) Replicate clustering and the task-level minimum detectable effect
+  (alpha 0.05 two-sided, power 0.80; MDE = (t_.975 + t_.80) x SD(task-level difference) / sqrt(n tasks)):
+  claude-opus        output tokens (log ratio)  ICC 0.44, design effect  6.3, effective pairs    74 of 468; MDE 14.8% tokens
+  claude-opus        correctness                ICC 0.00, design effect  1.0, effective pairs   468 of 468; MDE 0.0 points
+  claude-opus        score                      ICC 0.00, design effect  1.0, effective pairs   468 of 468; MDE 0.0 points
+  claude-sonnet      output tokens (log ratio)  ICC 0.78, design effect 10.3, effective pairs    45 of 468; MDE 39.6% tokens
+  claude-sonnet      correctness                ICC 0.14, design effect  2.7, effective pairs   175 of 468; MDE 2.5 points
+  claude-sonnet      score                      ICC 0.14, design effect  2.7, effective pairs   175 of 468; MDE 0.4 points
+  gemma3:27b         output tokens (log ratio)  ICC 0.08, design effect  2.0, effective pairs   238 of 468; MDE 11.5% tokens
+  gemma3:27b         correctness                ICC 0.14, design effect  2.7, effective pairs   176 of 468; MDE 2.5 points
+  gemma3:27b         score                      ICC 0.14, design effect  2.7, effective pairs   176 of 468; MDE 0.6 points
+  gemma4:26b         output tokens (log ratio)  ICC 0.24, design effect  3.9, effective pairs   121 of 468; MDE 18.8% tokens
+  gemma4:26b         correctness                ICC 0.14, design effect  2.6, effective pairs   177 of 468; MDE 8.3 points
+  gemma4:26b         score                      ICC 0.14, design effect  2.7, effective pairs   175 of 468; MDE 8.2 points
+  llama3.1:latest    output tokens (log ratio)  ICC 0.22, design effect  3.7, effective pairs   127 of 468; MDE 20.1% tokens
+  llama3.1:latest    correctness                ICC 0.08, design effect  2.0, effective pairs   234 of 468; MDE 5.2 points
+  llama3.1:latest    score                      ICC 0.09, design effect  2.0, effective pairs   231 of 468; MDE 3.8 points
+  qwen2.5-coder:14b  output tokens (log ratio)  ICC 0.17, design effect  3.0, effective pairs   155 of 468; MDE 17.4% tokens
+  qwen2.5-coder:14b  correctness                ICC 0.58, design effect  8.0, effective pairs    59 of 468; MDE 10.3 points
+  qwen2.5-coder:14b  score                      ICC 0.65, design effect  8.8, effective pairs    53 of 468; MDE 7.9 points
+  qwen3-coder:30b    output tokens (log ratio)  ICC 0.69, design effect  9.3, effective pairs    50 of 468; MDE 42.2% tokens
+  qwen3-coder:30b    correctness                ICC 0.73, design effect  9.7, effective pairs    48 of 468; MDE 10.9 points
+  qwen3-coder:30b    score                      ICC 0.69, design effect  9.3, effective pairs    50 of 468; MDE 4.5 points
+
+  Reading: with 13 replicates the design effect is up to about 10, so 468 pairs per model
+  carry the information of as few as about 45 independent ones; power for statements about
+  tasks in general is set by the 36 tasks, and more tasks, not more replicates, would raise it.
