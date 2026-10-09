@@ -188,3 +188,17 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
 - 78 of the 110 single-line items have look-alike lines in the seed (same assigned
   name and called function; median 4), which search by content must tell apart.
 - 0 of 129 items share wording across arms; mean length 55 vs 90 characters.
+
+## 2026-10-09: token and cost accounting (R2.1, R1.7)
+
+- Prices backed out of the CLI cost records by least squares, exact fit (R^2 = 1, zero
+  residuals): claude-opus-4-8 input $5, 1-hour cache write $10, cache read $0.50, output
+  $25 per million tokens; claude-sonnet-5 $3, $6, $0.30, $15.
+- `R/tokens_cost.R` -> `results/tokens_cost/original_{runs,summary,contrasts}.csv`.
+  Task-prompt tokens use a proxy tokenizer (qwen3-coder's stored context arrays,
+  which hold the full prompt even for truncated runs; prompts are identical across
+  models). Hosted results (final): the treatment prompt is 28.6% longer on T1-T3 and
+  4.4% longer on T4-T6. Cost as run (CLI-reported): Opus +5.1% / -4.9%, Sonnet +1.8% /
+  -10.4% (T1-T3 / T4-T6). API-direct scenario: Opus +10.8% / -19.1%, Sonnet -0.6%
+  (n.s.) / -45.6%. Total tokens as run barely move (-0.2% to +2.0%), because Claude
+  Code's own context dominates input counts. Local rows await the re-run.
