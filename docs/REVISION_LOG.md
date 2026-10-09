@@ -287,3 +287,24 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
 - Driver restarted at 17:57:46 (`setsid nohup bash R/run_rerun_ctx32k.sh`): job 1
   skipped all 312 finished runs; job 2 skipped its 1,192 finished runs and continued
   with gemma3, loaded fully in VRAM (`/api/ps`: size equals size_vram).
+
+## 2026-10-09: collateral damage on the original data
+
+- `R/collateral.R` now keeps a run whose comparison fails as unchecked, with the error
+  as its note, and treats results that `all.equal` cannot compare (a different
+  structure) as changed unless identical. Found on
+  `qwen2_5_coder_14b__t6_lib_01__rep03__treatment` (truncated patch-wave run whose
+  candidate replaced a count block with model summaries). Validation re-run: PASS,
+  same counts as above.
+- Original data, tags `original_strict`, `original_lenient` (main design, T3 to T6,
+  2,295 runs with a candidate) and `original_patch_strict`, `original_patch_lenient`
+  (function-patch wave, 2,321 and 2,355 runs); every run checked
+  (`results/collateral/<tag>_{runs,summary}.csv`).
+  - Cells that the re-run does not replace (every Claude cell, local T3 except gemma4,
+    qwen2.5-coder T4): 2,007 main-design runs and 1,092 function-patch runs (2,184
+    of them Claude). None changed or edited an unflawed block, under either scoring.
+  - Cells the re-run replaces (truncated or gemma4): main design 71 of 288 runs
+    damaged (all gemma4 T3 full rewrites, 36 control and 35 treatment; most rewrote
+    `make_data()`); function-patch wave 598 of 1,229 (strict) and 624 of 1,263
+    (lenient). These are reported only as truncation-era numbers; the corrected
+    numbers come from the re-run.

@@ -74,10 +74,12 @@ task_info <- function(task) {
        ref = run_blocks(paste0("seed_", task), lines = lines))
 }
 
-# blocks whose result (or deparsed code) differs from the seed's
+# blocks whose result (or deparsed code) differs from the seed's; all.equal can fail on
+# results of a different structure, which then count as changed unless identical
+same_result <- function(a, b) tryCatch(isTRUE(all.equal(a, b, tolerance = 1e-8, check.attributes = FALSE)),
+                                       error = function(e) identical(a, b))
 changed_ids <- function(cand, ref, ids) ids[vapply(ids, function(i) { k <- paste0("res_", i)
-  !(k %in% names(cand$res)) ||
-    !isTRUE(all.equal(cand$res[[k]], ref$res[[k]], tolerance = 1e-8, check.attributes = FALSE)) }, TRUE)]
+  !(k %in% names(cand$res)) || !same_result(cand$res[[k]], ref$res[[k]]) }, TRUE)]
 edited_ids <- function(cand, ref, ids) ids[vapply(ids, function(i) {
   k <- sprintf("analyze_block_%d", i); !identical(cand$fun[[k]], ref$fun[[k]]) }, TRUE)]
 
@@ -184,7 +186,7 @@ info <- setNames(mclapply(tasks, task_info, mc.cores = cores), tasks)
 if (any(vapply(info, function(x) is.null(x$ref), TRUE))) stop("a seed failed to run")
 cat(sprintf("collateral %s: %d runs with a candidate (%s scoring)\n", tag, nrow(d),
             if (is.null(len_csv)) "strict" else "lenient"))
-res <- mclapply(seq_len(nrow(d)), function(k) {
+check_run <- function(k) {
   x <- info[[d$task_id[k]]]; p <- candidate_path(d$run_id[k])
   r <- if (is.na(p)) NULL else run_blocks(paste0("c_", k), path = p)
   ch <- if (is.null(r)) integer(0) else changed_ids(r, x$ref, x$unflawed)
@@ -200,7 +202,15 @@ res <- mclapply(seq_len(nrow(d)), function(k) {
     note = if (is.na(p)) "no candidate file" else if (is.null(r)) "candidate did not run" else
       if (length(miss)) paste("missing results:", paste(miss, collapse = " ")) else "",
     stringsAsFactors = FALSE)
-}, mc.cores = cores, mc.preschedule = FALSE)
+}
+# a run whose comparison fails is kept as unchecked, with the error as its note
+res <- mclapply(seq_len(nrow(d)), function(k) tryCatch(check_run(k), error = function(e)
+  data.frame(run_id = d$run_id[k], model = d$model[k], arm = d$arm[k], task_id = d$task_id[k],
+    tier = d$tier[k], rep = d$rep[k], run_status = d$run_status[k],
+    n_unflawed = length(info[[d$task_id[k]]]$unflawed), checked = FALSE, unflawed_changed = NA,
+    unflawed_edited = NA, data_changed = NA, flawed_changed = NA, changed_ids = "", edited_ids = "",
+    note = paste("comparison failed:", conditionMessage(e)), stringsAsFactors = FALSE)),
+  mc.cores = cores, mc.preschedule = FALSE)
 tab <- do.call(rbind, res)
 write.csv(tab, file.path(OUT_DIR, paste0(tag, "_runs.csv")), row.names = FALSE)
 
