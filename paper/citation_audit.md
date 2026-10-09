@@ -79,3 +79,25 @@ authoritative records, fetched on this date; no author, title, or year changed.
 - `vaithilingam_expectation_2022`: 7 pages (Crossref: pages 1-7).
 - `wei_chainofthought_2022`: publisher Neural Information Processing Systems Foundation, Inc.,
   DOI 10.52202/068431-1800 (Crossref: same title, authors, and pages 24824--24837).
+
+**Addendum 2026-10-09 (revision R1, new entries in `main_r1.bib`):** four references added,
+each VERIFIED on this date against an authoritative record.
+- `clark_language_1973`: Herbert H. Clark, *The Language-as-Fixed-Effect Fallacy: A Critique of
+  Language Statistics in Psychological Research*, Journal of Verbal Learning and Verbal Behavior
+  12(4):335--359, 1973 (Crossref, DOI 10.1016/S0022-5371(73)80014-3). Cited for treating the
+  tasks as a sample to generalize from.
+- `hoenig_abuse_2001`: John M. Hoenig and Dennis M. Heisey, *The Abuse of Power: The Pervasive
+  Fallacy of Power Calculations for Data Analysis*, The American Statistician 55(1):19--24, 2001
+  (Crossref title and subtitle, DOI 10.1198/000313001300339897). Cited for reporting detectable
+  effects instead of post hoc power.
+- `card_keystroke_1980`: Stuart K. Card, Thomas P. Moran, and Allen Newell, *The Keystroke-Level
+  Model for User Performance Time with Interactive Systems*, Communications of the ACM
+  23(7):396--410, 1980 (Crossref, DOI 10.1145/358886.358895). The operator times used in the
+  Discussion (K = 0.28 s for an average non-secretary typist, a keystroke or button press;
+  P = 1.10 s; H = 0.40 s; M = 1.35 s) match the paper's operator table as reproduced, with page
+  attribution (p. 399), on the Wikipedia "Keystroke-level model" page; two course pages agree on
+  P, H, and M.
+- `aider_editformats`: Aider documentation, *Edit formats*,
+  https://aider.chat/docs/more/edit-formats.html (fetched 2026-10-09): the "diff" edit format
+  "asks the LLM to specify file edits as a series of search/replace blocks", with
+  `<<<<<<< SEARCH` / `=======` / `>>>>>>> REPLACE` markers. Cited for the edit-block contract.
