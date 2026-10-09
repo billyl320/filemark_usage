@@ -1,0 +1,17 @@
+=== 2026-10-09 08:17:00 strict gate start ===
+rescore strict: 6552 runs from results/results_main_agentic.csv (runs dir results/runs, 8 cores)
+statuses: correct=4191 error=2109 runs_fail=252 
+GATE: status reproduced 6552/6552, score reproduced 6552/6552; code identical 6552, candidate identical 4505 (of 4505 with a candidate)
+GATE: PASS
+rescore strict: 3276 runs from /tmp/claude-1000/-home-billy-Documents-Projects-research-filemark-filemark-tosem/1fea5897-1c5c-4c46-b0f8-e42993c5eb5a/scratchpad/patch_wave_t4t6.csv (runs dir results/runs, 8 cores)
+statuses: correct=1375 error=954 rescore_error=1 runs_fail=946 
+GATE: status reproduced 3275/3276, score reproduced 3275/3276; code identical 3275, candidate identical 2546 (of 2546 with a candidate)
+Error in if (all(same_status & same_score, na.rm = FALSE)) "GATE: PASS\n" else "GATE: FAIL (see mismatches in the output CSV)\n" : 
+  missing value where TRUE/FALSE needed
+Calls: cat
+Execution halted
+=== 2026-10-09 08:23:37 patch-wave strict gate re-run (recorded call failure now carried over) ===
+rescore strict: 3276 runs from /tmp/claude-1000/-home-billy-Documents-Projects-research-filemark-filemark-tosem/1fea5897-1c5c-4c46-b0f8-e42993c5eb5a/scratchpad/patch_wave_t4t6.csv (runs dir results/runs, 8 cores)
+statuses: correct=1375 error=955 runs_fail=946 
+GATE: status reproduced 3276/3276, score reproduced 3276/3276; code identical 3275, candidate identical 2546 (of 2546 with a candidate)
+GATE: PASS
