@@ -159,3 +159,15 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
 - Early re-run observation (informational, 92 runs): qwen2.5-coder:14b at T5, edit
   blocks, full context: treatment correct 41/46, control 1/46 (truncated original:
   no applicable edit in either arm).
+
+## 2026-10-09: drift-check decision (author)
+
+- Hosted references: reuse the July runs with the 72-call drift check (author choice,
+  confirmed after the noise analysis). The fixed +/-10% threshold is replaced by
+  calibrated per-cell no-drift ranges (familywise 5% over four cells) combined with a
+  practical threshold (half the model's minimum detectable token effect), plus a
+  correctness rule (2 or more failing tasks under lenient scoring). Recorded in
+  `docs/REVISION_EXPERIMENTS.md` Section 4. Clarified to the author: the concern is the
+  Claude Code context (CLAUDE.md files modified 2026-07-16 and 2026-08-07; CLI now
+  2.1.295, July version unrecorded), not the model weights; local models are
+  unaffected (Ollama direct; digests unchanged; spot check byte-identical).
