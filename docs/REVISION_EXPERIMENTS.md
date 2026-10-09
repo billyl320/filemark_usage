@@ -1,7 +1,11 @@
 # Revision R1 new experiments (TOSEM-2026-0909): design document
 
-Status: DRAFT for author sign-off (2026-10-09); the drift-check decision (Section 4) is recorded. No run of these arms happens before the
-author signs off and this file is committed in its final form. Addendum to
+Status: DRAFT for author sign-off (2026-10-09). **Nothing in this document has been
+run.** It is the plan for the new arms and the drift check; no hosted (Claude) call and
+no new-arm run happens before the author signs off and this file is committed in its
+final form. (What has run so far is local only: the context pilot, the
+original-settings spot check, and the re-run of damaged cells under
+`docs/REVISION_R1.md`.) Addendum to
 `docs/REVISION_R1.md`; plan: `filemark_tosem/REVISION_PLAN.md`; record:
 `docs/REVISION_LOG.md`. Arm inputs are rendered by `R/gen_arms.R` (already committed;
 gate 36/36) as new files beside the originals.
@@ -76,8 +80,9 @@ Local new-arm runs start after the re-run and use `--num-ctx 32768`.
 
 ## 4. Hosted references and the drift check
 
-**Decision (author, 2026-10-09): reuse the July runs with a 72-call drift check
-(option 1 below), using the calibrated rule.** One replicate of control and treatment
+**Planned, not yet run. Decision (author, 2026-10-09): reuse the July runs with a
+72-call drift check (option 1 below), using the calibrated rule.** When the hosted
+wave starts (after sign-off), it begins with one replicate of control and treatment
 on all 18 large tasks for both Claude models, run under the same invocation as the new
 arms. A cell (model x arm) shows drift if EITHER
 

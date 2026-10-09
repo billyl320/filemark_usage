@@ -214,3 +214,12 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   holds every requested fix. A first version of the coverage check used only each
   SEARCH block's first line and flagged a whole-function replacement as an outside
   edit; corrected to use the full span before committing.
+
+## 2026-10-09: FileMark round 1 on the design document
+
+- Author comment on `docs/REVISION_EXPERIMENTS.md` Section 4 (export archived as
+  `old_feedback/REVISION_EXPERIMENTS.feedback_1.md`): "this is not happening, right?
+  this is just what you were thinking of doing?" Answer: correct, nothing in the
+  document has run; no hosted call has been made in the revision (verified:
+  `results/runs_r1/` holds only local runs: 368 re-run, 12 pilot, 10 spot check).
+  The status line and Section 4 now say so explicitly ("Planned, not yet run").
