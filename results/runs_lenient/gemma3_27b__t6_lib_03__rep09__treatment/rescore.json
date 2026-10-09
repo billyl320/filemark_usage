@@ -1,0 +1,17 @@
+{
+  "run_id": "gemma3_27b__t6_lib_03__rep09__treatment",
+  "mode": "lenient",
+  "contract": "patch",
+  "n_fences": 6,
+  "orig_run_status": "error",
+  "orig_score": 0,
+  "run_status": "error",
+  "reason": "execution error: missing values and NaN's not allowed if 'na.rm' is FALSE",
+  "n_pass": 0,
+  "n_total": 0,
+  "score": 0,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "ok"
+}

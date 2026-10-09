@@ -1,0 +1,17 @@
+{
+  "run_id": "qwen2_5_coder_14b__t6_lib_05__rep13__treatment",
+  "mode": "lenient",
+  "contract": "patch",
+  "n_fences": 22,
+  "orig_run_status": "error",
+  "orig_score": 0,
+  "run_status": "error",
+  "reason": "execution error: arguments must have same length",
+  "n_pass": 0,
+  "n_total": 0,
+  "score": 0,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "ok"
+}

@@ -1,0 +1,17 @@
+{
+  "run_id": "llama3_1_latest__t5_lib_01__rep01__control",
+  "mode": "lenient",
+  "contract": "patch",
+  "n_fences": 8,
+  "orig_run_status": "runs_fail",
+  "orig_score": 0.25,
+  "run_status": "runs_fail",
+  "reason": "block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect",
+  "n_pass": 2,
+  "n_total": 4,
+  "score": 0.5,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "ok"
+}

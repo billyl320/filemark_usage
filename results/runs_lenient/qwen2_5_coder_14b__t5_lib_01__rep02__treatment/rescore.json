@@ -1,0 +1,17 @@
+{
+  "run_id": "qwen2_5_coder_14b__t5_lib_01__rep02__treatment",
+  "mode": "lenient",
+  "contract": "patch",
+  "n_fences": 26,
+  "orig_run_status": "error",
+  "orig_score": 0,
+  "run_status": "runs_fail",
+  "reason": "block 15 (analyze_block_15) incorrect; block 23 (analyze_block_23) incorrect; block 35 (analyze_block_35) incorrect; block 48 (analyze_block_48) incorrect",
+  "n_pass": 0,
+  "n_total": 4,
+  "score": 0,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "ok"
+}

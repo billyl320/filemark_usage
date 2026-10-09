@@ -1,0 +1,17 @@
+{
+  "run_id": "gemma4_26b__t5_lib_06__rep08__control",
+  "mode": "lenient",
+  "contract": "patch",
+  "n_fences": 4,
+  "orig_run_status": "error",
+  "orig_score": 0,
+  "run_status": "error",
+  "reason": "execution error: object 'x_2' not found",
+  "n_pass": 0,
+  "n_total": 0,
+  "score": 0,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "ok"
+}

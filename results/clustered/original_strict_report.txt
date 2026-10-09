@@ -1,0 +1,14 @@
+analyze_clustered: original_strict (results/results_main_agentic.csv), 6552 runs, 7 models, 36 tasks
+
+Per model, task level (n = 36): tokens (ratio of means, 95% cluster-bootstrap CI), correctness
+  qwen2.5-coder:14b  tok  +30.9% [+8.8, +59.2] fewer/more 16/13 p_flip 0.13 p_H 0.51 | cor 0.592->0.652 (+0.060) up/down 5/1 p_flip 0.16 p_H 0.47
+  qwen3-coder:30b    tok  -18.3% [-34.1, +5.1] fewer/more 13/12 p_flip 0.17 p_H 0.51 | cor 0.594->0.667 (+0.073) up/down 5/0 p_flip 0.062 p_H 0.25
+  llama3.1:latest    tok   +6.0% [-11.1, +24.6] fewer/more 13/23 p_flip 0.3 p_H 0.51 | cor 0.387->0.438 (+0.051) up/down 10/1 p_flip 0.0048 p_H 0.029
+  gemma3:27b         tok  -11.7% [-19.7, -4.3] fewer/more 16/10 p_flip 0.065 p_H 0.32 | cor 0.483->0.474 (-0.009) up/down 0/1 p_flip   1 p_H   1
+  gemma4:26b         tok   -2.4% [-11.6, +6.9] fewer/more 15/19 p_flip 0.18 p_H 0.51 | cor 0.359->0.368 (+0.009) up/down 6/8 p_flip 0.85 p_H   1
+  claude-opus        tok  -22.5% [-25.7, -19.3] fewer/more 18/18 p_flip 0.0024 p_H 0.014 | cor 1.000->1.000 (+0.000) up/down 0/0 p_flip    NA p_H    NA
+  claude-sonnet      tok  -57.5% [-61.3, -53.0] fewer/more 33/ 3 p_flip 1e-05 p_H 7e-05 | cor 0.994->0.949 (-0.045) up/down 1/10 p_flip 0.017 p_H 0.085
+
+Pooled over models (task level): correctness +0.020 (p_flip 0.091, 36 tasks); T4-T6 +0.027 (p_flip 0.2)
+Arm x tier, split-plot on task means (pooled over models): ltok F(5,30) = 14.16 p = 3.8e-07 (rank p = 4.9e-06); correct F(5,30) = 3.14 p = 0.021 (rank p = 0.068); score F(5,30) = 1.46 p = 0.23 (rank p = 0.18)
+Design effects (tokens): qwen2.5-coder:14b 3.0, qwen3-coder:30b 9.3, llama3.1:latest 3.7, gemma3:27b 2.0, gemma4:26b 3.9, claude-opus 6.3, claude-sonnet 10.3

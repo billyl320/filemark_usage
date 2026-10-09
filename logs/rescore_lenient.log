@@ -1,0 +1,8 @@
+=== 2026-10-09 08:31:22 lenient re-score start ===
+rescore lenient: 6552 runs from results/results_main_agentic.csv (runs dir results/runs, 6 cores)
+statuses: correct=4212 error=2109 runs_fail=231 
+lenient: 21 runs re-executed; status changed in 21
+rescore lenient: 3276 runs from /tmp/claude-1000/-home-billy-Documents-Projects-research-filemark-filemark-tosem/1fea5897-1c5c-4c46-b0f8-e42993c5eb5a/scratchpad/patch_wave_t4t6.csv (runs dir results/runs, 6 cores)
+statuses: correct=1378 error=921 runs_fail=977 
+lenient: 79 runs re-executed; status changed in 39
+=== 2026-10-09 08:34:34 lenient re-score done ===

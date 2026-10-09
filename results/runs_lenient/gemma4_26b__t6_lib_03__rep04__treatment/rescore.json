@@ -1,0 +1,17 @@
+{
+  "run_id": "gemma4_26b__t6_lib_03__rep04__treatment",
+  "mode": "lenient",
+  "contract": "patch",
+  "n_fences": 8,
+  "orig_run_status": "error",
+  "orig_score": 0,
+  "run_status": "runs_fail",
+  "reason": "block 2 (analyze_block_2) incorrect; block 5 (analyze_block_5) incorrect; block 44 (analyze_block_44) incorrect; block 89 (analyze_block_89) incorrect; block 95 (analyze_block_95) incorrect",
+  "n_pass": 0,
+  "n_total": 5,
+  "score": 0,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "ok"
+}

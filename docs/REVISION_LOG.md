@@ -110,3 +110,33 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   drift, it crosses +/-10% with probability 0.61 (Sonnet control), 0.30 (Opus
   treatment), 0.10 (Opus control), 0.00 (Sonnet treatment). To be decided before any
   hosted run (`docs/REVISION_EXPERIMENTS.md`).
+
+## 2026-10-09 08:30: local re-run started
+
+- `R/run_rerun_ctx32k.sh` launched detached (setsid nohup) at code commit
+  `31220340`. Order: main edit-block wave (qwen2.5-coder T5-T6, then the other four
+  models T4-T6), gemma4 T1-T3, then the function-patch wave. 4,836 runs planned; log
+  `logs/results_rerun_ctx32k.log`.
+- Code freeze while it runs: `R/harness.R`, `R/run_model.R`, `R/config.R`,
+  `R/apply_patch.R`, `R/score.R`, `R/run_candidate.R`, and `R/json_min.R` are
+  not edited until the driver finishes (each harness job and each candidate
+  execution reads them from disk).
+
+## 2026-10-09: lenient re-score and first task-level analysis
+
+- Lenient re-score (`R/rescore.R --mode lenient`, all 9,828 runs): main design 21 runs
+  re-executed, all 21 changed from runs_fail to correct (Claude Sonnet: 19 treatment,
+  2 control; each is a multi-fence answer whose later fences were dropped by the
+  strict rule). No local-model error is rescued in the main design. Function-patch
+  wave: 79 runs re-executed, 39 changed status (35 error to runs_fail, 3 runs_fail to
+  correct, 1 runs_fail to error). Artifacts: `results/runs_lenient/` (100 runs),
+  `results/rescore_lenient_{main,patch}.csv`, `logs/rescore_lenient.log`. Lenient
+  results are not used until the pre-registered audit is done.
+- `R/analyze_clustered.R` on the ORIGINAL data (local cells still truncated; their
+  rows are superseded once the re-run lands): tags `original_strict` and
+  `original_lenient` in `results/clustered/`. Hosted rows, which are final: Sonnet
+  output tokens -57.5% (cluster-bootstrap 95% CI -61.3 to -53.0; 33 of 36 tasks
+  fewer; Holm p = 7e-5); Opus -22.5% (CI -25.7 to -19.3; fewer on all 18 T4-T6 tasks,
+  more on all 18 T1-T3 tasks; Holm p = 0.014). Sonnet correctness: strict -0.045
+  (Holm p = 0.085, 10 tasks down, 1 up); lenient -0.009 (1 task down, p = 1).
+  Arm x tier for tokens, split-plot on task means: F(5,30) = 14.2, p = 4e-7.

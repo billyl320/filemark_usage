@@ -1,0 +1,17 @@
+{
+  "run_id": "gemma4_26b__t4_lib_01__rep01__treatment",
+  "mode": "lenient",
+  "contract": "patch",
+  "n_fences": 95,
+  "orig_run_status": "correct",
+  "orig_score": 1,
+  "run_status": "correct",
+  "reason": "ok",
+  "n_pass": 4,
+  "n_total": 4,
+  "score": 1,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "ok"
+}
