@@ -235,3 +235,11 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   If the drift check flags drift, the 216-call reference re-run needs the author's
   approval first. Recorded in `docs/REVISION_EXPERIMENTS.md` (scope note, Sections 4,
   6, 7, 8).
+
+## 2026-10-09: design document approved
+
+- The author approved `docs/REVISION_EXPERIMENTS.md` (with the exploratory-appendix
+  scope for the Claude results). Status line updated to APPROVED; the only further
+  change allowed is the pre-specified local sensitivity addendum (Section 7), to be
+  computed from the corrected re-run references before any local new-arm run.
+  Nothing in the document has run yet.

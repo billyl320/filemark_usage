@@ -1,11 +1,14 @@
 # Revision R1 new experiments (TOSEM-2026-0909): design document
 
-Status: DRAFT for author sign-off (2026-10-09). **Nothing in this document has been
-run.** It is the plan for the new arms and the drift check; no hosted (Claude) call and
-no new-arm run happens before the author signs off and this file is committed in its
-final form. (What has run so far is local only: the context pilot, the
-original-settings spot check, and the re-run of damaged cells under
-`docs/REVISION_R1.md`.) Addendum to
+Status: APPROVED by the author on 2026-10-09 (this commit is the final form; the
+only change still allowed is the pre-specified local sensitivity addendum in
+Section 7, computed from the corrected re-run before any local new-arm run).
+**Nothing in this document has been run yet.** Order: the local new arms start after
+the damaged-cell re-run finishes; the hosted (Claude) batches start after that re-run
+too (model pinning in `R/config.R` waits for the end of its code freeze), with a
+check-in with the author before the first Claude call. (What has run so far is local
+only: the context pilot, the original-settings spot check, and the re-run of damaged
+cells under `docs/REVISION_R1.md`.) Addendum to
 `docs/REVISION_R1.md`; plan: `filemark_tosem/REVISION_PLAN.md`; record:
 `docs/REVISION_LOG.md`. Arm inputs are rendered by `R/gen_arms.R` (already committed;
 gate 36/36) as new files beside the originals.
