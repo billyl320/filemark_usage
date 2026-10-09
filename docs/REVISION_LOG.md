@@ -308,3 +308,15 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
     `make_data()`); function-patch wave 598 of 1,229 (strict) and 624 of 1,263
     (lenient). These are reported only as truncation-era numbers; the corrected
     numbers come from the re-run.
+
+## 2026-10-09: observation during the re-run (gemma3 at T4 and T5)
+
+- In the corrected edit-block runs, gemma3:27b fails every T4 and T5 run so far (156
+  and the first T5 runs) with "no parseable SEARCH/REPLACE blocks". Checked on
+  `gemma3_27b__t5_lib_05__rep01__control__editblock__ctx32k`: the full prompt was read
+  (`prompt_eval_count` 6,444), generation stopped on its own (`done_reason` "stop",
+  6,149 tokens), and the response is the complete corrected 520-line script in one
+  fence, with no edit block. This is a contract-compliance failure of the model, not
+  a harness or context problem. It is the case Referee 3 raised (R3.2) and is
+  examined by the pre-registered full-rewrite arm on T4 (E-C) and the failure
+  taxonomy; no scoring rule is changed.
