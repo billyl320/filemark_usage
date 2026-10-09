@@ -320,3 +320,21 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   a harness or context problem. It is the case Referee 3 raised (R3.2) and is
   examined by the pre-registered full-rewrite arm on T4 (E-C) and the failure
   taxonomy; no scoring rule is changed.
+
+## 2026-10-09: conventions updated; local-llm finding flagged (not changed)
+
+- `~/Documents/Projects/RESEARCH_CONVENTIONS.md` (outside this repo, unversioned;
+  the previous version is kept in the session scratchpad) now records the lessons of
+  this revision, as the plan's WS4 item specifies: audit arm text and cues, not only
+  counts; power on the task with the design effect; set and assert Ollama's
+  `num_ctx`; extract every fence; check unchanged code (collateral damage); freeze
+  the record before re-runs; record input tokens by class and cost; disclose hosted
+  CLI context; fix the `think` setting; task-level inference, run-level tests as
+  secondary, and the claim rule; split-plot interactions.
+- Finding outside this study, reported to the author and left unchanged:
+  `~/bin/local-llm` sends only `num_predict` to Ollama, so interactive delegations
+  run in the default 4,096-token window. Its log
+  (`~/Documents/Projects/local-model-feedback/results/results.csv`) shows 1 of 197
+  delegations at exactly 4,096 prompt tokens, that is, truncated. The "any input over
+  ~500 lines" rule in `~/Documents/Projects/LOCAL_MODELS.md` cites the submitted
+  T5-T6 failures, which were truncation; it is revisited when the re-run completes.
