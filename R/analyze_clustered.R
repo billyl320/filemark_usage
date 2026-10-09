@@ -180,14 +180,14 @@ write.csv(run_level, file.path(OUT, paste0(tag, "_runlevel.csv")), row.names = F
 
 # ---- report -----------------------------------------------------------------
 f3 <- function(p) ifelse(is.na(p), "   NA", formatC(p, format = "g", digits = 2))
-say("\nPer model, task level (n = 36): tokens (ratio of means, 95%% cluster-bootstrap CI), correctness")
+say("\nPer model, task level (n = %d): tokens (ratio of means, 95%% cluster-bootstrap CI), correctness", length(unique(d$task_id)))
 for (i in seq_len(nrow(per_model))) with(per_model[i, ], say(
   "  %-18s tok %+6.1f%% [%+.1f, %+.1f] fewer/more %2d/%2d p_flip %s p_H %s | cor %.3f->%.3f (%+.3f) up/down %d/%d p_flip %s p_H %s",
   model, 100 * tok_change, 100 * tok_ci_lo, 100 * tok_ci_hi, tok_tasks_fewer, tok_tasks_more, f3(tok_p_signflip),
   f3(tok_p_signflip_holm), cor_ctrl, cor_treat, cor_diff, cor_tasks_up, cor_tasks_down, f3(cor_p_signflip),
   f3(cor_p_signflip_holm)))
-say("\nPooled over models (task level): correctness %+.3f (p_flip %s, 36 tasks); T4-T6 %+.3f (p_flip %s)",
-    pooled$cor_diff[1], f3(pooled$cor_p_signflip[1]), pooled$cor_diff[3], f3(pooled$cor_p_signflip[3]))
+say("\nPooled over models (task level): correctness %+.3f (p_flip %s, %d tasks); T4-T6 %+.3f (p_flip %s)",
+    pooled$cor_diff[1], f3(pooled$cor_p_signflip[1]), pooled$n_tasks[1], pooled$cor_diff[3], f3(pooled$cor_p_signflip[3]))
 pi <- inter[inter$model == "POOLED", ]
 say("Arm x tier, split-plot on task means (pooled over models): %s",
     paste(sprintf("%s F(%g,%g) = %.2f p = %s (rank p = %s)", pi$outcome, pi$df1, pi$df2, pi$F, f3(pi$p), f3(pi$p_rank)), collapse = "; "))

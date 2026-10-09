@@ -11,10 +11,31 @@
 # Writes results/results_main_agentic_r1.csv (6,552 rows) and results/results_patch_r1.csv
 # (3,276 rows, the function-patch wave: T4-T6 of results_local.csv + results_claude.csv).
 
+#   Rscript R/build_r1_datasets.R --lenient-tables
+#     after the lenient re-score of the re-run rows: writes results/rescore_lenient_{main,patch}_r1.csv,
+#     the lenient outcome of every row of each corrected dataset (original rows from
+#     rescore_lenient_{main,patch}.csv, re-run rows from rescore_lenient_ctx32k_*.csv).
+
 args <- commandArgs(trailingOnly = TRUE)
 partial <- "--partial" %in% args
 setwd(normalizePath("."))
 rd <- function(f) read.csv(f, stringsAsFactors = FALSE)
+
+if ("--lenient-tables" %in% args) {
+  rr_len <- c("results/rescore_lenient_ctx32k_editblock.csv", "results/rescore_lenient_ctx32k_local.csv")
+  if (!all(file.exists(rr_len))) stop("lenient re-score of the re-run rows is missing: ", paste(rr_len[!file.exists(rr_len)], collapse = ", "))
+  pool <- do.call(rbind, lapply(c("results/rescore_lenient_main.csv", "results/rescore_lenient_patch.csv", rr_len), rd))
+  pool <- pool[!duplicated(pool$run_id), ]
+  for (w in c("main", "patch")) {
+    ds <- rd(if (w == "main") "results/results_main_agentic_r1.csv" else "results/results_patch_r1.csv")
+    out <- pool[match(ds$run_id, pool$run_id), ]
+    if (anyNA(out$run_id)) stop(w, ": ", sum(is.na(out$run_id)), " rows have no lenient outcome")
+    write.csv(out, sprintf("results/rescore_lenient_%s_r1.csv", w), row.names = FALSE)
+    cat(sprintf("wrote results/rescore_lenient_%s_r1.csv (%d rows, %d differ from strict)\n", w, nrow(out),
+                sum(out$differs_from_strict %in% c(TRUE, "TRUE"))))
+  }
+  quit(save = "no", status = 0)
+}
 
 # damaged cells (docs/REVISION_R1.md): every local T5-T6 cell, T4 for all local models but
 # qwen2.5-coder, and gemma4 on T1-T3
