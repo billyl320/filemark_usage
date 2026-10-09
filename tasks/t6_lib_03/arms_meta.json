@@ -1,0 +1,60 @@
+{
+  "task_id": "t6_lib_03",
+  "tier": "T6",
+  "arms": [
+    "fb_list",
+    "ci_export",
+    "fb_lines",
+    "fb_quote",
+    "off5",
+    "caller",
+    "symptom"
+  ],
+  "anchors": [
+    {
+      "change": 1,
+      "flawed_line": 161,
+      "block": 2,
+      "off5_line": 167,
+      "off5_lands_in": "function analyze_block_3",
+      "caller_line": 917,
+      "symptom_line": 164
+    },
+    {
+      "change": 2,
+      "flawed_line": 186,
+      "block": 5,
+      "off5_line": 192,
+      "off5_lands_in": "function analyze_block_6",
+      "caller_line": 920,
+      "symptom_line": 189
+    },
+    {
+      "change": 3,
+      "flawed_line": 496,
+      "block": 44,
+      "off5_line": 504,
+      "off5_lands_in": "function analyze_block_45",
+      "caller_line": 959,
+      "symptom_line": 501
+    },
+    {
+      "change": 4,
+      "flawed_line": 856,
+      "block": 89,
+      "off5_line": 864,
+      "off5_lands_in": "function analyze_block_90",
+      "caller_line": 1004,
+      "symptom_line": 861
+    },
+    {
+      "change": 5,
+      "flawed_line": 906,
+      "block": 95,
+      "off5_line": 913,
+      "off5_lands_in": "driver",
+      "caller_line": 1010,
+      "symptom_line": 909
+    }
+  ]
+}

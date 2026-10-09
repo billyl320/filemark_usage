@@ -5,22 +5,37 @@
 
 # ---- prompt construction ----------------------------------------------------
 
+# Requested-changes block per arm. control/treatment are the original inputs; the
+# other arms are revision R1 inputs rendered by R/gen_arms.R (docs/REVISION_EXPERIMENTS.md).
+ARM_FILES <- c(control = "prompt_control.txt", treatment = "feedback.md",
+               fb_list = "arm_fb_list.txt", ci_export = "arm_ci_export.md",
+               fb_lines = "arm_fb_lines.txt", fb_quote = "arm_fb_quote.txt",
+               off5 = "arm_off5.md", caller = "arm_caller.md", symptom = "arm_symptom.md")
+
+# Output mode actually requested. "editblock_force" / "full_force" (revision E-C) apply
+# the edit-block or full-rewrite contract regardless of tier; every other contract
+# keeps the task's own output_mode, exactly as in the original runs.
+effective_mode <- function(meta, contract) {
+  if (identical(contract, "editblock_force")) "patch"
+  else if (identical(contract, "full_force")) "full"
+  else meta$output_mode %||% "full"
+}
+
 build_prompt <- function(task_dir, arm, contract = "patch") {
   meta <- json_read_file(file.path(task_dir, "meta.json"))
   seed <- paste(readLines(file.path(task_dir, "seed.R"), warn = FALSE), collapse = "\n")
-  arm_block <- if (arm == "treatment") {
-    paste(readLines(file.path(task_dir, "feedback.md"), warn = FALSE), collapse = "\n")
-  } else {
-    paste(readLines(file.path(task_dir, "prompt_control.txt"), warn = FALSE), collapse = "\n")
-  }
+  if (!arm %in% names(ARM_FILES)) stop("unknown arm: ", arm)
+  arm_path <- file.path(task_dir, ARM_FILES[[arm]])
+  if (!file.exists(arm_path)) stop("arm input missing (run R/gen_arms.R): ", arm_path)
+  arm_block <- paste(readLines(arm_path, warn = FALSE), collapse = "\n")
   instr <- if (nzchar(meta$task_instruction)) paste0("- ", meta$task_instruction, "\n") else ""
 
   # output contract differs by tier size; for large tiers the contract style is
   # selectable: "patch" (function definitions; the main experiment) or
   # "editblock" (aider-style SEARCH/REPLACE; see docs/EDITBLOCK_VALIDATION.md).
-  out_rule <- if ((meta$output_mode %||% "full") != "patch") paste0(
+  out_rule <- if (effective_mode(meta, contract) != "patch") paste0(
     "Return the COMPLETE corrected script (every line), ready to run with Rscript.\n"
-  ) else if (identical(contract, "editblock")) paste0(
+  ) else if (contract %in% c("editblock", "editblock_force")) paste0(
     "This script is large. Return your changes ONLY as one or more edit blocks, nothing else. ",
     "Each block has exactly this form:\n",
     "<<<<<<< SEARCH\n(exact lines copied verbatim from the current script)\n",
@@ -139,7 +154,7 @@ call_claude <- function(call_id, prompt) {
 # Returns list with ok/patch_ok/reason, candidate path, tokens, time.
 call_model <- function(model, task_dir, arm, rep, run_dir, contract = "patch") {
   meta <- json_read_file(file.path(task_dir, "meta.json"))
-  omode <- meta$output_mode %||% "full"
+  omode <- effective_mode(meta, contract)
   prompt <- build_prompt(task_dir, arm, contract)
   t0 <- Sys.time()
   resp <- if (model$provider == "ollama") call_ollama(model$call_id, prompt, rep)
@@ -159,7 +174,7 @@ call_model <- function(model, task_dir, arm, rep, run_dir, contract = "patch") {
       writeLines("stop('no model output')", file.path(run_dir, "candidate.R"))
     } else {
       seed_lines <- readLines(file.path(task_dir, "seed.R"), warn = FALSE)
-      pr <- if (identical(contract, "editblock")) apply_editblocks(seed_lines, code)
+      pr <- if (contract %in% c("editblock", "editblock_force")) apply_editblocks(seed_lines, code)
             else apply_patch(seed_lines, code)
       patch_ok <- isTRUE(pr$ok); patch_reason <- pr$reason
       if (patch_ok) writeLines(pr$lines, file.path(run_dir, "candidate.R"))

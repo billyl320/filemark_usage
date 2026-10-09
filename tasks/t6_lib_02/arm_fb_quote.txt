@@ -1,0 +1,7 @@
+Please make the following changes to the script:
+
+1. In `m <- lm(y ~ x1, data = d)            # [block 20]`: This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.
+2. In `cnt <- sum(d$x1 > 0)                 # [block 29]`: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+3. In `cnt <- sum(d$x1 > 0)                 # [block 39]`: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+4. In `gm <- tapply(d$y, d$g, median)       # [block 47]`: This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).
+5. In `mu <- mean(d$x3)                     # [block 61]`: x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.

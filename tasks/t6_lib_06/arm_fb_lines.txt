@@ -1,0 +1,7 @@
+Please make the following changes to the script:
+
+1. At line 307: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+2. At line 444: x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+3. At line 619: Standardizing divides by the standard deviation, not the variance. Use sd(d$x1) so the result has unit SD.
+4. At line 667: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+5. At line 884: x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.

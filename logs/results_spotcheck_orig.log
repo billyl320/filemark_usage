@@ -1,0 +1,15 @@
+=== 2026-10-09 08:28:28 spot check (original settings, no num_ctx) ===
+Mode: full | models: 5 | tasks: 1 | reps: 1 | runs to consider: 10
+Output: results/spotcheck_orig.csv | reps: 1 | max-calls: unlimited
+Provenance: ollama 0.20.4 | num_ctx default | runs dir results/runs_r1 | run suffix origspot
+[   1] qwen2.5-coder:14b      control   t1_stat_01         rep01 -> correct (out 60 tok)
+[   2] qwen2.5-coder:14b      treatment t1_stat_01         rep01 -> correct (out 60 tok)
+[   3] qwen3-coder:30b        control   t1_stat_01         rep01 -> correct (out 55 tok)
+[   4] qwen3-coder:30b        treatment t1_stat_01         rep01 -> correct (out 55 tok)
+[   5] llama3.1:latest        control   t1_stat_01         rep01 -> runs_fail (out 101 tok)
+[   6] llama3.1:latest        treatment t1_stat_01         rep01 -> runs_fail (out 73 tok)
+[   7] gemma3:27b             control   t1_stat_01         rep01 -> correct (out 63 tok)
+[   8] gemma3:27b             treatment t1_stat_01         rep01 -> correct (out 63 tok)
+[   9] gemma4:26b             control   t1_stat_01         rep01 -> correct (out 1328 tok)
+[  10] gemma4:26b             treatment t1_stat_01         rep01 -> correct (out 2121 tok)
+Done. New runs: 10, skipped (already present): 0

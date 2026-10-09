@@ -1,0 +1,51 @@
+{
+  "task_id": "t5_lib_01",
+  "tier": "T5",
+  "arms": [
+    "fb_list",
+    "ci_export",
+    "fb_lines",
+    "fb_quote",
+    "off5",
+    "caller",
+    "symptom"
+  ],
+  "anchors": [
+    {
+      "change": 1,
+      "flawed_line": 137,
+      "block": 15,
+      "off5_line": 142,
+      "off5_lands_in": "function analyze_block_16",
+      "caller_line": 480,
+      "symptom_line": 139
+    },
+    {
+      "change": 2,
+      "flawed_line": 202,
+      "block": 23,
+      "off5_line": 207,
+      "off5_lands_in": "function analyze_block_24",
+      "caller_line": 488,
+      "symptom_line": 204
+    },
+    {
+      "change": 3,
+      "flawed_line": 297,
+      "block": 35,
+      "off5_line": 302,
+      "off5_lands_in": "function analyze_block_36",
+      "caller_line": 500,
+      "symptom_line": 299
+    },
+    {
+      "change": 4,
+      "flawed_line": 402,
+      "block": 48,
+      "off5_line": 407,
+      "off5_lands_in": "function analyze_block_49",
+      "caller_line": 513,
+      "symptom_line": 404
+    }
+  ]
+}

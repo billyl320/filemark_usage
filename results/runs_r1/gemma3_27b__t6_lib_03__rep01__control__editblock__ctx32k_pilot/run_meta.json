@@ -1,0 +1,12 @@
+{
+  "run_id": "gemma3_27b__t6_lib_03__rep01__control__editblock__ctx32k_pilot",
+  "timestamp": "2026-10-09 08:14:56-0400",
+  "model": "gemma3:27b",
+  "provider": "ollama",
+  "model_digest": "a418f5838eaf7fe2cfe0a3046c8384b68ba43a4435542c942f9db00a5f342203",
+  "ollama_version": "0.20.4",
+  "num_ctx": 32768,
+  "claude_cli_version": null,
+  "contract": "editblock",
+  "harness_args": "--full --reps 1 --contract editblock --tasks t6_lib_03 --models gemma3:27b --num-ctx 32768 --runs-dir results/runs_r1 --run-suffix ctx32k_pilot --out results/pilot_ctx32k.csv"
+}

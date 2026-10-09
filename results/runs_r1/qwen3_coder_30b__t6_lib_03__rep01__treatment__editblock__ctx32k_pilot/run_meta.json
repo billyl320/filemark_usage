@@ -1,0 +1,12 @@
+{
+  "run_id": "qwen3_coder_30b__t6_lib_03__rep01__treatment__editblock__ctx32k_pilot",
+  "timestamp": "2026-10-09 08:14:30-0400",
+  "model": "qwen3-coder:30b",
+  "provider": "ollama",
+  "model_digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+  "ollama_version": "0.20.4",
+  "num_ctx": 32768,
+  "claude_cli_version": null,
+  "contract": "editblock",
+  "harness_args": "--full --reps 1 --contract editblock --tasks t6_lib_03 --models qwen3-coder:30b --num-ctx 32768 --runs-dir results/runs_r1 --run-suffix ctx32k_pilot --out results/pilot_ctx32k.csv"
+}

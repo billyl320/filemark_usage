@@ -1,0 +1,7 @@
+Please make the following changes to the script:
+
+1. Standardizing divides by the standard deviation, not the variance. Use sd(d$x1) so the result has unit SD.
+2. x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+3. This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.
+4. This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.
+5. x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.

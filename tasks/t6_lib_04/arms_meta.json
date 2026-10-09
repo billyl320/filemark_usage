@@ -1,0 +1,60 @@
+{
+  "task_id": "t6_lib_04",
+  "tier": "T6",
+  "arms": [
+    "fb_list",
+    "ci_export",
+    "fb_lines",
+    "fb_quote",
+    "off5",
+    "caller",
+    "symptom"
+  ],
+  "anchors": [
+    {
+      "change": 1,
+      "flawed_line": 187,
+      "block": 5,
+      "off5_line": 192,
+      "off5_lands_in": "function analyze_block_6",
+      "caller_line": 920,
+      "symptom_line": 189
+    },
+    {
+      "change": 2,
+      "flawed_line": 234,
+      "block": 11,
+      "off5_line": 240,
+      "off5_lands_in": "function analyze_block_12",
+      "caller_line": 926,
+      "symptom_line": 237
+    },
+    {
+      "change": 3,
+      "flawed_line": 409,
+      "block": 33,
+      "off5_line": 417,
+      "off5_lands_in": "function analyze_block_34",
+      "caller_line": 948,
+      "symptom_line": 414
+    },
+    {
+      "change": 4,
+      "flawed_line": 762,
+      "block": 77,
+      "off5_line": 767,
+      "off5_lands_in": "function analyze_block_78",
+      "caller_line": 992,
+      "symptom_line": 764
+    },
+    {
+      "change": 5,
+      "flawed_line": 834,
+      "block": 86,
+      "off5_line": 840,
+      "off5_lands_in": "function analyze_block_87",
+      "caller_line": 1001,
+      "symptom_line": 837
+    }
+  ]
+}

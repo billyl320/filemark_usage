@@ -1,0 +1,6 @@
+Please make the following changes to the script:
+
+1. Standardizing divides by the standard deviation, not the variance. Use sd(d$x1) so the result has unit SD.
+2. This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.
+3. The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+4. This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.

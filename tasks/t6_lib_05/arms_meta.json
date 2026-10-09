@@ -1,0 +1,60 @@
+{
+  "task_id": "t6_lib_05",
+  "tier": "T6",
+  "arms": [
+    "fb_list",
+    "ci_export",
+    "fb_lines",
+    "fb_quote",
+    "off5",
+    "caller",
+    "symptom"
+  ],
+  "anchors": [
+    {
+      "change": 1,
+      "flawed_line": 161,
+      "block": 2,
+      "off5_line": 169,
+      "off5_lands_in": "function analyze_block_3",
+      "caller_line": 917,
+      "symptom_line": 166
+    },
+    {
+      "change": 2,
+      "flawed_line": 346,
+      "block": 25,
+      "off5_line": 352,
+      "off5_lands_in": "function analyze_block_26",
+      "caller_line": 940,
+      "symptom_line": 349
+    },
+    {
+      "change": 3,
+      "flawed_line": 546,
+      "block": 50,
+      "off5_line": 552,
+      "off5_lands_in": "function analyze_block_51",
+      "caller_line": 965,
+      "symptom_line": 549
+    },
+    {
+      "change": 4,
+      "flawed_line": 731,
+      "block": 73,
+      "off5_line": 737,
+      "off5_lands_in": "function analyze_block_74",
+      "caller_line": 988,
+      "symptom_line": 734
+    },
+    {
+      "change": 5,
+      "flawed_line": 754,
+      "block": 76,
+      "off5_line": 759,
+      "off5_lands_in": "function analyze_block_77",
+      "caller_line": 991,
+      "symptom_line": 756
+    }
+  ]
+}

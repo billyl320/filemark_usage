@@ -1,0 +1,6 @@
+Please make the following changes to the script:
+
+1. At line 137: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+2. At line 202: This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).
+3. At line 297: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+4. At line 402: This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).

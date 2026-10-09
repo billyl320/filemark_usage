@@ -42,6 +42,10 @@ runs_dir_opt <- get_opt("--runs-dir")     # write run artifacts here (original r
 if (!is.null(runs_dir_opt)) RUNS_DIR <- runs_dir_opt
 run_suffix <- get_opt("--run-suffix", "") # appended to every run_id as __<suffix>
 if (nzchar(run_suffix) && grepl("[^A-Za-z0-9_]", run_suffix)) stop("--run-suffix must be [A-Za-z0-9_]")
+arms_opt <- get_opt("--arms")             # e.g. fb_list,ci_export (default: control,treatment)
+arms_sel <- if (is.null(arms_opt)) ARMS else strsplit(arms_opt, ",", fixed = TRUE)[[1]]
+if (!all(arms_sel %in% names(ARM_FILES))) stop("--arms: unknown arm(s): ",
+  paste(setdiff(arms_sel, names(ARM_FILES)), collapse = ", "))
 
 # ---- model / task selection -------------------------------------------------
 models <- MODELS
@@ -69,7 +73,7 @@ if (mode_pilot) {
 }
 cat(sprintf("Mode: %s | models: %d | tasks: %d | reps: %d | runs to consider: %d\n",
             if (mode_pilot) "pilot" else "full", length(models), length(task_ids),
-            reps, length(models) * length(task_ids) * reps * length(ARMS)))
+            reps, length(models) * length(task_ids) * reps * length(arms_sel)))
 
 # ---- results CSV (create header if missing) --------------------------------
 dir.create(RUNS_DIR, showWarnings = FALSE, recursive = TRUE)
@@ -134,17 +138,17 @@ append_row <- function(row) {
 order_mode <- get_opt("--order", "model")
 model_idx <- seq_along(models)
 grid <- if (order_mode == "balanced") {
-  expand.grid(model_i = model_idx, arm = ARMS, tid = task_ids, rep = seq_len(reps),
+  expand.grid(model_i = model_idx, arm = arms_sel, tid = task_ids, rep = seq_len(reps),
               KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
 } else {
-  expand.grid(arm = ARMS, rep = seq_len(reps), tid = task_ids, model_i = model_idx,
+  expand.grid(arm = arms_sel, rep = seq_len(reps), tid = task_ids, model_i = model_idx,
               KEEP.OUT.ATTRS = FALSE, stringsAsFactors = FALSE)
 }
 # reorder rows by precedence
 grid <- if (order_mode == "balanced") {
-  grid[order(grid$rep, match(grid$tid, task_ids), match(grid$arm, ARMS), grid$model_i), ]
+  grid[order(grid$rep, match(grid$tid, task_ids), match(grid$arm, arms_sel), grid$model_i), ]
 } else {
-  grid[order(grid$model_i, match(grid$tid, task_ids), grid$rep, match(grid$arm, ARMS)), ]
+  grid[order(grid$model_i, match(grid$tid, task_ids), grid$rep, match(grid$arm, arms_sel)), ]
 }
 
 # ---- main loop --------------------------------------------------------------

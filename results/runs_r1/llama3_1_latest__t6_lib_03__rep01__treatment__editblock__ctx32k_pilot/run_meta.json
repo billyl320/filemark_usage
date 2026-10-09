@@ -1,0 +1,12 @@
+{
+  "run_id": "llama3_1_latest__t6_lib_03__rep01__treatment__editblock__ctx32k_pilot",
+  "timestamp": "2026-10-09 08:14:51-0400",
+  "model": "llama3.1:latest",
+  "provider": "ollama",
+  "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "ollama_version": "0.20.4",
+  "num_ctx": 32768,
+  "claude_cli_version": null,
+  "contract": "editblock",
+  "harness_args": "--full --reps 1 --contract editblock --tasks t6_lib_03 --models llama3.1:latest --num-ctx 32768 --runs-dir results/runs_r1 --run-suffix ctx32k_pilot --out results/pilot_ctx32k.csv"
+}

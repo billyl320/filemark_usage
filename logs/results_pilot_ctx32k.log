@@ -1,0 +1,56 @@
+=== 2026-10-09 08:13:55 context pilot start ===
+Mode: full | models: 1 | tasks: 1 | reps: 1 | runs to consider: 2
+Output: results/pilot_ctx32k.csv | reps: 1 | max-calls: unlimited
+Provenance: ollama 0.20.4 | num_ctx 32768 | runs dir results/runs_r1 | run suffix ctx32k_pilot
+[   1] qwen2.5-coder:14b      control   t6_lib_03          rep01 -> error (out 210 tok)
+[   2] qwen2.5-coder:14b      treatment t6_lib_03          rep01 -> correct (out 243 tok)
+Done. New runs: 2, skipped (already present): 0
+--- ollama ps after qwen2.5-coder:14b (08:14:13) ---
+NAME                 ID              SIZE     PROCESSOR    CONTEXT    UNTIL              
+qwen2.5-coder:14b    9ec8897f747e    17 GB    100% GPU     32768      4 minutes from now    
+Mode: full | models: 1 | tasks: 1 | reps: 1 | runs to consider: 2
+Output: results/pilot_ctx32k.csv | reps: 1 | max-calls: unlimited
+Provenance: ollama 0.20.4 | num_ctx 32768 | runs dir results/runs_r1 | run suffix ctx32k_pilot
+[   1] qwen3-coder:30b        control   t6_lib_03          rep01 -> runs_fail (out 906 tok)
+[   2] qwen3-coder:30b        treatment t6_lib_03          rep01 -> correct (out 947 tok)
+Done. New runs: 2, skipped (already present): 0
+--- ollama ps after qwen3-coder:30b (08:14:39) ---
+NAME               ID              SIZE     PROCESSOR    CONTEXT    UNTIL              
+qwen3-coder:30b    06c1097efce0    22 GB    100% GPU     32768      4 minutes from now    
+Mode: full | models: 1 | tasks: 1 | reps: 1 | runs to consider: 2
+Output: results/pilot_ctx32k.csv | reps: 1 | max-calls: unlimited
+Provenance: ollama 0.20.4 | num_ctx 32768 | runs dir results/runs_r1 | run suffix ctx32k_pilot
+[   1] llama3.1:latest        control   t6_lib_03          rep01 -> error (out 713 tok)
+[   2] llama3.1:latest        treatment t6_lib_03          rep01 -> error (out 493 tok)
+Done. New runs: 2, skipped (already present): 0
+--- ollama ps after llama3.1:latest (08:14:56) ---
+NAME               ID              SIZE     PROCESSOR    CONTEXT    UNTIL              
+llama3.1:latest    46e0c10c039e    11 GB    100% GPU     32768      4 minutes from now    
+Mode: full | models: 1 | tasks: 1 | reps: 1 | runs to consider: 2
+Output: results/pilot_ctx32k.csv | reps: 1 | max-calls: unlimited
+Provenance: ollama 0.20.4 | num_ctx 32768 | runs dir results/runs_r1 | run suffix ctx32k_pilot
+[   1] gemma3:27b             control   t6_lib_03          rep01 -> error (out 8192 tok)
+[   2] gemma3:27b             treatment t6_lib_03          rep01 -> error (out 8192 tok)
+Done. New runs: 2, skipped (already present): 0
+--- ollama ps after gemma3:27b (08:22:51) ---
+NAME          ID              SIZE     PROCESSOR    CONTEXT    UNTIL              
+gemma3:27b    a418f5838eaf    22 GB    100% GPU     32768      4 minutes from now    
+Mode: full | models: 1 | tasks: 1 | reps: 1 | runs to consider: 2
+Output: results/pilot_ctx32k.csv | reps: 1 | max-calls: unlimited
+Provenance: ollama 0.20.4 | num_ctx 32768 | runs dir results/runs_r1 | run suffix ctx32k_pilot
+[   1] gemma4:26b             control   t6_lib_03          rep01 -> error (out 8192 tok)
+[   2] gemma4:26b             treatment t6_lib_03          rep01 -> correct (out 8117 tok)
+Done. New runs: 2, skipped (already present): 0
+--- ollama ps after gemma4:26b (08:25:33) ---
+NAME          ID              SIZE     PROCESSOR    CONTEXT    UNTIL              
+gemma4:26b    5571076f3d70    20 GB    100% GPU     32768      4 minutes from now    
+Mode: full | models: 1 | tasks: 1 | reps: 1 | runs to consider: 2
+Output: results/pilot_ctx32k.csv | reps: 1 | max-calls: unlimited
+Provenance: ollama 0.20.4 | num_ctx 32768 | runs dir results/runs_r1 | run suffix ctx32k_pilot
+[   1] gemma4:26b             control   t4_lib_01          rep01 -> error (out 8192 tok)
+[   2] gemma4:26b             treatment t4_lib_01          rep01 -> correct (out 4468 tok)
+Done. New runs: 2, skipped (already present): 0
+--- ollama ps after gemma4 T4 ---
+NAME          ID              SIZE     PROCESSOR    CONTEXT    UNTIL              
+gemma4:26b    5571076f3d70    20 GB    100% GPU     32768      4 minutes from now    
+=== 2026-10-09 08:27:24 context pilot done ===

@@ -1,0 +1,6 @@
+Please make the following changes to the script:
+
+1. In `cnt <- sum(d$x1 > 0)                 # [block 15]`: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+2. In `gm <- tapply(d$y, d$g, median)       # [block 23]`: This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).
+3. In `cnt <- sum(d$x1 > 0)                 # [block 35]`: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+4. In `gm <- tapply(d$y, d$g, median)       # [block 48]`: This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).

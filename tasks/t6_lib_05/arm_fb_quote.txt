@@ -1,0 +1,7 @@
+Please make the following changes to the script:
+
+1. In `m <- lm(y ~ x1, data = d)            # [block 2]`: This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.
+2. In `z <- (d$x1 - mean(d$x1)) / var(d$x1) # [block 25]`: Standardizing divides by the standard deviation, not the variance. Use sd(d$x1) so the result has unit SD.
+3. In `z <- (d$x1 - mean(d$x1)) / var(d$x1) # [block 50]`: Standardizing divides by the standard deviation, not the variance. Use sd(d$x1) so the result has unit SD.
+4. In `mu <- mean(d$x3)                     # [block 73]`: x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+5. In `cnt <- sum(d$x1 > 0)                 # [block 76]`: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).

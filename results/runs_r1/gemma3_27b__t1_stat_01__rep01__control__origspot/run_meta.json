@@ -1,0 +1,12 @@
+{
+  "run_id": "gemma3_27b__t1_stat_01__rep01__control__origspot",
+  "timestamp": "2026-10-09 08:28:42-0400",
+  "model": "gemma3:27b",
+  "provider": "ollama",
+  "model_digest": "a418f5838eaf7fe2cfe0a3046c8384b68ba43a4435542c942f9db00a5f342203",
+  "ollama_version": "0.20.4",
+  "num_ctx": null,
+  "claude_cli_version": null,
+  "contract": "patch",
+  "harness_args": "--full --reps 1 --tasks t1_stat_01 --models qwen2.5-coder:14b,qwen3-coder:30b,llama3.1:latest,gemma3:27b,gemma4:26b --runs-dir results/runs_r1 --run-suffix origspot --out results/spotcheck_orig.csv"
+}

@@ -1,0 +1,6 @@
+Please make the following changes to the script:
+
+1. The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+2. x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+3. The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+4. This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).

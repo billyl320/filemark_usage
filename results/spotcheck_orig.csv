@@ -1,0 +1,11 @@
+run_id,timestamp,model,provider,arm,task_id,template_id,task_type,tier,output_mode,rep,run_status,reason,n_pass,n_total,score,constraint_ok,constraint_reason,out_tokens,prompt_tokens,total_tokens,time_sec,call_ok
+qwen2_5_coder_14b__t1_stat_01__rep01__control__origspot,2026-10-09 08:28:29-0400,qwen2.5-coder:14b,ollama,control,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,60,252,312,2.98,TRUE
+qwen2_5_coder_14b__t1_stat_01__rep01__treatment__origspot,2026-10-09 08:28:32-0400,qwen2.5-coder:14b,ollama,treatment,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,60,377,437,0.97,TRUE
+qwen3_coder_30b__t1_stat_01__rep01__control__origspot,2026-10-09 08:28:33-0400,qwen3-coder:30b,ollama,control,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,55,231,286,5.29,TRUE
+qwen3_coder_30b__t1_stat_01__rep01__treatment__origspot,2026-10-09 08:28:38-0400,qwen3-coder:30b,ollama,treatment,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,55,359,414,0.52,TRUE
+llama3_1_latest__t1_stat_01__rep01__control__origspot,2026-10-09 08:28:39-0400,llama3.1:latest,ollama,control,t1_stat_01,stat,stat,T1,full,1,runs_fail,adj_r2 value incorrect,5,6,0.8333,TRUE,base R only,101,233,334,2.38,TRUE
+llama3_1_latest__t1_stat_01__rep01__treatment__origspot,2026-10-09 08:28:41-0400,llama3.1:latest,ollama,treatment,t1_stat_01,stat,stat,T1,full,1,runs_fail,adj_r2 value incorrect,5,6,0.8333,TRUE,base R only,73,357,430,0.68,TRUE
+gemma3_27b__t1_stat_01__rep01__control__origspot,2026-10-09 08:28:42-0400,gemma3:27b,ollama,control,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,63,246,309,7.5,TRUE
+gemma3_27b__t1_stat_01__rep01__treatment__origspot,2026-10-09 08:28:50-0400,gemma3:27b,ollama,treatment,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,63,391,454,1.89,TRUE
+gemma4_26b__t1_stat_01__rep01__control__origspot,2026-10-09 08:28:52-0400,gemma4:26b,ollama,control,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,1328,251,1579,16.14,TRUE
+gemma4_26b__t1_stat_01__rep01__treatment__origspot,2026-10-09 08:29:08-0400,gemma4:26b,ollama,treatment,t1_stat_01,stat,stat,T1,full,1,correct,ok,6,6,1,TRUE,base R only,2121,396,2517,17.48,TRUE

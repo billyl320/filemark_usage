@@ -1,0 +1,51 @@
+{
+  "task_id": "t4_lib_04",
+  "tier": "T4",
+  "arms": [
+    "fb_list",
+    "ci_export",
+    "fb_lines",
+    "fb_quote",
+    "off5",
+    "caller",
+    "symptom"
+  ],
+  "anchors": [
+    {
+      "change": 1,
+      "flawed_line": 18,
+      "block": 1,
+      "off5_line": 24,
+      "off5_lands_in": "function analyze_block_2",
+      "caller_line": 165,
+      "symptom_line": 21
+    },
+    {
+      "change": 2,
+      "flawed_line": 51,
+      "block": 5,
+      "off5_line": 56,
+      "off5_lands_in": "function analyze_block_6",
+      "caller_line": 169,
+      "symptom_line": 53
+    },
+    {
+      "change": 3,
+      "flawed_line": 98,
+      "block": 11,
+      "off5_line": 104,
+      "off5_lands_in": "function analyze_block_12",
+      "caller_line": 175,
+      "symptom_line": 101
+    },
+    {
+      "change": 4,
+      "flawed_line": 113,
+      "block": 13,
+      "off5_line": 121,
+      "off5_lands_in": "function analyze_block_14",
+      "caller_line": 177,
+      "symptom_line": 118
+    }
+  ]
+}

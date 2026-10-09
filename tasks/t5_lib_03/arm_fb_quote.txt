@@ -1,0 +1,6 @@
+Please make the following changes to the script:
+
+1. In `mu <- mean(d$x3)                     # [block 5]`: x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+2. In `mu <- mean(d$x3)                     # [block 25]`: x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+3. In `cnt <- sum(d$x1 > 0)                 # [block 38]`: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+4. In `cnt <- sum(d$x1 > 0)                 # [block 53]`: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).

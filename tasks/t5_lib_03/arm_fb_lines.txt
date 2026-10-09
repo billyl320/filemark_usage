@@ -1,0 +1,6 @@
+Please make the following changes to the script:
+
+1. At line 56: x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+2. At line 216: x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+3. At line 319: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+4. At line 439: The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
