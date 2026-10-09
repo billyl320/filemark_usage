@@ -276,3 +276,14 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   `setsid nohup bash R/run_rerun_ctx32k.sh >/dev/null 2>&1 &`. The harness skips every
   run_id already in its output CSV, so job 1 and the finished part of job 2 are
   skipped, and the new rows are appended after the 1,504 above.
+
+## 2026-10-09: re-run resumed after the restart
+
+- Machine restarted at 17:55. Checks before resuming: `ollama.service` active, version
+  0.20.4, binary SHA-256 unchanged (5b4eaa65...), all five model digests identical
+  to the ones recorded at the freeze, `results/results_local_editblock_ctx32k.csv`
+  still 1,504 rows with the SHA-256 recorded at the pause, GPU idle (only ComfyUI's
+  idle 260 MiB resident).
+- Driver restarted at 17:57:46 (`setsid nohup bash R/run_rerun_ctx32k.sh`): job 1
+  skipped all 312 finished runs; job 2 skipped its 1,192 finished runs and continued
+  with gemma3, loaded fully in VRAM (`/api/ps`: size equals size_vram).
