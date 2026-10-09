@@ -35,6 +35,13 @@ reps_opt  <- get_opt("--reps")            # force exact reps (overrides --target
 contract  <- get_opt("--contract", "patch")   # "patch" (main) or "editblock" (validation)
 out_csv   <- get_opt("--out", RESULTS_CSV) # separate CSVs for parallel local/claude jobs
 max_calls <- as.numeric(get_opt("--max-calls", "0"))  # 0 = unlimited; else stop after N new runs (batching)
+# Revision R1 options (docs/REVISION_R1.md). Defaults reproduce the original harness.
+num_ctx_opt <- get_opt("--num-ctx")       # Ollama num_ctx; unset = Ollama default, as originally run
+if (!is.null(num_ctx_opt)) OLLAMA_NUM_CTX <- as.numeric(num_ctx_opt)
+runs_dir_opt <- get_opt("--runs-dir")     # write run artifacts here (original results/runs is never touched)
+if (!is.null(runs_dir_opt)) RUNS_DIR <- runs_dir_opt
+run_suffix <- get_opt("--run-suffix", "") # appended to every run_id as __<suffix>
+if (nzchar(run_suffix) && grepl("[^A-Za-z0-9_]", run_suffix)) stop("--run-suffix must be [A-Za-z0-9_]")
 
 # ---- model / task selection -------------------------------------------------
 models <- MODELS
@@ -76,6 +83,24 @@ if (file.exists(out_csv)) {
 }
 cat(sprintf("Output: %s | reps: %d | max-calls: %s\n", out_csv, reps,
             if (max_calls > 0) max_calls else "unlimited"))
+
+# ---- provenance written to run_meta.json with every new run (revision R1) ---
+ollama_get <- function(path) tryCatch(json_parse(paste(system2("curl",
+  c("-s", "-4", "-m", "10", sub("/api/generate$", path, OLLAMA_URL)), stdout = TRUE),
+  collapse = "")), error = function(e) NULL)
+uses_provider <- function(p) any(vapply(models, function(m) identical(m$provider, p), logical(1)))
+prov <- list(digests = list())
+if (uses_provider("ollama")) {
+  prov$ollama_version <- ollama_get("/api/version")$version
+  for (m in ollama_get("/api/tags")$models) prov$digests[[m$name]] <- m$digest
+}
+if (uses_provider("claude")) prov$claude_cli_version <- tryCatch(
+  paste(system2("claude", "--version", stdout = TRUE), collapse = " "), error = function(e) NULL)
+cat(sprintf("Provenance: ollama %s | num_ctx %s | runs dir %s | run suffix %s%s\n",
+            prov$ollama_version %||% "-",
+            if (is.na(OLLAMA_NUM_CTX)) "default" else format(OLLAMA_NUM_CTX, scientific = FALSE),
+            RUNS_DIR, if (nzchar(run_suffix)) run_suffix else "-",
+            if (!is.null(prov$claude_cli_version)) paste0(" | claude ", prov$claude_cli_version) else ""))
 
 # ---- single-writer lock (prevents concurrent harnesses on the same CSV) -----
 lock <- paste0(out_csv, ".lock")
@@ -133,6 +158,8 @@ for (ci in seq_len(nrow(grid))) {
   run_id <- sprintf("%s__%s__rep%02d__%s", sanitize(model$name), tid, rep, arm)
   # non-default contracts get their own run_ids/dirs so main-run artifacts are never touched
   if (!identical(contract, "patch")) run_id <- paste0(run_id, "__", contract)
+  # revision runs get their own run_ids so no original artifact is ever overwritten
+  if (nzchar(run_suffix)) run_id <- paste0(run_id, "__", run_suffix)
   if (run_id %in% done_ids) { skipped <- skipped + 1L; next }
   run_dir <- file.path(RUNS_DIR, run_id)
   ts <- format(Sys.time(), "%Y-%m-%d %H:%M:%S%z")   # when this run was performed
@@ -183,6 +210,15 @@ for (ci in seq_len(nrow(grid))) {
     out_tokens = cm$out_tokens, prompt_tokens = cm$prompt_tokens,
     total_tokens = cm$total_tokens, time_sec = round(cm$time_sec %||% NA, 2),
     call_ok = cm$ok))
+  is_local <- identical(model$provider, "ollama")
+  json_write_file(list(
+    run_id = run_id, timestamp = ts, model = model$name, provider = model$provider,
+    model_digest = if (is_local) prov$digests[[model$call_id]] else NULL,
+    ollama_version = if (is_local) prov$ollama_version else NULL,
+    num_ctx = if (is_local && !is.na(OLLAMA_NUM_CTX)) OLLAMA_NUM_CTX else NULL,
+    claude_cli_version = if (!is_local) prov$claude_cli_version else NULL,
+    contract = contract, harness_args = paste(args, collapse = " ")),
+    file.path(run_dir, "run_meta.json"))
   total <- total + 1L
   cat(sprintf("[%4d] %-22s %-9s %-18s rep%02d -> %s (out %s tok)\n",
               total, model$name, arm, tid, rep, st$run_status,

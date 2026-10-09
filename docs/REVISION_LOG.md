@@ -40,3 +40,18 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   `5b4eaa6519fdefc4f73c4a9b49524a872ea29c2d83acae4374cdf4190b60742b`.
 - Outcome: record frozen. Next: pre-registration (`docs/REVISION_R1.md`) before any
   model run.
+
+## 2026-10-09: pre-registration and harness options (before any model run)
+
+- `docs/REVISION_R1.md` committed: local re-run spec (cells, `num_ctx = 32768` only,
+  outputs to new files), context-pilot acceptance criteria, lenient-extraction rule,
+  task-level inference plan, claim rule.
+- Harness options added; defaults reproduce the original harness:
+  `--num-ctx` (`R/config.R` `OLLAMA_NUM_CTX`, NA = not sent), `--runs-dir`,
+  `--run-suffix` (appended to every run_id), and a `run_meta.json` per new run
+  (model digest, Ollama version, `num_ctx`, harness arguments).
+- Checks before committing: all three files parse; with `num_ctx` unset the Ollama
+  request body is byte-identical to the original construction; with `--num-ctx 32768`
+  only `"num_ctx": 32768` is added; the JSON writer emits `null` for missing fields.
+- `R/run_rerun_ctx32k.sh`: sequential, resumable driver for the 4,836 re-run runs
+  (main edit-block wave, then gemma4 T1 to T3, then the function-patch wave).

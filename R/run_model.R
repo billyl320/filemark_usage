@@ -65,9 +65,11 @@ extract_r_code <- function(txt) {
 
 # Returns list(ok, text, prompt_tokens, out_tokens, raw)
 call_ollama <- function(call_id, prompt, rep) {
-  body <- list(model = call_id, prompt = prompt, stream = FALSE,
-               options = list(temperature = OLLAMA_TEMP, seed = as.numeric(rep),
-                              num_predict = OLLAMA_NUM_PREDICT))
+  opts <- list(temperature = OLLAMA_TEMP, seed = as.numeric(rep),
+               num_predict = OLLAMA_NUM_PREDICT)
+  # num_ctx only when set (--num-ctx), so the default request matches the original runs
+  if (!is.na(OLLAMA_NUM_CTX)) opts$num_ctx <- as.numeric(OLLAMA_NUM_CTX)
+  body <- list(model = call_id, prompt = prompt, stream = FALSE, options = opts)
   bf <- tempfile(fileext = ".json"); on.exit(unlink(bf), add = TRUE)
   json_write_file(body, bf)
   # NOTE: system2 does not shell-quote args; a header with a space would be
