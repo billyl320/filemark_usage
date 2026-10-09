@@ -243,3 +243,36 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   change allowed is the pre-specified local sensitivity addendum (Section 7), to be
   computed from the corrected re-run references before any local new-arm run.
   Nothing in the document has run yet.
+
+## 2026-10-09: collateral-damage check; re-run paused for a hardware check
+
+- `R/collateral.R` (R3.4, R3.5): compares every unflawed block of a candidate with the
+  seed, by result (`res_<i>`, `all.equal` with tolerance 1e-8; a missing result counts
+  as changed) and by code (parse and deparse, so comments and layout are ignored). It
+  applies to T3 to T6, since every T2 block is flawed. Validation (`--validate`;
+  `results/collateral/validation_{tasks,planted}.csv`): all 30 seeds run and reproduce
+  every block. Reference fixes rebuilt from the block templates pass their validators
+  under the frozen `R/run_candidate.R` (30 of 30), change every flawed result, and
+  change no unflawed one. Planted damage is found in all 942 unflawed blocks:
+  `return("planted")` 942 of 942 by result and by code; a dropped data row 942 of 942
+  by code and 564 of 942 by result (one row out of 150 leaves some statistics, such as
+  counts, unchanged). VALIDATION PASS. Not yet run on any wave. Note for the record:
+  the function-patch wave input of the re-score runs above was a scratch file; it is
+  the T4 to T6 rows of `results_local.csv` plus `results_claude.csv` (3,276 runs, the
+  same run_ids as `results/rescore_strict_patch.csv`), which `collateral.R --wave
+  patch` rebuilds from the committed CSVs.
+- Re-run paused at the author's request (the machine needs a hardware check and a
+  shutdown) at 2026-10-09 17:41. The driver (PID 303075), the harness (PID 322436),
+  and its open Ollama request were stopped with SIGTERM; the CSV row count was the
+  same before and after the stop. State at the pause: job 1 complete (312 runs); job 2
+  at 1,192 of 1,872 (qwen3-coder 468, llama3.1 468, gemma3 256 of 468, gemma4 not
+  started); jobs 3 to 5 not started. `results/results_local_editblock_ctx32k.csv`:
+  1,504 rows, every line with 23 fields, no duplicate run_id, SHA-256
+  4b3a8a22522ee5a7c3fb43800b9d6719ec34e1e9e95dcfaa42a6f172dbb68729. Every `__ctx32k`
+  run directory has its CSV row (1,504 of 1,504). The interrupted run
+  (`gemma3_27b__t5_lib_04__rep12__control__editblock__ctx32k`) had written no file and
+  no row, so it simply runs on resume. The driver log has a manual-stop line.
+- Resume, from the repository root, once `ollama.service` is active:
+  `setsid nohup bash R/run_rerun_ctx32k.sh >/dev/null 2>&1 &`. The harness skips every
+  run_id already in its output CSV, so job 1 and the finished part of job 2 are
+  skipped, and the new rows are appended after the 1,504 above.
