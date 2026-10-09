@@ -202,3 +202,15 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   -10.4% (T1-T3 / T4-T6). API-direct scenario: Opus +10.8% / -19.1%, Sonnet -0.6%
   (n.s.) / -45.6%. Total tokens as run barely move (-0.2% to +2.0%), because Claude
   Code's own context dominates input counts. Local rows await the re-run.
+
+## 2026-10-09: Sonnet case analysis (R1.6, R3.5)
+
+- `R/case_sonnet.R` -> `results/case_sonnet.csv`: 27 discordant pairs under strict
+  scoring (treatment fails in 24, control in 3). Mechanisms: first-fence extraction
+  loss in 21 (19 treatment, 2 control; all correct under lenient scoring); the
+  `t1_diag_01` wording misreading ("row index" built from mtcars row names) in 6
+  (5 treatment, 1 control). Tunnel-vision test over the 21 edit-block failures: 0
+  edit lines outside the requested locations and 0 omit a requested change; each
+  holds every requested fix. A first version of the coverage check used only each
+  SEARCH block's first line and flagged a whole-function replacement as an outside
+  edit; corrected to use the full span before committing.
