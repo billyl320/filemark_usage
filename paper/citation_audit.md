@@ -59,3 +59,23 @@ with the paper's causal-inference framing (no longer cited). New entry `montgome
 (Douglas C. Montgomery, *Design and Analysis of Experiments*, 10th ed., John Wiley & Sons, 2020)
 VERIFIED against the Wiley product page (9781119492443) and VitalSource (copyright 2020).
 Cited as the experimental-design framing of the renamed Design Safeguards subsection.
+
+**Addendum 2026-10-09 (revision R1 of TOSEM-2026-0909, metadata only):** the revision cites
+`filemark_tosem/main_r1.bib`, a copy of `main.bib` (which stays as cited by the submitted
+manuscript). Thirteen BibTeX metadata warnings were resolved by adding fields taken from
+authoritative records, fetched on this date; no author, title, or year changed.
+- `gundersen_state_2018`: pages 1644--1651 (Semantic Scholar record for DOI
+  10.1609/aaai.v32i1.11503); publisher Association for the Advancement of Artificial
+  Intelligence (Crossref).
+- `jimenez_swebench_2024`: publisher OpenReview.net (ICLR proceedings host). ICLR papers have
+  no page numbers, so one BibTeX warning remains by design.
+- `lamberti_ai_policy_2024`: arXiv preprint recast as `@misc` with eprint 2412.02834 and DOI
+  10.48550/arXiv.2412.02834 (arXiv abstract page: title, author, and date 2024-12-03 match).
+- `liang_survey_2024`: address Lisbon, Portugal and 13 pages (Crossref: event location and
+  pages 1-13).
+- `liu_is_2023`: pages 21558--21572, publisher Neural Information Processing Systems
+  Foundation, Inc., DOI 10.52202/075280-0943 (Crossref; OpenAlex agrees).
+- `strubell_energy_2019`: publisher Association for Computational Linguistics (Crossref).
+- `vaithilingam_expectation_2022`: 7 pages (Crossref: pages 1-7).
+- `wei_chainofthought_2022`: publisher Neural Information Processing Systems Foundation, Inc.,
+  DOI 10.52202/068431-1800 (Crossref: same title, authors, and pages 24824--24837).
