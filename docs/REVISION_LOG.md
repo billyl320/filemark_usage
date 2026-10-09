@@ -148,3 +148,14 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   edit-block answers; 3 qwen2.5-coder function patches split one per fence); the
   sampled others only move runs from `error` to `runs_fail`. Lenient results are now
   usable alongside strict results.
+
+## 2026-10-09: new-experiment design document drafted
+
+- `docs/REVISION_EXPERIMENTS.md` committed as a DRAFT for author sign-off: questions
+  and expectations for E-A, E-B, E-C; arm renderings; counts (1,044 hosted calls and
+  2,610 local runs for new arms); hosted sensitivity (Opus tokens 14.3%, Sonnet tokens
+  28.8%, Sonnet correctness 11.3 points); the drift-check problem with three options;
+  confirmatory contrasts; limitations. No new-arm run until sign-off.
+- Early re-run observation (informational, 92 runs): qwen2.5-coder:14b at T5, edit
+  blocks, full context: treatment correct 41/46, control 1/46 (truncated original:
+  no applicable edit in either arm).
