@@ -171,3 +171,20 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   Claude Code context (CLAUDE.md files modified 2026-07-16 and 2026-08-07; CLI now
   2.1.295, July version unrecorded), not the model weights; local models are
   unaffected (Ollama direct; digests unchanged; spot check byte-identical).
+
+## 2026-10-09: content and localization-cue audit (R3.1, R1.2)
+
+- `R/audit_content.R` -> `results/content_audit_items.csv` (per item and arm, with the
+  matched evidence) and `results/content_audit_summary.csv`. Heuristic regex
+  classification, spot-checked by hand. Wording layer (each arm's own text) and anchor
+  layer (FileMark comment) are separated; a first version mixed them and was fixed
+  before committing.
+- Control (129 items): no line numbers, function names, block tags, or quoted lines;
+  explicit replacement code in 1; code fragments in 98; script variable names in 115;
+  error descriptions (diagnosis or contrastive "not X") in 65; "for this block" in 24.
+- Treatment wording: replacement code in 112, code fragments in 115, variable names in
+  115, error descriptions in 113, anchor-dependent openings ("This ...") in 42. The
+  export adds a line number and the quoted line to all 129 and a [block N] tag to 108.
+- 78 of the 110 single-line items have look-alike lines in the seed (same assigned
+  name and called function; median 4), which search by content must tell apart.
+- 0 of 129 items share wording across arms; mean length 55 vs 90 characters.
