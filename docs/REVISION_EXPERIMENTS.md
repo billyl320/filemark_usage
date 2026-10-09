@@ -10,6 +10,15 @@ original-settings spot check, and the re-run of damaged cells under
 `docs/REVISION_LOG.md`. Arm inputs are rendered by `R/gen_arms.R` (already committed;
 gate 36/36) as new files beside the originals.
 
+Scope (author decision, 2026-10-09): every new arm runs on all seven models (the full
+plan, 1,116 hosted calls including the drift check). The five local models are the
+confirmatory scope: their control and treatment references are re-run in October
+alongside the new arms, so every local contrast is within one period. The Claude
+results for the new arms are EXPLORATORY and are reported in an appendix with nominal
+p-values, because they are compared with July references (a time gap of about three
+months, across a newer Claude Code CLI and changed CLAUDE.md files). They support no
+claim in the title, abstract, or conclusion.
+
 ## 1. Questions and pre-registered expectations
 
 - **E-A, decomposition (R1.2, R3.1).** The original arms differ in wording
@@ -102,11 +111,13 @@ No-drift ranges, from 20,000 resamples of the July data, two-sided 98.75% per ce
 | claude-sonnet | control | -34.4% to +26.9% |
 | claude-sonnet | treatment | -3.6% to +0.1% |
 
-If any cell shows drift, the references are re-run within the wave at 3 replicates
-(216 calls) before any new-arm contrast is computed. If none does, the July references
-are used, and the paper discloses that new and July hosted runs were made months apart
-under a newer CLI and changed CLAUDE.md files, and that this check can miss moderate
-drift (for Sonnet control, shifts under about 27 to 34%).
+The drift check's result is reported in the exploratory appendix next to the Claude
+contrasts. If any cell shows drift, re-running the references within the wave at 3
+replicates (216 calls) needs the author's approval first; without it, the drift is
+reported and the affected contrasts carry that caveat. Either way, the paper discloses
+that new and July hosted runs were made months apart under a newer CLI and changed
+CLAUDE.md files, and that this check can miss moderate drift (for Sonnet control,
+shifts under about 27 to 34%).
 
 The analysis behind the decision follows.
 
@@ -151,8 +162,9 @@ separately from the score.
 
 Unit of inference: the task (replicates averaged within model, task, arm). Tests:
 sign-flip permutation over task-level differences (exact for 18 tasks), Wilcoxon as a
-check. Confirmatory contrasts, few and named, with Holm correction within each
-experiment and outcome across the seven models:
+check. Confirmatory contrasts, few and named, for the five local models, with Holm
+correction within each experiment and outcome across those five models (the Claude
+versions of the same contrasts are exploratory: nominal p-values, appendix):
 
 - E-A: treatment vs `fb_list` (format at fixed wording) and `fb_list` vs control
   (wording at fixed format): output tokens (task-level log ratio) and correctness.
@@ -179,7 +191,8 @@ between-task spread:
 | claude-sonnet | 28.8% | 11.3 points (strict) |
 | local models | computed from the corrected re-run references before local new-arm runs (addendum to this file) | same |
 
-Effects smaller than these will usually go undetected and are reported as estimates
+The Claude rows are informational, since those contrasts are exploratory (scope note
+at the top). Effects smaller than these will usually go undetected and are reported as estimates
 with intervals, not as findings.
 
 ## 8. Limitations recorded in advance
@@ -191,8 +204,9 @@ with intervals, not as findings.
   numbers as pasted into a chat; tools that display numbered lines may use them
   better.
 - Wording and format are partly inseparable (anchor-dependent texts), see Section 6.
-- If references are reused (Section 4, option 1 or 3), new hosted arms are compared
-  with July runs across a CLI version and CLAUDE.md change.
+- New hosted arms are compared with July references across a CLI version and
+  CLAUDE.md change (about three months apart). For that reason the Claude results of
+  the new arms are exploratory and confined to an appendix (author decision).
 
 ## 9. Recipe (after sign-off)
 

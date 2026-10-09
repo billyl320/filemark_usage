@@ -223,3 +223,15 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   document has run; no hosted call has been made in the revision (verified:
   `results/runs_r1/` holds only local runs: 368 re-run, 12 pilot, 10 spot check).
   The status line and Section 4 now say so explicitly ("Planned, not yet run").
+
+## 2026-10-09: frontier scope of the new arms (author decision)
+
+- Clarified to the author that the approved plan includes new Claude calls for the new
+  arms (no July data exists for them); none has run. Author decision: keep the full
+  plan (1,116 hosted calls: 1,044 for the new arms plus the 72-call drift check), but
+  report the Claude results of the new arms in an appendix, flagged as exploratory
+  (nominal p-values, no title, abstract, or conclusion claims), because they are
+  compared with July references. The five local models are the confirmatory scope.
+  If the drift check flags drift, the 216-call reference re-run needs the author's
+  approval first. Recorded in `docs/REVISION_EXPERIMENTS.md` (scope note, Sections 4,
+  6, 7, 8).
