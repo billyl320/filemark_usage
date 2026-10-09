@@ -140,3 +140,11 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   more on all 18 T1-T3 tasks; Holm p = 0.014). Sonnet correctness: strict -0.045
   (Holm p = 0.085, 10 tasks down, 1 up); lenient -0.009 (1 task down, p = 1).
   Arm x tier for tokens, split-plot on task means: F(5,30) = 14.2, p = 4e-7.
+
+## 2026-10-09: lenient-extraction audit (pre-registered)
+
+- `results/lenient_audit.md`: all 24 changes to `correct` plus 16 of the other 36
+  changes (40 runs). Verdict: 24 of 24 recoveries genuine (21 Sonnet multi-fence
+  edit-block answers; 3 qwen2.5-coder function patches split one per fence); the
+  sampled others only move runs from `error` to `runs_fail`. Lenient results are now
+  usable alongside strict results.
