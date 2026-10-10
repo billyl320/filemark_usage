@@ -392,3 +392,16 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   with the other T6 seeds. Handling, as in July: kept as recorded and reported, with a
   sensitivity analysis that excludes tool-use runs (a tool can show line numbers that
   the prompts omit, which matters most for the anchor arms).
+
+## 2026-10-10: hosted driver made to wait out the weekly usage limit
+
+- The author's weekly usage (about 85% used) resets on Monday evening, while the driver
+  gave up after 48 rate-limited attempts per job (about a day, 19 already used). The
+  patched `R/run_claude_r1.sh` waits out rate limits with 30-minute retries for as long
+  as they last, restarts its counter whenever runs are added, and exits only after 7
+  days without progress; it waits if another harness holds the CSV lock; and a relaunch
+  no longer re-evaluates the finished drift check. Handover without losing or repeating
+  a call: the new file replaced the old by rename (the running copy is unaffected),
+  `logs/claude_r1.STOP` makes the old driver exit after its current 100-call attempt,
+  and a watcher then removes the STOP file and starts the patched driver.
+- The author chose to let the hosted runs continue through the remaining usage.

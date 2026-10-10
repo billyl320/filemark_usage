@@ -37,23 +37,29 @@ T4="t4_lib_01,t4_lib_02,t4_lib_03,t4_lib_04,t4_lib_05,t4_lib_06"
 T4_6="$T4,t5_lib_01,t5_lib_02,t5_lib_03,t5_lib_04,t5_lib_05,t5_lib_06"
 T4_6="$T4_6,t6_lib_01,t6_lib_02,t6_lib_03,t6_lib_04,t6_lib_05,t6_lib_06"
 
-# run one harness job to completion: continue after --max-calls stops, wait out rate
-# limits, give up after 48 rate-limited attempts (about a day)
+# run one harness job to completion: continue after --max-calls stops, and wait out
+# rate limits (30-minute retries) for as long as they last, including a weekly limit
+# that resets days later. The wait counter restarts whenever runs are added; after 7
+# days (336 attempts) without progress the driver exits, so a broken CLI cannot loop
+# forever. If another harness holds the CSV lock, wait for it to finish.
+rows() { echo $(( $(wc -l < results/results_claude_r1.csv 2>/dev/null || echo 1) - 1 )); }
 job() {
-  local tries=0 out
+  local tries=0 out before
   while :; do
     if [ -f "$STOP" ]; then echo "=== $(date '+%F %T') STOP file found; exiting ===" >> "$LOG"; exit 0; fi
-    out=$(mktemp)
+    out=$(mktemp); before=$(rows)
     echo "=== $(date '+%F %T') start: $* ===" >> "$LOG"
     "$RSCRIPT" R/harness.R "${COMMON[@]}" "$@" > "$out" 2>&1
     cat "$out" >> "$LOG"
+    [ "$(rows)" -gt "$before" ] && tries=0
     if grep -q "RATE LIMIT\|consecutive failed calls" "$out"; then
       rm -f "$out"; tries=$((tries + 1))
-      if [ "$tries" -ge 48 ]; then echo "=== $(date '+%F %T') 48 rate-limited attempts; exiting ===" >> "$LOG"; exit 1; fi
+      if [ "$tries" -ge 336 ]; then echo "=== $(date '+%F %T') 7 days of rate limits without progress; exiting ===" >> "$LOG"; exit 1; fi
       echo "=== $(date '+%F %T') rate-limited (attempt $tries); waiting 30 minutes ===" >> "$LOG"; sleep 1800; continue
     fi
     if grep -q "Reached --max-calls" "$out"; then rm -f "$out"; continue; fi
     if grep -q "^Done\." "$out"; then rm -f "$out"; return 0; fi
+    if grep -q "holds the lock" "$out"; then rm -f "$out"; echo "=== $(date '+%F %T') CSV locked by another harness; waiting 10 minutes ===" >> "$LOG"; sleep 600; continue; fi
     rm -f "$out"; echo "=== $(date '+%F %T') unexpected harness exit; waiting 10 minutes ===" >> "$LOG"; sleep 600
   done
 }
@@ -62,7 +68,7 @@ echo "=== $(date '+%F %T') driver start (pid $$); claude $(claude --version 2>/d
 # 1. pre-registered drift check (72 calls), then its evaluation
 job --reps 1 --contract editblock --tasks "$T4_6" --arms control,treatment
 echo "=== $(date '+%F %T') drift check evaluation ===" >> "$LOG"
-"$RSCRIPT" R/drift_check.R >> "$LOG" 2>&1
+[ -f results/drift_check.txt ] || "$RSCRIPT" R/drift_check.R >> "$LOG" 2>&1
 # 2. decomposition and misplaced anchors (756 calls)
 job --reps 3 --contract editblock --tasks "$T4_6" --arms fb_list,ci_export,fb_lines,fb_quote,off5,caller,symptom
 # 3. contract control (216 + 72 calls)
