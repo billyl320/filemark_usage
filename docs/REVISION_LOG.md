@@ -363,3 +363,32 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   (756), then E-C (288). Attempts are capped at 100 calls; rate limits are waited
   out (30 minutes) and runs resume; `touch logs/claude_r1.STOP` stops it between
   attempts.
+
+## 2026-10-10: hosted wave paused by the usage limit; drift check passed; integrity audit
+
+- Usage ran out twice: at 2026-10-09 20:26 (after 70 of the 72 drift-check calls) and
+  at 2026-10-10 00:25 (after 175 of the 756 E-A and E-B calls). Each time the harness
+  stopped cleanly on the rate limit and the driver retries every 30 minutes; finished
+  run_ids are skipped, so nothing is repeated. The driver exits after 48 rate-limited
+  attempts in one job (about 24 hours); relaunching it resumes.
+- Drift check (72 runs, evaluated 2026-10-09 23:56 by `R/drift_check.R`): median
+  change in output tokens against July, Opus control -2.5%, Opus treatment -12.0%,
+  Sonnet control -10.0%, Sonnet treatment -2.7%, each inside its pre-registered
+  no-drift range; 0 lenient failures in every cell (4 strict failures, all Sonnet
+  multi-fence answers, correct under lenient scoring). VERDICT: no drift; the July
+  references are reused as pre-registered (`results/drift_check.{csv,txt}`,
+  `results/rescore_lenient_drift.csv`).
+- Integrity audit of all 247 hosted rows so far: unique run_ids; no call failures,
+  missing or zero token counts, `is_error` responses, API error statuses, or
+  usage-limit text in any response; every run resolved to its pinned model. So no
+  rate-limited call was recorded as a result. The one error row
+  (`claude_sonnet__t5_lib_01__rep01__off5__editblock__r1`, an edit block that matched
+  nothing) is a genuine model outcome.
+- Tool use: 4 of 247 runs used tools (2 to 8 turns, all Sonnet; July: 11 of 2,808).
+  From the CLI session transcripts: they ran Bash or Read on the task's own `seed.R`,
+  sometimes with line numbers; none touched `changes.json`, `validate.R`, feedback or
+  arm files, results, or docs. The 8-turn drift-check run
+  (`claude_sonnet__t6_lib_02__rep01__control__editblock__r1`) also compared its script
+  with the other T6 seeds. Handling, as in July: kept as recorded and reported, with a
+  sensitivity analysis that excludes tool-use runs (a tool can show line numbers that
+  the prompts omit, which matters most for the anchor arms).
