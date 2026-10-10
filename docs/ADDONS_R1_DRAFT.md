@@ -1,7 +1,9 @@
 # Revision R1 add-ons: minimal designs for the October 21 checkpoint
 
-Status: DRAFT for the author's decision at the October 21 checkpoint. Nothing here is
-approved or has run. The author deferred all four add-ons on 2026-10-08 ("none for now,
+Status: DRAFT. Nothing here has run. Author decisions of 2026-10-09: A1 is an optional
+task, run only if time allows after the core work progresses, with its caveats stated
+(including that the Claude models may have been trained on these public repositories
+and fixes). A3 is declined. A2 and A4 stay open for the October 21 checkpoint. The author deferred all four add-ons on 2026-10-08 ("none for now,
 revisit this later"). Any add-on that is chosen gets its own pre-registration addendum,
 committed before its first run, in the style of `docs/REVISION_EXPERIMENTS.md`.
 
@@ -25,6 +27,10 @@ core result is therefore stronger than in the submission, and the add-ons mainly
 address external validity rather than the internal story.
 
 ## A1: Real repositories (SWE-bench Verified subset)
+
+Decision (2026-10-09): OPTIONAL, if there is time. The author accepts the caveats below
+and the training-contamination risk, and decides after seeing how the core work goes.
+
 
 - Question: does anchored delivery help on real bug fixes in real Python projects?
 - Instances: 12 SWE-bench Verified instances whose gold patch changes exactly one file
@@ -68,6 +74,13 @@ address external validity rather than the internal story.
 
 ## A3: Reviewer timing exercise
 
+Decision (2026-10-09): DECLINED. A self-timed exercise by one person (the author, who
+knows every flaw and built FileMark) would not be scientific and would weaken the paper.
+Measuring reviewer effort needs a proper study with human volunteers, which is out of
+scope for this project. The paper keeps the keystroke-level estimate, labeled as an
+estimate, and names a user study as future work.
+
+
 - Question: how long does recording anchored comments take compared with writing
   holistic ones? This checks the keystroke-level estimate.
 - Design: the author records the change list of 12 tasks (T2 to T6) in both formats,
@@ -95,8 +108,8 @@ address external validity rather than the internal story.
 ## Recommendation for the checkpoint
 
 If there is room for one add-on, A1 answers two referees (R1 and R2) on the most cited
-weakness, external validity. A3 is cheap and can run alongside any choice. A2 answers
+weakness, external validity (now listed as optional, if time allows). A3 is declined. A2 answers
 R3.2's explicit request, which E-C and the function-patch wave already address in part.
 A4 is the costliest per answer and fits only if the schedule has slack. The schedule
-allows runs in week 3 (October 22 to 28) without moving the submission date only for A1
-and A3, or for A2 and A3.
+allows runs in week 3 (October 22 to 28) without moving the submission date for A1 or
+for A2, not both.
