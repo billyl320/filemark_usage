@@ -9,8 +9,8 @@ MODELS <- list(
   list(name = "llama3.1:latest",   provider = "ollama", call_id = "llama3.1:latest"),
   list(name = "gemma3:27b",        provider = "ollama", call_id = "gemma3:27b"),
   list(name = "gemma4:26b",        provider = "ollama", call_id = "gemma4:26b"),
-  list(name = "claude-sonnet",     provider = "claude", call_id = "sonnet"),
-  list(name = "claude-opus",       provider = "claude", call_id = "opus")
+  list(name = "claude-sonnet",     provider = "claude", call_id = "claude-sonnet-5"),   # pinned (R1): the ID the July runs resolved to
+  list(name = "claude-opus",       provider = "claude", call_id = "claude-opus-4-8")    # pinned (R1): the ID the July runs resolved to
 )
 
 ARMS <- c("control", "treatment")

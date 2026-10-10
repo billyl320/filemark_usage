@@ -338,3 +338,28 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   delegations at exactly 4,096 prompt tokens, that is, truncated. The "any input over
   ~500 lines" rule in `~/Documents/Projects/LOCAL_MODELS.md` cites the submitted
   T5-T6 failures, which were truncation; it is revisited when the re-run completes.
+
+## 2026-10-09: hosted wave started early (author request), models pinned
+
+- The author asked to use free usage windows and start the hosted runs while the
+  local re-run finishes. This moves the model-pinning change ahead of the end of the
+  code freeze, a documented deviation: `R/config.R` changes only the two Claude
+  `call_id` values (`sonnet` to `claude-sonnet-5`, `opus` to `claude-opus-4-8`, the
+  IDs the July runs resolved to). No local setting changes, and the file was replaced
+  atomically after it sourced cleanly, so the re-run's remaining jobs are unaffected.
+- Pinned IDs checked first with one tiny call each from the repository root, in a
+  clean environment: both served, and the CLI reports exactly these IDs.
+- Clean environment: this Claude Code session exports about 15 `CLAUDE*` variables
+  (among them a reasoning-effort setting) that a nested `claude -p` would inherit.
+  `R/run_claude_r1.sh` unsets all of them before any call.
+- Context at launch (part of the disclosed July-to-October difference): Claude Code
+  2.1.296; `~/.claude/CLAUDE.md` (2026-07-16, sha256 09d714ce64a1...) and
+  `~/Documents/Projects/CLAUDE.md` (2026-08-07, sha256 8561bd2858df...); no
+  `CLAUDE.md` in the repository; the repository's `.claude/settings.local.json`
+  unchanged; the per-project auto-memory directory is empty.
+- `R/drift_check.R` implements the pre-registered rule of Section 4 (calibrated
+  ranges and half-MDE size, or 2 or more lenient failures per cell).
+- `R/run_claude_r1.sh`: drift check (72 calls), its evaluation, then E-A and E-B
+  (756), then E-C (288). Attempts are capped at 100 calls; rate limits are waited
+  out (30 minutes) and runs resume; `touch logs/claude_r1.STOP` stops it between
+  attempts.
