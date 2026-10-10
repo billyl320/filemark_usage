@@ -23,7 +23,7 @@ RSCRIPT=/usr/bin/Rscript
 if ! grep -q 'call_id = "claude-opus-4-8"' R/config.R || ! grep -q 'call_id = "claude-sonnet-5"' R/config.R; then
   echo "Claude models are not pinned in R/config.R" >&2; exit 1
 fi
-if pgrep -f "R/run_claude_r1.sh" | grep -qv "^$$\$"; then
+if pgrep -f "^bash R/run_claude_r1\.sh" | grep -qv "^$$\$"; then
   echo "another run_claude_r1.sh is running" >&2; exit 1
 fi
 for v in $(env | grep -o '^CLAUDE[A-Za-z0-9_]*'); do unset "$v"; done
