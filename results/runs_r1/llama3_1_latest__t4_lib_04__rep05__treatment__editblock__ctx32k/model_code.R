@@ -1,0 +1,50 @@
+<<<<<<< make_data <- function(n = 150)
+=======
+make_data <- function(n = 150) {
+  x1 <- rnorm(n)
+  x2 <- runif(n, -1, 1)
+  x3 <- rnorm(n, 5, 2)
+  x3[seq(1, n, by = 10)] <- NA            # inject missingness
+  x4 <- as.numeric(rpois(n, 3))
+  g  <- factor(sample(c('a','b','c'), n, replace = TRUE))
+  y  <- 1.5 * x1 - 0.8 * x2 + 0.3 * x4 + rnorm(n)
+  data.frame(y, x1, x2, x3, x4, g)
+}
+>>>>>>> REPLACE
+
+<<<<<<< analyze_block_1 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / var(d$x1) # [block 1]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+>>>>>>> REPLACE
+
+<<<<<<< analyze_block_5 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, median)       # [block 5]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+>>>>>>> REPLACE
+
+<<<<<<< analyze_block_11 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / var(d$x1) # [block 11]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+>>>>>>> REPLACE
+
+<<<<<<< analyze_block_13 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1, data = d)            # [block 13]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+>>>>>>> REPLACE

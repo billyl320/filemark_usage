@@ -1,0 +1,17 @@
+{
+  "run_id": "claude_sonnet__t5_lib_05__rep01__treatment__editblock__r1",
+  "mode": "lenient",
+  "contract": "editblock",
+  "n_fences": 8,
+  "orig_run_status": "runs_fail",
+  "orig_score": 0.25,
+  "run_status": "correct",
+  "reason": "ok",
+  "n_pass": 4,
+  "n_total": 4,
+  "score": 1,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "ok"
+}

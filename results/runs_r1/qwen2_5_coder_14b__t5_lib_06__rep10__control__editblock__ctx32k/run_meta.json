@@ -1,0 +1,12 @@
+{
+  "run_id": "qwen2_5_coder_14b__t5_lib_06__rep10__control__editblock__ctx32k",
+  "timestamp": "2026-10-09 08:40:37-0400",
+  "model": "qwen2.5-coder:14b",
+  "provider": "ollama",
+  "model_digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+  "ollama_version": "0.20.4",
+  "num_ctx": 32768,
+  "claude_cli_version": null,
+  "contract": "editblock",
+  "harness_args": "--full --reps 13 --num-ctx 32768 --runs-dir results/runs_r1 --run-suffix ctx32k --order model --contract editblock --models qwen2.5-coder:14b --tasks t5_lib_01,t5_lib_02,t5_lib_03,t5_lib_04,t5_lib_05,t5_lib_06,t6_lib_01,t6_lib_02,t6_lib_03,t6_lib_04,t6_lib_05,t6_lib_06 --out results/results_local_editblock_ctx32k.csv"
+}

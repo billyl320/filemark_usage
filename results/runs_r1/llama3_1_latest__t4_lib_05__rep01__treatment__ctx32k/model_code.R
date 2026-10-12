@@ -1,0 +1,29 @@
+analyze_block_2 <- function(d) {
+  m <- lm(y ~ x1 + x2, data = d)       # [block 2]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_9 <- function(d) {
+  gm <- tapply(d$y, d$g, mean)         # [block 9]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_12 <- function(d) {
+  m <- lm(y ~ x1 + x2, data = d)       # [block 12]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_16 <- function(d) {
+  cnt <- sum(d$x1 > 1)                 # [block 16]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}

@@ -1,0 +1,79 @@
+You are an expert R programmer. You are given an R script that is flawed or incomplete, followed by requested changes.
+
+Requirements:
+- use base R only: no library() or require() calls, and no external packages (no ggplot2, dplyr, tidyverse, data.table, caret, etc.)
+- preserve the variable and function names referenced in the requests
+- Return the COMPLETE corrected script (every line), ready to run with Rscript.
+
+Respond with ONLY the R code in a single ```r code block, and nothing else.
+
+--- Current script (seed.R) ---
+# Analysis library: sensor drift
+# Base R only. make_data() builds the dataset; analyze_block_* compute results;
+# the driver at the bottom runs every block and stores its result in res_<i>.
+
+make_data <- function(n = 150) {
+  x1 <- rnorm(n)
+  x2 <- runif(n, -1, 1)
+  x3 <- rnorm(n, 5, 2)
+  x3[seq(1, n, by = 10)] <- NA            # inject missingness
+  x4 <- as.numeric(rpois(n, 3))
+  g  <- factor(sample(c('a','b','c'), n, replace = TRUE))
+  y  <- 1.5 * x1 - 0.8 * x2 + 0.3 * x4 + rnorm(n)
+  data.frame(y, x1, x2, x3, x4, g)
+}
+
+analyze_block_1 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 0)                 # [block 1]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_2 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1, data = d)            # [block 2]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+
+# ---- driver ----
+set.seed(42)
+d <- make_data()
+res_1 <- analyze_block_1(d)
+res_2 <- analyze_block_2(d)
+
+--- Requested changes ---
+# Feedback: seed.R
+File: `/home/billy/Documents/Projects/research/filemark_usage/tasks/t2_lib_05/seed.R`
+Exported: deterministic (generated)
+
+---
+
+## Comment 1 (line 18)
+
+**Selected text:**
+```
+cnt <- sum(d$x1 > 0)                 # [block 1]
+```
+
+**Feedback:** The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+
+---
+
+## Comment 2 (line 25)
+
+**Selected text:**
+```
+m <- lm(y ~ x1, data = d)            # [block 2]
+```
+
+**Feedback:** This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.
+
+---
+
+

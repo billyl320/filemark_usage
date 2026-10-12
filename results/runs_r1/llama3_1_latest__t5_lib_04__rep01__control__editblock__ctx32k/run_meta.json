@@ -1,0 +1,12 @@
+{
+  "run_id": "llama3_1_latest__t5_lib_04__rep01__control__editblock__ctx32k",
+  "timestamp": "2026-10-09 10:23:13-0400",
+  "model": "llama3.1:latest",
+  "provider": "ollama",
+  "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "ollama_version": "0.20.4",
+  "num_ctx": 32768,
+  "claude_cli_version": null,
+  "contract": "editblock",
+  "harness_args": "--full --reps 13 --num-ctx 32768 --runs-dir results/runs_r1 --run-suffix ctx32k --order model --contract editblock --models qwen3-coder:30b,llama3.1:latest,gemma3:27b,gemma4:26b --tasks t4_lib_01,t4_lib_02,t4_lib_03,t4_lib_04,t4_lib_05,t4_lib_06,t5_lib_01,t5_lib_02,t5_lib_03,t5_lib_04,t5_lib_05,t5_lib_06,t6_lib_01,t6_lib_02,t6_lib_03,t6_lib_04,t6_lib_05,t6_lib_06 --out results/results_local_editblock_ctx32k.csv"
+}

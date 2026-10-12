@@ -1,0 +1,33 @@
+<<<<<<< 
+cnt <- sum(d$x1 > 0)                 # [block 29]
+=======
+cnt <- sum(d$x1 > 1)                 # [block 29]
+>>>>>>> REPLACE
+
+<<<<<<< 
+mu <- mean(d$x3)                     # [block 41]
+sdv <- sd(d$x3, na.rm = TRUE)
+rng <- range(d$x3, na.rm = TRUE)
+list(mu = mu, sdv = sdv, rng = rng)
+=======
+mu <- mean(d$x3, na.rm = TRUE)       # [block 41]
+sdv <- sd(d$x3, na.rm = TRUE)
+rng <- range(d$x3, na.rm = TRUE)
+list(mu = mu, sdv = sdv, rng = rng)
+>>>>>>> REPLACE
+
+<<<<<<< 
+cnt <- sum(d$x1 > 0)                 # [block 44]
+=======
+cnt <- sum(d$x1 > 1)                 # [block 44]
+>>>>>>> REPLACE
+
+<<<<<<< 
+gm <- tapply(d$y, d$g, median)       # [block 47]
+counts <- table(d$g)
+list(gm = gm, counts = counts)
+=======
+gm <- tapply(d$y, d$g, mean)         # [block 47]
+counts <- table(d$g)
+list(gm = gm, counts = counts)
+>>>>>>> REPLACE

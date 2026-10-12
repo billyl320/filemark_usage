@@ -1,0 +1,22 @@
+<<<<<<< [block 6]
+z <- (d$x1 - mean(d$x1)) / var(d$x1)
+=======
+z <- (d$x1 - mean(d$x1)) / sd(d$x1)
+>>>>>>> REPLACE
+
+<<<<<<< [block 5]
+gm <- tapply(d$y, d$g, median)
+=======
+gm <- tapply(d$y, d$g, mean)
+>>>>>>> REPLACE
+
+<<<<<<< [block 16]
+z <- (d$x1 - mean(d$x1)) / var(d$x1)
+=======
+z <- (d$x1 - mean(d$x1)) / sd(d$x1)
+>>>>>>> REPLACE
+
+<<<<<<< [block 18]
+m <- lm(y ~ x1, data = d)
+>>>>>>> REPLACE
+m <- lm(y ~ x1 + x2, data = d)

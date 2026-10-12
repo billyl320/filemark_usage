@@ -1,0 +1,12 @@
+{
+  "run_id": "gemma4_26b__t1_stat_01__rep11__control__ctx32k",
+  "timestamp": "2026-10-10 14:46:10-0400",
+  "model": "gemma4:26b",
+  "provider": "ollama",
+  "model_digest": "5571076f3d70050487b26b341705799e0ab29b808164f90d20d4cf84f699d251",
+  "ollama_version": "0.20.4",
+  "num_ctx": 32768,
+  "claude_cli_version": null,
+  "contract": "patch",
+  "harness_args": "--full --reps 13 --num-ctx 32768 --runs-dir results/runs_r1 --run-suffix ctx32k --order model --models gemma4:26b --tasks t1_diag_01,t1_kfold_01,t1_ml_01,t1_pipe_01,t1_reshape_01,t1_stat_01,t2_lib_01,t2_lib_02,t2_lib_03,t2_lib_04,t2_lib_05,t2_lib_06,t3_lib_01,t3_lib_02,t3_lib_03,t3_lib_04,t3_lib_05,t3_lib_06 --out results/results_local_ctx32k.csv"
+}

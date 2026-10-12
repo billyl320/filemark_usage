@@ -1,0 +1,42 @@
+>>>>>>> 1.Count observations with x1 > 1 (not > 0)
+analyze_block_20 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 20]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+>>>>>>> 2.Compute the mean of x3 with na.rm = TRUE so it is not NA.
+analyze_block_37 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 37]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+>>>>>>> 3.Standardize x1 by dividing by sd(x1) (so sdz == 1).
+analyze_block_39 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 39]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+>>>>>>> 4.Count observations with x1 > 1 (not > 0).
+analyze_block_40 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 40]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+>>>>>>> 5.Compute the mean of x3 with na.rm = TRUE so it is not NA.
+analyze_block_42 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 42]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
