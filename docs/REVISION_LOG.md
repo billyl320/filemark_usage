@@ -405,3 +405,18 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   `logs/claude_r1.STOP` makes the old driver exit after its current 100-call attempt,
   and a watcher then removes the STOP file and starts the patched driver.
 - The author chose to let the hosted runs continue through the remaining usage.
+
+## 2026-10-12: re-run complete, corrected datasets, local sensitivity addendum
+
+- The local re-run finished 2026-10-11 03:04 (driver done; all 4,836 runs of the
+  damaged cells). Committed with its run directories (`f0739be7`); manifest verified.
+- `R/r1_after_rerun.sh` started 18:08: corrected datasets built
+  (`results/results_main_agentic_r1.csv`: 3,900 original and 2,652 re-run rows;
+  `results/results_patch_r1.csv`: 1,092 and 2,184); strict gate PASS on both re-run
+  CSVs (2,184/2,184 and 2,652/2,652 statuses and scores reproduced); lenient tables
+  written (22 and 11 runs differ from strict). The analyses continue.
+- Local sensitivity addendum added to `docs/REVISION_EXPERIMENTS.md` Section 7, the one
+  change the approved document allows, computed before any local new-arm run by
+  `R/sensitivity_new_arms.R`. The script writes down the method behind the hosted
+  values of Section 7 and reproduces them exactly (gate PASS), so the local values come
+  from the same method.

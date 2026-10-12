@@ -1,0 +1,10 @@
+Minimum detectable effects of a new arm (3 replicates) against the 13-replicate reference, 18 tasks (T4-T6),
+alpha 0.05 two-sided, power 0.80; corrected data (results/results_main_agentic_r1.csv).
+  claude-opus        tokens  14.3% | correctness strict ceiling (no contrast possible) | lenient ceiling (no contrast possible)
+  claude-sonnet      tokens  28.8% | correctness strict 11.3 points | lenient ceiling (no contrast possible)
+  gemma3:27b         tokens   3.4% | correctness strict floor (no contrast possible) | lenient floor (no contrast possible)
+  gemma4:26b         tokens  11.5% | correctness strict 24.9 points | lenient 24.9 points
+  llama3.1:latest    tokens  77.8% | correctness strict 12.2 points | lenient 12.2 points
+  qwen2.5-coder:14b  tokens  32.7% | correctness strict 28.3 points | lenient 28.3 points
+  qwen3-coder:30b    tokens  69.5% | correctness strict 34.9 points | lenient 34.9 points
+GATE (hosted rows reproduce Section 7: 14.3%, 28.8%, 11.3 points): PASS

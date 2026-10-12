@@ -1,0 +1,8 @@
+"model","source","tokens_pct","correct_strict_pts","strict_note","correct_lenient_pts","lenient_note"
+"claude-opus","original",14.3,0,"ceiling",0,"ceiling"
+"claude-sonnet","original",28.8,11.3,"",0,"ceiling"
+"gemma3:27b","rerun_ctx32k",3.4,0,"floor",0,"floor"
+"gemma4:26b","rerun_ctx32k",11.5,24.9,"",24.9,""
+"llama3.1:latest","rerun_ctx32k",77.8,12.2,"",12.2,""
+"qwen2.5-coder:14b","original+rerun_ctx32k",32.7,28.3,"",28.3,""
+"qwen3-coder:30b","rerun_ctx32k",69.5,34.9,"",34.9,""

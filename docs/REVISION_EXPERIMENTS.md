@@ -198,6 +198,32 @@ The Claude rows are informational, since those contrasts are exploratory (scope 
 at the top). Effects smaller than these will usually go undetected and are reported as estimates
 with intervals, not as findings.
 
+### Local sensitivity addendum (2026-10-12, before any local new-arm run)
+
+Computed from the corrected references (`results/results_main_agentic_r1.csv`, the
+local T4-T6 cells from the ctx32k re-run) by `R/sensitivity_new_arms.R`, which writes
+down the method behind the hosted values above and must reproduce them exactly before
+reporting local values (gate passed: 14.3%, 28.8%, 11.3 points). Method: per model,
+the between-task variance of the arm effect is the variance of the task-level
+treatment-minus-control differences less their replicate noise (sigma_w^2 x 2/13); a
+new-arm difference adds replicate noise sigma_w^2 x (1/3 + 1/13); MDE = (t_.975 +
+t_.80, 17 df) x SD / sqrt(18). Output in `results/power/new_arm_mde.{csv,txt}`.
+
+| Model | Output tokens | Correctness, strict | Correctness, lenient |
+|---|---|---|---|
+| qwen2.5-coder:14b | 32.7% | 28.3 points | 28.3 points |
+| qwen3-coder:30b | 69.5% | 34.9 points | 34.9 points |
+| llama3.1:latest | 77.8% | 12.2 points | 12.2 points |
+| gemma3:27b | 3.4% | at floor (no contrast possible) | at floor |
+| gemma4:26b | 11.5% | 24.9 points | 24.9 points |
+
+Reading: the coder models' FileMark effect varies strongly across tasks (small at T4,
+very large at T5 and T6 in the corrected runs), so a 3-replicate arm can only show
+large shifts against their reference. gemma3 is correct in no T4-T6 run of either
+arm (it answers with whole scripts), so only its token contrasts are informative.
+Smaller effects are reported as estimates with intervals, not as findings, as stated
+above.
+
 ## 8. Limitations recorded in advance
 
 - Misplaced-anchor tests likely understate harm, because the comment texts name the
