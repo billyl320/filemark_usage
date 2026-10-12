@@ -1,0 +1,85 @@
+"scoring","model","tgroup","arm","category","runs"
+"lenient","claude-sonnet","T1-T3","control","runs_fail: requested changes wrong",1
+"lenient","claude-sonnet","T1-T3","treatment","runs_fail: requested changes wrong",5
+"lenient","gemma3:27b","T1-T3","control","runs_fail: requested changes wrong",8
+"lenient","gemma3:27b","T1-T3","treatment","runs_fail: requested changes wrong",12
+"lenient","gemma3:27b","T4-T6","control","edit blocks: full script instead",156
+"lenient","gemma3:27b","T4-T6","control","cut off at the token cap",78
+"lenient","gemma3:27b","T4-T6","treatment","edit blocks: full script instead",156
+"lenient","gemma3:27b","T4-T6","treatment","cut off at the token cap",78
+"lenient","gemma4:26b","T1-T3","control","runs_fail: script structure broken",3
+"lenient","gemma4:26b","T1-T3","control","runtime error",2
+"lenient","gemma4:26b","T1-T3","treatment","runtime error",2
+"lenient","gemma4:26b","T4-T6","control","empty answer, reasoning used the budget",178
+"lenient","gemma4:26b","T4-T6","control","edit blocks: malformed markers",21
+"lenient","gemma4:26b","T4-T6","control","cut off at the token cap",15
+"lenient","gemma4:26b","T4-T6","control","runs_fail: requested changes wrong",6
+"lenient","gemma4:26b","T4-T6","control","runtime error",1
+"lenient","gemma4:26b","T4-T6","treatment","empty answer, reasoning used the budget",68
+"lenient","gemma4:26b","T4-T6","treatment","edit blocks: malformed markers",41
+"lenient","gemma4:26b","T4-T6","treatment","runs_fail: requested changes wrong",9
+"lenient","gemma4:26b","T4-T6","treatment","cut off at the token cap",7
+"lenient","gemma4:26b","T4-T6","treatment","runtime error",2
+"lenient","gemma4:26b","T4-T6","treatment","edit blocks: none (other)",1
+"lenient","llama3.1:latest","T1-T3","control","runs_fail: requested changes wrong",32
+"lenient","llama3.1:latest","T1-T3","control","runtime error",21
+"lenient","llama3.1:latest","T1-T3","treatment","runs_fail: requested changes wrong",20
+"lenient","llama3.1:latest","T1-T3","treatment","runtime error",10
+"lenient","llama3.1:latest","T4-T6","control","edit blocks: malformed markers",206
+"lenient","llama3.1:latest","T4-T6","control","edit blocks: full script instead",25
+"lenient","llama3.1:latest","T4-T6","control","cut off at the token cap",2
+"lenient","llama3.1:latest","T4-T6","control","edit blocks: none (other)",1
+"lenient","llama3.1:latest","T4-T6","treatment","edit blocks: malformed markers",195
+"lenient","llama3.1:latest","T4-T6","treatment","runs_fail: requested changes wrong",9
+"lenient","llama3.1:latest","T4-T6","treatment","cut off at the token cap",5
+"lenient","llama3.1:latest","T4-T6","treatment","edit blocks: full script instead",5
+"lenient","qwen2.5-coder:14b","T1-T3","control","runs_fail: requested changes wrong",2
+"lenient","qwen2.5-coder:14b","T1-T3","treatment","runs_fail: requested changes wrong",1
+"lenient","qwen2.5-coder:14b","T4-T6","control","runs_fail: requested changes wrong",72
+"lenient","qwen2.5-coder:14b","T4-T6","control","edit blocks: SEARCH not found/unique",66
+"lenient","qwen2.5-coder:14b","T4-T6","control","edit blocks: malformed markers",19
+"lenient","qwen2.5-coder:14b","T4-T6","treatment","edit blocks: malformed markers",15
+"lenient","qwen3-coder:30b","T4-T6","control","runs_fail: requested changes wrong",121
+"strict","claude-sonnet","T1-T3","control","runs_fail: requested changes wrong",1
+"strict","claude-sonnet","T1-T3","treatment","runs_fail: requested changes wrong",5
+"strict","claude-sonnet","T4-T6","control","runs_fail: requested changes wrong",2
+"strict","claude-sonnet","T4-T6","treatment","runs_fail: requested changes wrong",19
+"strict","gemma3:27b","T1-T3","control","runs_fail: requested changes wrong",8
+"strict","gemma3:27b","T1-T3","treatment","runs_fail: requested changes wrong",12
+"strict","gemma3:27b","T4-T6","control","edit blocks: full script instead",156
+"strict","gemma3:27b","T4-T6","control","cut off at the token cap",78
+"strict","gemma3:27b","T4-T6","treatment","edit blocks: full script instead",156
+"strict","gemma3:27b","T4-T6","treatment","cut off at the token cap",78
+"strict","gemma4:26b","T1-T3","control","runs_fail: script structure broken",3
+"strict","gemma4:26b","T1-T3","control","runtime error",2
+"strict","gemma4:26b","T1-T3","treatment","runtime error",2
+"strict","gemma4:26b","T4-T6","control","empty answer, reasoning used the budget",178
+"strict","gemma4:26b","T4-T6","control","edit blocks: malformed markers",21
+"strict","gemma4:26b","T4-T6","control","cut off at the token cap",15
+"strict","gemma4:26b","T4-T6","control","runs_fail: requested changes wrong",6
+"strict","gemma4:26b","T4-T6","control","runtime error",1
+"strict","gemma4:26b","T4-T6","treatment","empty answer, reasoning used the budget",68
+"strict","gemma4:26b","T4-T6","treatment","edit blocks: malformed markers",41
+"strict","gemma4:26b","T4-T6","treatment","runs_fail: requested changes wrong",9
+"strict","gemma4:26b","T4-T6","treatment","cut off at the token cap",7
+"strict","gemma4:26b","T4-T6","treatment","runtime error",2
+"strict","gemma4:26b","T4-T6","treatment","edit blocks: none (other)",1
+"strict","llama3.1:latest","T1-T3","control","runs_fail: requested changes wrong",32
+"strict","llama3.1:latest","T1-T3","control","runtime error",21
+"strict","llama3.1:latest","T1-T3","treatment","runs_fail: requested changes wrong",20
+"strict","llama3.1:latest","T1-T3","treatment","runtime error",10
+"strict","llama3.1:latest","T4-T6","control","edit blocks: malformed markers",206
+"strict","llama3.1:latest","T4-T6","control","edit blocks: full script instead",25
+"strict","llama3.1:latest","T4-T6","control","cut off at the token cap",2
+"strict","llama3.1:latest","T4-T6","control","edit blocks: none (other)",1
+"strict","llama3.1:latest","T4-T6","treatment","edit blocks: malformed markers",195
+"strict","llama3.1:latest","T4-T6","treatment","runs_fail: requested changes wrong",9
+"strict","llama3.1:latest","T4-T6","treatment","cut off at the token cap",5
+"strict","llama3.1:latest","T4-T6","treatment","edit blocks: full script instead",5
+"strict","qwen2.5-coder:14b","T1-T3","control","runs_fail: requested changes wrong",2
+"strict","qwen2.5-coder:14b","T1-T3","treatment","runs_fail: requested changes wrong",1
+"strict","qwen2.5-coder:14b","T4-T6","control","runs_fail: requested changes wrong",72
+"strict","qwen2.5-coder:14b","T4-T6","control","edit blocks: SEARCH not found/unique",66
+"strict","qwen2.5-coder:14b","T4-T6","control","edit blocks: malformed markers",19
+"strict","qwen2.5-coder:14b","T4-T6","treatment","edit blocks: malformed markers",15
+"strict","qwen3-coder:30b","T4-T6","control","runs_fail: requested changes wrong",121

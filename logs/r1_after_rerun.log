@@ -1,0 +1,285 @@
+=== 2026-10-12 18:08:12 /usr/bin/Rscript R/build_r1_datasets.R ===
+main design: 6552 rows, 2652 in damaged cells, 2652 re-run so far, 0 missing
+function-patch wave: 3276 rows, 2184 in damaged cells, 2184 re-run so far, 0 missing
+wrote results/results_main_agentic_r1.csv ( 3900 2652 ) and results/results_patch_r1.csv ( 1092 2184 ) [original, rerun_ctx32k]
+=== 2026-10-12 18:08:12 /usr/bin/Rscript R/rescore.R --mode strict --csv results/results_local_editblock_ctx32k.csv --runs-dir results/runs_r1 --out results/rescore_strict_ctx32k_editblock.csv ===
+rescore strict: 2184 runs from results/results_local_editblock_ctx32k.csv (runs dir results/runs_r1, 8 cores)
+statuses: correct=665 error=1320 runs_fail=199 
+GATE: status reproduced 2184/2184, score reproduced 2184/2184; code identical 2184, candidate identical 869 (of 869 with a candidate)
+GATE: PASS
+=== 2026-10-12 18:09:33 /usr/bin/Rscript R/rescore.R --mode strict --csv results/results_local_ctx32k.csv --runs-dir results/runs_r1 --out results/rescore_strict_ctx32k_local.csv ===
+rescore strict: 2652 runs from results/results_local_ctx32k.csv (runs dir results/runs_r1, 8 cores)
+statuses: correct=1961 error=59 runs_fail=632 
+GATE: status reproduced 2652/2652, score reproduced 2652/2652; code identical 2652, candidate identical 2610 (of 2610 with a candidate)
+GATE: PASS
+=== 2026-10-12 18:11:24 /usr/bin/Rscript R/rescore.R --mode lenient --csv results/results_local_editblock_ctx32k.csv --runs-dir results/runs_r1 --out results/rescore_lenient_ctx32k_editblock.csv ===
+rescore lenient: 2184 runs from results/results_local_editblock_ctx32k.csv (runs dir results/runs_r1, 8 cores)
+statuses: correct=665 error=1320 runs_fail=199 
+lenient: 1 runs re-executed; status changed in 0
+=== 2026-10-12 18:12:31 /usr/bin/Rscript R/rescore.R --mode lenient --csv results/results_local_ctx32k.csv --runs-dir results/runs_r1 --out results/rescore_lenient_ctx32k_local.csv ===
+rescore lenient: 2652 runs from results/results_local_ctx32k.csv (runs dir results/runs_r1, 8 cores)
+statuses: correct=1971 error=52 runs_fail=629 
+lenient: 11 runs re-executed; status changed in 10
+=== 2026-10-12 18:13:30 /usr/bin/Rscript R/build_r1_datasets.R --lenient-tables ===
+wrote results/rescore_lenient_main_r1.csv (6552 rows, 22 differ from strict)
+wrote results/rescore_lenient_patch_r1.csv (3276 rows, 11 differ from strict)
+=== 2026-10-12 18:13:30 /usr/bin/Rscript R/analyze_clustered.R --csv results/results_main_agentic_r1.csv --tag r1_strict ===
+analyze_clustered: r1_strict (results/results_main_agentic_r1.csv), 6552 runs, 7 models, 36 tasks 
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+Warning messages:
+1: In vcov.merMod(object, use.hessian = use.hessian) :
+  variance-covariance matrix computed from finite-difference Hessian is
+not positive definite or contains NA values: falling back to var-cov estimated from RX
+2: In vcov.merMod(object, correlation = correlation, sigm = sig) :
+  variance-covariance matrix computed from finite-difference Hessian is
+not positive definite or contains NA values: falling back to var-cov estimated from RX
+
+Per model, task level (n = 36): tokens (ratio of means, 95% cluster-bootstrap CI), correctness 
+  claude-opus        tok  -22.5% [-25.7, -19.3] fewer/more 18/18 p_flip 0.0024 p_H 0.014 | cor 1.000->1.000 (+0.000) up/down 0/0 p_flip    NA p_H    NA 
+  claude-sonnet      tok  -57.5% [-61.3, -53.0] fewer/more 33/ 3 p_flip 1e-05 p_H 7e-05 | cor 0.994->0.949 (-0.045) up/down 1/10 p_flip 0.018 p_H 0.036 
+  gemma3:27b         tok   +1.7% [+0.1, +3.4] fewer/more  9/ 8 p_flip 0.81 p_H 0.81 | cor 0.483->0.474 (-0.009) up/down 0/1 p_flip   1 p_H   1 
+  gemma4:26b         tok  -12.9% [-15.8, -10.2] fewer/more 26/10 p_flip 0.011 p_H 0.053 | cor 0.517->0.723 (+0.206) up/down 15/1 p_flip 0.00011 p_H 0.00044 
+  llama3.1:latest    tok   +1.4% [-20.9, +29.9] fewer/more 15/21 p_flip 0.37 p_H 0.73 | cor 0.387->0.479 (+0.092) up/down 18/1 p_flip 4e-05 p_H 0.00024 
+  qwen2.5-coder:14b  tok  -10.0% [-15.9, -3.6] fewer/more 19/10 p_flip 0.094 p_H 0.28 | cor 0.660->0.966 (+0.306) up/down 17/1 p_flip 4e-05 p_H 0.00024 
+  qwen3-coder:30b    tok  -44.0% [-61.1, -14.9] fewer/more 17/ 6 p_flip 0.034 p_H 0.13 | cor 0.741->1.000 (+0.259) up/down 10/0 p_flip 0.0021 p_H 0.0062 
+
+Pooled over models (task level): correctness +0.116 (p_flip 1e-05, 36 tasks); T4-T6 +0.220 (p_flip 3.1e-05) 
+Arm x tier, split-plot on task means (pooled over models): ltok F(5,30) = 27.06 p = 2.8e-10 (rank p = 2.3e-10); correct F(5,30) = 14.22 p = 3.7e-07 (rank p = 3e-05); score F(5,30) = 11.64 p = 2.6e-06 (rank p = 0.00039) 
+Design effects (tokens): claude-opus 6.3, claude-sonnet 10.3, gemma3:27b 9.6, gemma4:26b 4.2, llama3.1:latest 4.7, qwen2.5-coder:14b 8.3, qwen3-coder:30b 8.3 
+=== 2026-10-12 18:14:07 /usr/bin/Rscript R/analyze_clustered.R --csv results/results_main_agentic_r1.csv --lenient results/rescore_lenient_main_r1.csv --tag r1_lenient ===
+analyze_clustered: r1_lenient (results/results_main_agentic_r1.csv), 6552 runs, 7 models, 36 tasks 
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+boundary (singular) fit: see help('isSingular')
+Warning messages:
+1: In vcov.merMod(object, use.hessian = use.hessian) :
+  variance-covariance matrix computed from finite-difference Hessian is
+not positive definite or contains NA values: falling back to var-cov estimated from RX
+2: In vcov.merMod(object, correlation = correlation, sigm = sig) :
+  variance-covariance matrix computed from finite-difference Hessian is
+not positive definite or contains NA values: falling back to var-cov estimated from RX
+
+Per model, task level (n = 36): tokens (ratio of means, 95% cluster-bootstrap CI), correctness 
+  claude-opus        tok  -22.5% [-25.7, -19.3] fewer/more 18/18 p_flip 0.0024 p_H 0.014 | cor 1.000->1.000 (+0.000) up/down 0/0 p_flip    NA p_H    NA 
+  claude-sonnet      tok  -57.5% [-61.3, -53.0] fewer/more 33/ 3 p_flip 1e-05 p_H 7e-05 | cor 0.998->0.989 (-0.009) up/down 0/1 p_flip   1 p_H   1 
+  gemma3:27b         tok   +1.7% [+0.1, +3.4] fewer/more  9/ 8 p_flip 0.81 p_H 0.81 | cor 0.483->0.474 (-0.009) up/down 0/1 p_flip   1 p_H   1 
+  gemma4:26b         tok  -12.9% [-15.8, -10.2] fewer/more 26/10 p_flip 0.011 p_H 0.053 | cor 0.517->0.723 (+0.206) up/down 15/1 p_flip 0.00011 p_H 0.00044 
+  llama3.1:latest    tok   +1.4% [-20.9, +29.9] fewer/more 15/21 p_flip 0.37 p_H 0.73 | cor 0.387->0.479 (+0.092) up/down 18/1 p_flip 4e-05 p_H 0.00024 
+  qwen2.5-coder:14b  tok  -10.0% [-15.9, -3.6] fewer/more 19/10 p_flip 0.094 p_H 0.28 | cor 0.660->0.966 (+0.306) up/down 17/1 p_flip 4e-05 p_H 0.00024 
+  qwen3-coder:30b    tok  -44.0% [-61.1, -14.9] fewer/more 17/ 6 p_flip 0.034 p_H 0.13 | cor 0.741->1.000 (+0.259) up/down 10/0 p_flip 0.0021 p_H 0.0062 
+
+Pooled over models (task level): correctness +0.121 (p_flip 1e-05, 36 tasks); T4-T6 +0.230 (p_flip 2.3e-05) 
+Arm x tier, split-plot on task means (pooled over models): ltok F(5,30) = 27.06 p = 2.8e-10 (rank p = 2.3e-10); correct F(5,30) = 17.21 p = 5e-08 (rank p = 1e-05); score F(5,30) = 14.18 p = 3.8e-07 (rank p = 7.3e-05) 
+Design effects (tokens): claude-opus 6.3, claude-sonnet 10.3, gemma3:27b 9.6, gemma4:26b 4.2, llama3.1:latest 4.7, qwen2.5-coder:14b 8.3, qwen3-coder:30b 8.3 
+=== 2026-10-12 18:14:44 /usr/bin/Rscript R/analyze_clustered.R --csv results/results_patch_r1.csv --tag r1_patch_strict ===
+analyze_clustered: r1_patch_strict (results/results_patch_r1.csv), 3276 runs, 7 models, 18 tasks 
+boundary (singular) fit: see help('isSingular')
+Warning messages:
+1: In vcov.merMod(object, use.hessian = use.hessian) :
+  variance-covariance matrix computed from finite-difference Hessian is
+not positive definite or contains NA values: falling back to var-cov estimated from RX
+2: In vcov.merMod(object, correlation = correlation, sigm = sig) :
+  variance-covariance matrix computed from finite-difference Hessian is
+not positive definite or contains NA values: falling back to var-cov estimated from RX
+
+Per model, task level (n = 18): tokens (ratio of means, 95% cluster-bootstrap CI), correctness 
+  claude-opus        tok  -39.3% [-43.2, -34.8] fewer/more 18/ 0 p_flip 7.6e-06 p_H 5.3e-05 | cor 1.000->1.000 (+0.000) up/down 0/0 p_flip    NA p_H    NA 
+  claude-sonnet      tok  -55.5% [-61.1, -49.4] fewer/more 18/ 0 p_flip 7.6e-06 p_H 5.3e-05 | cor 1.000->1.000 (+0.000) up/down 0/0 p_flip    NA p_H    NA 
+  gemma3:27b         tok  -65.5% [-79.0, -28.3] fewer/more  9/ 3 p_flip 0.014 p_H 0.041 | cor 0.368->1.000 (+0.632) up/down 13/0 p_flip 0.00024 p_H 0.00073 
+  gemma4:26b         tok  -22.2% [-29.8, -13.1] fewer/more 15/ 3 p_flip 0.00094 p_H 0.0038 | cor 0.838->0.953 (+0.115) up/down 11/1 p_flip 0.0059 p_H 0.0059 
+  llama3.1:latest    tok  -53.0% [-70.9, -14.5] fewer/more 18/ 0 p_flip 7.6e-06 p_H 5.3e-05 | cor 0.188->0.944 (+0.756) up/down 17/0 p_flip 1.5e-05 p_H 7.6e-05 
+  qwen2.5-coder:14b  tok  +14.7% [+3.2, +29.5] fewer/more  7/11 p_flip 0.024 p_H 0.047 | cor 0.252->0.991 (+0.739) up/down 17/0 p_flip 1.5e-05 p_H 7.6e-05 
+  qwen3-coder:30b    tok   -1.5% [-17.5, +15.7] fewer/more  8/ 9 p_flip 0.57 p_H 0.57 | cor 0.308->1.000 (+0.692) up/down 13/0 p_flip 0.00024 p_H 0.00073 
+
+Pooled over models (task level): correctness +0.419 (p_flip 1.5e-05, 18 tasks); T4-T6 +0.419 (p_flip 1.5e-05) 
+Arm x tier, split-plot on task means (pooled over models): ltok F(2,15) = 0.83 p = 0.46 (rank p = 0.18); correct F(2,15) = 0.18 p = 0.84 (rank p = 0.74); score F(2,15) = 0.28 p = 0.76 (rank p = 0.96) 
+Design effects (tokens): claude-opus 4.8, claude-sonnet 6.1, gemma3:27b 12.4, gemma4:26b 2.7, llama3.1:latest 7.4, qwen2.5-coder:14b 6.5, qwen3-coder:30b 10.6 
+=== 2026-10-12 18:15:06 /usr/bin/Rscript R/analyze_clustered.R --csv results/results_patch_r1.csv --lenient results/rescore_lenient_patch_r1.csv --tag r1_patch_lenient ===
+analyze_clustered: r1_patch_lenient (results/results_patch_r1.csv), 3276 runs, 7 models, 18 tasks 
+boundary (singular) fit: see help('isSingular')
+Warning messages:
+1: In vcov.merMod(object, use.hessian = use.hessian) :
+  variance-covariance matrix computed from finite-difference Hessian is
+not positive definite or contains NA values: falling back to var-cov estimated from RX
+2: In vcov.merMod(object, correlation = correlation, sigm = sig) :
+  variance-covariance matrix computed from finite-difference Hessian is
+not positive definite or contains NA values: falling back to var-cov estimated from RX
+
+Per model, task level (n = 18): tokens (ratio of means, 95% cluster-bootstrap CI), correctness 
+  claude-opus        tok  -39.3% [-43.2, -34.8] fewer/more 18/ 0 p_flip 7.6e-06 p_H 5.3e-05 | cor 1.000->1.000 (+0.000) up/down 0/0 p_flip    NA p_H    NA 
+  claude-sonnet      tok  -55.5% [-61.1, -49.4] fewer/more 18/ 0 p_flip 7.6e-06 p_H 5.3e-05 | cor 1.000->1.000 (+0.000) up/down 0/0 p_flip    NA p_H    NA 
+  gemma3:27b         tok  -65.5% [-79.0, -28.3] fewer/more  9/ 3 p_flip 0.014 p_H 0.041 | cor 0.368->1.000 (+0.632) up/down 13/0 p_flip 0.00024 p_H 0.00073 
+  gemma4:26b         tok  -22.2% [-29.8, -13.1] fewer/more 15/ 3 p_flip 0.00094 p_H 0.0038 | cor 0.859->0.974 (+0.115) up/down 10/1 p_flip 0.0059 p_H 0.0059 
+  llama3.1:latest    tok  -53.0% [-70.9, -14.5] fewer/more 18/ 0 p_flip 7.6e-06 p_H 5.3e-05 | cor 0.188->0.944 (+0.756) up/down 17/0 p_flip 1.5e-05 p_H 7.6e-05 
+  qwen2.5-coder:14b  tok  +14.7% [+3.2, +29.5] fewer/more  7/11 p_flip 0.024 p_H 0.047 | cor 0.252->0.991 (+0.739) up/down 17/0 p_flip 1.5e-05 p_H 7.6e-05 
+  qwen3-coder:30b    tok   -1.5% [-17.5, +15.7] fewer/more  8/ 9 p_flip 0.57 p_H 0.57 | cor 0.308->1.000 (+0.692) up/down 13/0 p_flip 0.00024 p_H 0.00073 
+
+Pooled over models (task level): correctness +0.419 (p_flip 1.5e-05, 18 tasks); T4-T6 +0.419 (p_flip 1.5e-05) 
+Arm x tier, split-plot on task means (pooled over models): ltok F(2,15) = 0.83 p = 0.46 (rank p = 0.18); correct F(2,15) = 0.21 p = 0.81 (rank p = 0.68); score F(2,15) = 0.33 p = 0.72 (rank p = 0.81) 
+Design effects (tokens): claude-opus 4.8, claude-sonnet 6.1, gemma3:27b 12.4, gemma4:26b 2.7, llama3.1:latest 7.4, qwen2.5-coder:14b 6.5, qwen3-coder:30b 10.6 
+=== 2026-10-12 18:15:28 /usr/bin/Rscript R/power_clustered.R --csv results/results_main_agentic_r1.csv --lenient results/rescore_lenient_main_r1.csv --tag r1_lenient ===
+Power analysis revisited (r1_lenient, results/results_main_agentic_r1.csv) 
+ 
+(A) The original calculation (R/power.R, results/power.txt, 2026-06-25), reproduced: 
+  score: power.t.test(delta = 0.119, sd = 0.309, one-sample) -> n = 54.9 pairs (reported 55) 
+  correctness: power.prop.test(p1 = 0.595, p2 = 0.786) -> n = 90.8 per arm (reported 92) 
+  Limits: the pilot had 42 pairs (one task per tier, one replicate, seven models), and its 
+  local large-tier prompts were truncated like the full runs; the correctness formula is the 
+  unpaired two-sample one; both treat pairs as independent; the script recommended 2 
+  replicates (1,008 runs), and the 13 replicates actually run were an explicit choice that 
+  no script derives. 
+ 
+(B, C) Replicate clustering and the task-level minimum detectable effect 
+  (alpha 0.05 two-sided, power 0.80; MDE = (t_.975 + t_.80) x SD(task-level difference) / sqrt(n tasks)): 
+  claude-opus        output tokens (log ratio)  ICC 0.44, design effect  6.3, effective pairs    74 of 468; MDE 14.8% tokens 
+  claude-opus        correctness                ICC 0.00, design effect  1.0, effective pairs   468 of 468; MDE 0.0 points 
+  claude-opus        score                      ICC 0.00, design effect  1.0, effective pairs   468 of 468; MDE 0.0 points 
+  claude-sonnet      output tokens (log ratio)  ICC 0.78, design effect 10.3, effective pairs    45 of 468; MDE 39.6% tokens 
+  claude-sonnet      correctness                ICC 0.14, design effect  2.7, effective pairs   175 of 468; MDE 2.5 points 
+  claude-sonnet      score                      ICC 0.14, design effect  2.7, effective pairs   175 of 468; MDE 0.4 points 
+  gemma3:27b         output tokens (log ratio)  ICC 0.72, design effect  9.6, effective pairs    49 of 468; MDE 4.3% tokens 
+  gemma3:27b         correctness                ICC 0.14, design effect  2.7, effective pairs   176 of 468; MDE 2.5 points 
+  gemma3:27b         score                      ICC 0.14, design effect  2.7, effective pairs   176 of 468; MDE 0.6 points 
+  gemma4:26b         output tokens (log ratio)  ICC 0.26, design effect  4.2, effective pairs   113 of 468; MDE 11.9% tokens 
+  gemma4:26b         correctness                ICC 0.36, design effect  5.4, effective pairs    87 of 468; MDE 14.2 points 
+  gemma4:26b         score                      ICC 0.39, design effect  5.6, effective pairs    83 of 468; MDE 14.7 points 
+  llama3.1:latest    output tokens (log ratio)  ICC 0.30, design effect  4.7, effective pairs   101 of 468; MDE 28.5% tokens 
+  llama3.1:latest    correctness                ICC 0.11, design effect  2.4, effective pairs   198 of 468; MDE 6.8 points 
+  llama3.1:latest    score                      ICC 0.15, design effect  2.8, effective pairs   168 of 468; MDE 6.3 points 
+  qwen2.5-coder:14b  output tokens (log ratio)  ICC 0.60, design effect  8.3, effective pairs    57 of 468; MDE 14.9% tokens 
+  qwen2.5-coder:14b  correctness                ICC 0.67, design effect  9.0, effective pairs    52 of 468; MDE 19.3 points 
+  qwen2.5-coder:14b  score                      ICC 0.74, design effect  9.8, effective pairs    48 of 468; MDE 16.3 points 
+  qwen3-coder:30b    output tokens (log ratio)  ICC 0.61, design effect  8.3, effective pairs    56 of 468; MDE 29.4% tokens 
+  qwen3-coder:30b    correctness                ICC 0.95, design effect 12.4, effective pairs    38 of 468; MDE 20.8 points 
+  qwen3-coder:30b    score                      ICC 0.84, design effect 11.1, effective pairs    42 of 468; MDE 7.1 points 
+ 
+  Reading: with 13 replicates the design effect is up to about 10, so 468 pairs per model 
+  carry the information of as few as about 45 independent ones; power for statements about 
+  tasks in general is set by the 36 tasks, and more tasks, not more replicates, would raise it. 
+=== 2026-10-12 18:15:28 /usr/bin/Rscript R/tokens_cost.R --csv results/results_main_agentic_r1.csv --lenient results/rescore_lenient_main_r1.csv --tag r1 ===
+tokens_cost r1: 6552 runs
+  claude-opus    T1-T3: task prompt +28.6% | total tokens as run  +2.0%, API +17.1% | cost as run  +5.1% (p 7.6e-06), API direct +10.8% (p 7.6e-06)
+  claude-sonnet  T1-T3: task prompt +28.6% | total tokens as run  +1.6%, API  +9.7% | cost as run  +1.8% (p 0.02), API direct  -0.6% (p 0.78)
+  claude-opus    T4-T6: task prompt  +4.4% | total tokens as run  -0.2%, API  -4.8% | cost as run  -4.9% (p 3.8e-05), API direct -19.1% (p 7.6e-06)
+  claude-sonnet  T4-T6: task prompt  +4.4% | total tokens as run  -2.9%, API -15.2% | cost as run -10.4% (p 7.6e-06), API direct -45.6% (p 7.6e-06)
+=== 2026-10-12 18:15:43 /usr/bin/Rscript R/failure_taxonomy.R --csv results/results_main_agentic_r1.csv --lenient results/rescore_lenient_main_r1.csv --tag r1_main ===
+failure taxonomy r1_main: 1698 failed runs (strict)
+                                         
+                                          T1-T3 T4-T6
+  cut off at the token cap                    0   185
+  edit blocks: full script instead            0   342
+  edit blocks: malformed markers              0   497
+  edit blocks: none (other)                   0     2
+  edit blocks: SEARCH not found/unique        0    66
+  empty answer, reasoning used the budget     0   246
+  runs_fail: requested changes wrong         81   238
+  runs_fail: script structure broken          3     0
+  runtime error                              35     3
+
+multi-fence share among failures (strict), by arm:
+  control treatment 
+    0.021     0.044 
+=== 2026-10-12 18:19:54 /usr/bin/Rscript R/failure_taxonomy.R --csv results/results_patch_r1.csv --lenient results/rescore_lenient_patch_r1.csv --tag r1_patch ===
+failure taxonomy r1_patch: 739 failed runs (strict)
+                                         
+                                          T4-T6
+  cut off at the token cap                   16
+  empty answer, reasoning used the budget    26
+  runs_fail: requested changes wrong        684
+  runtime error                              13
+
+multi-fence share among failures (strict), by arm:
+  control treatment 
+    0.008     0.231 
+=== 2026-10-12 18:21:16 /usr/bin/Rscript R/collateral.R --csv results/results_main_agentic_r1.csv --tag r1_strict ===
+collateral r1_strict: 3023 runs with a candidate (strict scoring)
+collateral r1_strict: 3023 of 3023 runs checked; 4 with an unflawed result changed (1 of them in treatment); 4 with an unflawed block edited
+      model       arm tier runs checked damaged edited harmless_edit
+ gemma4:26b   control   T3   76      76       3      3             0
+ gemma4:26b treatment   T3   76      76       1      1             1
+ data_changed pct_damaged
+            4        3.95
+           10        1.32
+=== 2026-10-12 18:22:12 /usr/bin/Rscript R/collateral.R --csv results/results_main_agentic_r1.csv --lenient results/rescore_lenient_main_r1.csv --tag r1_lenient ===
+collateral r1_lenient: 3023 runs with a candidate (lenient scoring)
+collateral r1_lenient: 3023 of 3023 runs checked; 4 with an unflawed result changed (1 of them in treatment); 4 with an unflawed block edited
+      model       arm tier runs checked damaged edited harmless_edit
+ gemma4:26b   control   T3   76      76       3      3             0
+ gemma4:26b treatment   T3   76      76       1      1             1
+ data_changed pct_damaged
+            4        3.95
+           10        1.32
+=== 2026-10-12 18:23:12 /usr/bin/Rscript R/collateral.R --csv results/results_patch_r1.csv --tag r1_patch_strict ===
+collateral r1_patch_strict: 3221 runs with a candidate (strict scoring)
+collateral r1_patch_strict: 3221 of 3221 runs checked; 18 with an unflawed result changed (0 of them in treatment); 24 with an unflawed block edited
+             model     arm tier runs checked damaged edited harmless_edit
+   llama3.1:latest control   T4   78      78       1      2             1
+   llama3.1:latest control   T5   78      78       6      6             0
+   llama3.1:latest control   T6   78      78       8     13             5
+ qwen2.5-coder:14b control   T5   78      78       2      2             0
+ qwen2.5-coder:14b control   T6   78      78       1      1             0
+ data_changed pct_damaged
+            0        1.28
+            0        7.69
+            0       10.26
+            0        2.56
+            0        1.28
+=== 2026-10-12 18:24:18 /usr/bin/Rscript R/collateral.R --csv results/results_patch_r1.csv --lenient results/rescore_lenient_patch_r1.csv --tag r1_patch_lenient ===
+collateral r1_patch_lenient: 3228 runs with a candidate (lenient scoring)
+collateral r1_patch_lenient: 3228 of 3228 runs checked; 18 with an unflawed result changed (0 of them in treatment); 24 with an unflawed block edited
+             model     arm tier runs checked damaged edited harmless_edit
+   llama3.1:latest control   T4   78      78       1      2             1
+   llama3.1:latest control   T5   78      78       6      6             0
+   llama3.1:latest control   T6   78      78       8     13             5
+ qwen2.5-coder:14b control   T5   78      78       2      2             0
+ qwen2.5-coder:14b control   T6   78      78       1      1             0
+ data_changed pct_damaged
+            0        1.28
+            0        7.69
+            0       10.26
+            0        2.56
+            0        1.28
+=== 2026-10-12 18:25:26 /usr/bin/Rscript R/accounting.R ===
+# Run accounting (generated by R/accounting.R)
+
+Generated 2026-10-12 18:25.
+
+## Original study (June 25 to July 7, 2026)
+
+| Set | Local | Hosted | Total |
+|---|---|---|---|
+| Main design, T1-T3 (full rewrite; shared with the function-patch design) | 2340 | 936 | 3276 |
+| Main design, T4-T6 (edit blocks) | 2340 | 936 | 3276 |
+| **Main design total** | | | **6552** |
+| Exploratory function-patch wave, T4-T6 | 2340 | 936 | 3276 |
+| **All runs (distinct run_ids = directories in results/runs)** | | | **9828** (9828 directories) |
+
+- Superseded `claude-sonnet-4-6` runs: 142, kept in `results/results_claude_sonnet46.csv` and `results/runs_sonnet46/`, not counted above. They were re-executed on `claude-sonnet-5` under the same run_ids, so the re-executions are inside the counts above: 71 in T1-T3 (main design, shared rows); 71 in T4-T6 (function-patch wave).
+- Every recorded call including the superseded ones: 9970.
+- One first-day timeout (`qwen2_5_coder_14b__t5_lib_06__rep02__treatment`, function-patch wave) is kept as recorded: an error scoring zero.
+- Hosted runs that used tools (more than one turn): 4 in the main design, 7 in the function-patch wave (transcripts not retained).
+
+## Revision R1 (from 2026-10-09)
+
+| Set | Planned | Recorded so far |
+|---|---|---|
+| Re-run of damaged local cells, main edit-block wave (`__editblock__ctx32k`) | 2,184 | 2184 |
+| Re-run of damaged local cells, gemma4 T1-T3 and function-patch wave (`__ctx32k`) | 2,652 | 2652 |
+| Context pilot (`__ctx32k_pilot`) | 12 | 12 |
+| Original-settings spot check (`__origspot`) | 10 | 10 |
+| New arms, local (`__r1`) | 2,610 | 165 |
+| New arms and drift check, hosted (`__r1`) | 1,116 | 461 |
+
+## Corrected analysis datasets
+
+| Dataset | Rows planned | Rows | Composition |
+|---|---|---|---|
+| Main design (`results/results_main_agentic_r1.csv`) | 6,552 | 6552 | 3900 original, 2652 re-run |
+| Function-patch wave (`results/results_patch_r1.csv`) | 3,276 | 3276 | 1092 original, 2184 re-run |
+
+- The truncated original rows of the re-run cells (2,652 in the main design, 2,184 in the function-patch wave) stay in the original CSVs and `results/runs/`; the corrected datasets use their `__ctx32k` re-runs instead, whole cells at a time.
+
+- Re-scoring without model calls: strict re-score of all 9,828 runs (gate passed); lenient re-score changed 21 main-design and 39 function-patch outcomes (artifacts in `results/runs_lenient/`).
+- Original files are never modified: `results/MANIFEST_pre_r1.sha256` fingerprints all 40,837 pre-revision files.
+=== 2026-10-12 18:25:26 done ===

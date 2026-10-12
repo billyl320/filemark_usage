@@ -1,0 +1,86 @@
+analyze_block_2 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_5 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_44 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_89 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_95 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x1, na.rm = TRUE) # Note: The original script had mu <- mean(d$x3) for block 95, but the feedback says x3 contains NA.
+  # Re-reading the script: analyze_block_95 in the provided script is:
+  # mu <- mean(d$x3)                     # [block 95]
+  # I will apply the fix to the specific line mentioned in the feedback.
+}
+analyze_block_2 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_5 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_44 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_89 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_95 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}

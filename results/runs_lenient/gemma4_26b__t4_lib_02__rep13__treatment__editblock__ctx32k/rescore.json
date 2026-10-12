@@ -1,0 +1,17 @@
+{
+  "run_id": "gemma4_26b__t4_lib_02__rep13__treatment__editblock__ctx32k",
+  "mode": "lenient",
+  "contract": "editblock",
+  "n_fences": 4,
+  "orig_run_status": "error",
+  "orig_score": 0,
+  "run_status": "error",
+  "reason": "execution error: arguments must have same length",
+  "n_pass": 0,
+  "n_total": 0,
+  "score": 0,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "partial: block 3: no match; block 4: no match; block 5: no match"
+}

@@ -1,0 +1,30 @@
+"scoring","model","tgroup","arm","category","runs"
+"lenient","gemma3:27b","T4-T6","control","runs_fail: requested changes wrong",138
+"lenient","gemma3:27b","T4-T6","control","cut off at the token cap",10
+"lenient","gemma4:26b","T4-T6","control","empty answer, reasoning used the budget",24
+"lenient","gemma4:26b","T4-T6","control","cut off at the token cap",5
+"lenient","gemma4:26b","T4-T6","control","runtime error",3
+"lenient","gemma4:26b","T4-T6","control","runs_fail: requested changes wrong",1
+"lenient","gemma4:26b","T4-T6","treatment","runtime error",3
+"lenient","gemma4:26b","T4-T6","treatment","empty answer, reasoning used the budget",2
+"lenient","gemma4:26b","T4-T6","treatment","cut off at the token cap",1
+"lenient","llama3.1:latest","T4-T6","control","runs_fail: requested changes wrong",190
+"lenient","llama3.1:latest","T4-T6","treatment","runs_fail: requested changes wrong",13
+"lenient","qwen2.5-coder:14b","T4-T6","control","runs_fail: requested changes wrong",175
+"lenient","qwen2.5-coder:14b","T4-T6","treatment","runs_fail: requested changes wrong",2
+"lenient","qwen3-coder:30b","T4-T6","control","runs_fail: requested changes wrong",162
+"strict","gemma3:27b","T4-T6","control","runs_fail: requested changes wrong",138
+"strict","gemma3:27b","T4-T6","control","cut off at the token cap",10
+"strict","gemma4:26b","T4-T6","control","empty answer, reasoning used the budget",24
+"strict","gemma4:26b","T4-T6","control","runtime error",7
+"strict","gemma4:26b","T4-T6","control","cut off at the token cap",5
+"strict","gemma4:26b","T4-T6","control","runs_fail: requested changes wrong",2
+"strict","gemma4:26b","T4-T6","treatment","runtime error",6
+"strict","gemma4:26b","T4-T6","treatment","empty answer, reasoning used the budget",2
+"strict","gemma4:26b","T4-T6","treatment","runs_fail: requested changes wrong",2
+"strict","gemma4:26b","T4-T6","treatment","cut off at the token cap",1
+"strict","llama3.1:latest","T4-T6","control","runs_fail: requested changes wrong",190
+"strict","llama3.1:latest","T4-T6","treatment","runs_fail: requested changes wrong",13
+"strict","qwen2.5-coder:14b","T4-T6","control","runs_fail: requested changes wrong",175
+"strict","qwen2.5-coder:14b","T4-T6","treatment","runs_fail: requested changes wrong",2
+"strict","qwen3-coder:30b","T4-T6","control","runs_fail: requested changes wrong",162

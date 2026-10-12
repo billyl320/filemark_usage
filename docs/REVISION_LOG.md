@@ -420,3 +420,17 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   `R/sensitivity_new_arms.R`. The script writes down the method behind the hosted
   values of Section 7 and reproduces them exactly (gate PASS), so the local values come
   from the same method.
+- Pipeline done 18:25 (`logs/r1_after_rerun.log`). Main design, corrected data, task
+  level (36 tasks, Holm across the 7 models). Tokens: Sonnet -57.5% (p_H 7e-5) and
+  Opus -22.5% (p_H 0.014), as before; no local token change survives Holm
+  (qwen3-coder -44.0%, p_H 0.13; gemma4 -12.9%, p_H 0.053). Correctness, identical
+  under strict and lenient scoring: qwen2.5-coder +30.6 points (17 tasks up, 1 down,
+  p_H 2.4e-4), qwen3-coder +25.9 (10/0, p_H 0.0062), gemma4 +20.6 (15/1, p_H 4.4e-4),
+  llama3.1 +9.2 (18/1, p_H 2.4e-4); gemma3 -0.9 (n.s.); Opus at ceiling. Sonnet strict
+  -4.5 points (p_H 0.036) but lenient -0.9 (p_H 1), so under the claim rule it is not
+  a finding (the strict loss is the first-fence extraction). Pooled correctness +11.6
+  (strict) and +12.1 points (lenient), T4-T6 +22.0 and +23.0, p_flip 1e-5. Arm x tier
+  split-plot: tokens F(5,30) = 27.1, correctness F(5,30) = 14.2 (strict) and 17.2
+  (lenient), all p < 1e-6, ranks agree. Collateral damage on corrected data: 4 of
+  3,023 main-design runs (3 control) and 18 of 3,221 function-patch runs (all control).
+- Local new arms started 18:2x after the addendum (`R/run_local_r1.sh`, 2,610 runs).
