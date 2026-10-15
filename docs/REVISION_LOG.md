@@ -454,3 +454,12 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   arm files, results, or docs. Two runs wrote only `/tmp/seed_check.R` (a scratch
   copy to test the script); every task file is unchanged (manifest and git verified).
   Handling as pre-stated: kept as recorded, with a sensitivity analysis excluding them.
+- `~/bin/local-llm` fixed (author approved, after the local experiments finished): it
+  now sends `num_ctx` (default 32768, `LOCAL_LLM_NUM_CTX` overrides) and warns when a
+  prompt fills the window. Backup of the old version in
+  `~/.local/share/local-llm-backups/`. Test: a 15 KB document read in full (4,754
+  prompt tokens; the old default capped at 4,096); verdict recorded.
+- `~/Documents/Projects/LOCAL_MODELS.md`: the "any input over ~500 lines" rule is
+  corrected with the corrected T4-T6 numbers (lenient, run level): with FileMark feedback
+  qwen2.5-coder 91-97% and qwen3-coder 100% correct (holistic 17-51%); gemma4 33-60%;
+  llama3.1 12-13%; gemma3 0% (whole scripts). Backup in the same folder.
