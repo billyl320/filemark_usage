@@ -41,8 +41,8 @@ plot(l$cor_ctrl, seq_along(ms), xlim = c(0, 1), ylim = c(0.6, length(ms) + 0.4),
      xlab = "Share of runs correct (lenient scoring)", ylab = "", cex.lab = 0.95, cex.axis = 0.9)
 grid_v(seq(0, 1, 0.2)); segments(l$cor_ctrl, seq_along(ms), l$cor_treat, seq_along(ms), lwd = 2, col = "grey60")
 points(l$cor_ctrl, seq_along(ms), pch = 1, cex = 1.4, col = "grey45", lwd = 1.5)
-points(l$cor_treat, seq_along(ms), pch = ifelse(l$cor_p_signflip_holm < 0.05 & s$cor_p_signflip_holm < 0.05, 19, 1),
-       cex = 1.4, col = "steelblue4", lwd = 1.5)
+points(l$cor_treat, seq_along(ms), cex = 1.4, col = "steelblue4", lwd = 1.5,
+       pch = ifelse(l$cor_p_signflip_holm < 0.05 & s$cor_p_signflip_holm < 0.05, 19, 1))
 mtext("(b) correctness", side = 3, line = 0.3, adj = 0, cex = 0.85)
 dev.off()
 
@@ -110,3 +110,18 @@ arm_fig("fig_r1_misplaced.png", c("treatment", "off5", "caller", "symptom", "fb_
         c("accurate anchor", "anchor 5 lines off", "anchor on caller", "anchor on return line", "no anchor (list)"),
         c(19, 4, 0, 2, 1), c("steelblue4", "firebrick", "firebrick", "firebrick", "grey45"), "T4-T6")
 cat("wrote", length(list.files(plotdir, pattern = "^fig_r1_")), "figures to", plotdir, "\n")
+
+# ---- 5. seed length by tier (padding appendix) ---------------------------------
+sl <- rd("results/stats_seed_lines.csv"); xs <- seq_len(nrow(sl))
+open_fig("fig_r1_seed_lines.png", 3.4, 2.5)
+layout(matrix(1:2, 2), heights = c(0.17, 0.83))
+key_strip(legend = c("total lines", "code lines"), pch = c(19, 1), col = c("steelblue4", "darkorange3"), pt.cex = 1.4, pt.lwd = 1.5)
+par(mar = c(3.2, 3.9, 0.4, 0.6), mgp = c(2.2, 0.6, 0), las = 1)
+plot(NA, xlim = c(0.6, nrow(sl) + 0.4), ylim = c(3, 1500), log = "y", xaxt = "n", xlab = "Size tier",
+     ylab = "Lines per seed", cex.lab = 0.95, cex.axis = 0.9)
+axis(1, at = xs, labels = sl$tier, cex.axis = 0.9)
+segments(xs - 0.12, sl$min, xs - 0.12, sl$max, lwd = 2, col = "steelblue4")
+points(xs - 0.12, sl$median, pch = 19, cex = 1.4, col = "steelblue4")
+segments(xs + 0.12, sl$code_min, xs + 0.12, sl$code_max, lwd = 2, col = "darkorange3")
+points(xs + 0.12, sl$code_median, pch = 1, cex = 1.4, col = "darkorange3", lwd = 1.5)
+dev.off()
