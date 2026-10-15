@@ -1,0 +1,12 @@
+{
+  "run_id": "claude_sonnet__t2_lib_01__rep01__control__editblock_force__r1",
+  "timestamp": "2026-10-14 00:49:12-0400",
+  "model": "claude-sonnet",
+  "provider": "claude",
+  "model_digest": null,
+  "ollama_version": null,
+  "num_ctx": null,
+  "claude_cli_version": "2.1.296 (Claude Code)",
+  "contract": "editblock_force",
+  "harness_args": "--full --order balanced --models claude-sonnet,claude-opus --runs-dir results/runs_r1 --run-suffix r1 --out results/results_claude_r1.csv --max-calls 100 --reps 3 --contract editblock_force --tasks t1_diag_01,t1_kfold_01,t1_ml_01,t1_pipe_01,t1_reshape_01,t1_stat_01,t2_lib_01,t2_lib_02,t2_lib_03,t2_lib_04,t2_lib_05,t2_lib_06,t3_lib_01,t3_lib_02,t3_lib_03,t3_lib_04,t3_lib_05,t3_lib_06 --arms control,treatment"
+}

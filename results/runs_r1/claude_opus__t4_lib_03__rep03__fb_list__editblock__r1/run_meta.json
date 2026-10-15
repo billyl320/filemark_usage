@@ -1,0 +1,12 @@
+{
+  "run_id": "claude_opus__t4_lib_03__rep03__fb_list__editblock__r1",
+  "timestamp": "2026-10-13 04:50:26-0400",
+  "model": "claude-opus",
+  "provider": "claude",
+  "model_digest": null,
+  "ollama_version": null,
+  "num_ctx": null,
+  "claude_cli_version": "2.1.296 (Claude Code)",
+  "contract": "editblock",
+  "harness_args": "--full --order balanced --models claude-sonnet,claude-opus --runs-dir results/runs_r1 --run-suffix r1 --out results/results_claude_r1.csv --max-calls 100 --reps 3 --contract editblock --tasks t4_lib_01,t4_lib_02,t4_lib_03,t4_lib_04,t4_lib_05,t4_lib_06,t5_lib_01,t5_lib_02,t5_lib_03,t5_lib_04,t5_lib_05,t5_lib_06,t6_lib_01,t6_lib_02,t6_lib_03,t6_lib_04,t6_lib_05,t6_lib_06 --arms fb_list,ci_export,fb_lines,fb_quote,off5,caller,symptom"
+}

@@ -1,0 +1,8 @@
+# Summaries and EDA for airquality
+d <- airquality
+col_mean <- mean(d$Ozone, na.rm = TRUE)
+print(col_mean)
+col_sd <- sd(d$Ozone, na.rm = TRUE)
+# TODO: add a visualization
+hist(d$Ozone, main = "Histogram of Ozone", xlab = "Ozone")
+dev.off()

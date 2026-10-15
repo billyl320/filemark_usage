@@ -1,0 +1,12 @@
+{
+  "run_id": "gemma3_27b__t3_lib_05__rep03__treatment__editblock_force__r1",
+  "timestamp": "2026-10-13 19:43:05-0400",
+  "model": "gemma3:27b",
+  "provider": "ollama",
+  "model_digest": "a418f5838eaf7fe2cfe0a3046c8384b68ba43a4435542c942f9db00a5f342203",
+  "ollama_version": "0.20.4",
+  "num_ctx": 32768,
+  "claude_cli_version": null,
+  "contract": "editblock_force",
+  "harness_args": "--full --reps 3 --num-ctx 32768 --runs-dir results/runs_r1 --run-suffix r1 --order model --models qwen2.5-coder:14b,qwen3-coder:30b,llama3.1:latest,gemma3:27b,gemma4:26b --out results/results_local_r1.csv --contract editblock_force --tasks t1_diag_01,t1_kfold_01,t1_ml_01,t1_pipe_01,t1_reshape_01,t1_stat_01,t2_lib_01,t2_lib_02,t2_lib_03,t2_lib_04,t2_lib_05,t2_lib_06,t3_lib_01,t3_lib_02,t3_lib_03,t3_lib_04,t3_lib_05,t3_lib_06 --arms control,treatment"
+}

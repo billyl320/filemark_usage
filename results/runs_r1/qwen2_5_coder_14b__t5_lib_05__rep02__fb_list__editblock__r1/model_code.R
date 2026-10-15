@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+  z <- (d$x1 - mean(d$x1)) / var(d$x1) # [block 25]
+=======
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 25]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+  mu <- mean(d$x3)                     # [block 48]
+=======
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 48]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+  z <- (d$x1 - mean(d$x1)) / var(d$x1) # [block 50]
+=======
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 50]
+>>>>>>> REPLACE

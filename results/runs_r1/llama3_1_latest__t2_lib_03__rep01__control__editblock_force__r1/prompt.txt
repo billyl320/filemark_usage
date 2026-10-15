@@ -1,0 +1,59 @@
+You are an expert R programmer. You are given an R script that is flawed or incomplete, followed by requested changes.
+
+Requirements:
+- use base R only: no library() or require() calls, and no external packages (no ggplot2, dplyr, tidyverse, data.table, caret, etc.)
+- preserve the variable and function names referenced in the requests
+- This script is large. Return your changes ONLY as one or more edit blocks, nothing else. Each block has exactly this form:
+<<<<<<< SEARCH
+(exact lines copied verbatim from the current script)
+=======
+(the replacement lines)
+>>>>>>> REPLACE
+The SEARCH text must match the current script exactly (including whitespace) and must be unique in the file. Use one block per change. Do not include any other text.
+
+Respond with ONLY the R code in a single ```r code block, and nothing else.
+
+--- Current script (seed.R) ---
+# Analysis library: marketing funnel
+# Base R only. make_data() builds the dataset; analyze_block_* compute results;
+# the driver at the bottom runs every block and stores its result in res_<i>.
+
+make_data <- function(n = 150) {
+  x1 <- rnorm(n)
+  x2 <- runif(n, -1, 1)
+  x3 <- rnorm(n, 5, 2)
+  x3[seq(1, n, by = 10)] <- NA            # inject missingness
+  x4 <- as.numeric(rpois(n, 3))
+  g  <- factor(sample(c('a','b','c'), n, replace = TRUE))
+  y  <- 1.5 * x1 - 0.8 * x2 + 0.3 * x4 + rnorm(n)
+  data.frame(y, x1, x2, x3, x4, g)
+}
+
+analyze_block_1 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, median)       # [block 1]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_2 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / var(d$x1) # [block 2]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+
+# ---- driver ----
+set.seed(42)
+d <- make_data()
+res_1 <- analyze_block_1(d)
+res_2 <- analyze_block_2(d)
+
+--- Requested changes ---
+Please make the following changes to the script:
+
+1. Compute group means of y by g (mean, not median).
+2. Standardize x1 by dividing by sd(x1) (so sdz == 1).
+

@@ -1,0 +1,15 @@
+```r
+<<<<<<<< SEARCH
+analyze_block_29 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 0)                 # [block 29]
+  prop <- cnt / nrow(d)
+=======
+analyze_block_29 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 29]
+  prop <- cnt / nrow(d)
+>>>>>> REPLACE
+<<<<<<<< SEARCH
+analyze_block_41 <- function(d) {
+  # average of x3, which contains missing values

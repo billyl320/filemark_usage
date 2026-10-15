@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+# add diagnostics below
+=======
+# add diagnostics below
+n <- nrow(d)
+rse <- summary(model)$sigma
+cooks_d <- cooks.distance(model)
+infl_idx <- which.max(cooks_d)
+n_influential <- sum(cooks_d > 4 / n)
+shapiro_p <- shapiro.test(residuals(model))$p.value
+
+png("plot.png")
+plot(fitted(model), residuals(model),
+     xlab = "Fitted values", ylab = "Residuals",
+     main = "Residuals vs Fitted")
+abline(h = 0, lty = 2)
+dev.off()
+>>>>>>> REPLACE

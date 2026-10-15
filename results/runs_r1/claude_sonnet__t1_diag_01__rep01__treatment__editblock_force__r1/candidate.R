@@ -1,0 +1,21 @@
+# Regression diagnostics for mtcars
+d <- mtcars
+model <- lm(mpg ~ wt + hp, data = d)
+print(summary(model))
+
+rse <- summary(model)$sigma
+
+cooks_d <- cooks.distance(model)
+infl_idx <- unname(which.max(cooks_d))
+
+n <- nrow(d)
+n_influential <- sum(cooks_d > 4 / n)
+
+shapiro_p <- shapiro.test(residuals(model))$p.value
+
+png('plot.png')
+plot(fitted(model), residuals(model),
+     xlab = "Fitted values", ylab = "Residuals",
+     main = "Residuals vs Fitted")
+abline(h = 0, lty = 2)
+dev.off()

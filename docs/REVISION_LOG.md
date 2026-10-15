@@ -434,3 +434,23 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   (lenient), all p < 1e-6, ranks agree. Collateral damage on corrected data: 4 of
   3,023 main-design runs (3 control) and 18 of 3,221 function-patch runs (all control).
 - Local new arms started 18:2x after the addendum (`R/run_local_r1.sh`, 2,610 runs).
+
+## 2026-10-14: both new-arm waves complete; integrity audits
+
+- Local new arms (`R/run_local_r1.sh`): 2,610 of 2,610 runs, done 2026-10-13 22:33.
+  Audit: unique run_ids; no call failures or missing tokens; every run has its
+  `run_meta.json` with `num_ctx` 32768; no prompt read at 4,096 tokens (largest
+  11,973), so no truncation; every cell complete (54 runs per arm and model for E-A,
+  E-B, and E-C on T1-T3; 18 for E-C on T4).
+- Hosted wave (`R/run_claude_r1.sh`): 1,116 of 1,116 calls, done 2026-10-14 11:12,
+  after waiting out the weekly limit. Audit: unique run_ids; no call failures, missing
+  or zero tokens, `is_error` responses, or usage-limit text; every run resolved to its
+  pinned model; every cell complete. Statuses: Opus 558 correct; Sonnet 482 correct,
+  71 runs_fail, 5 error (strict).
+- Tool use: 26 of 1,116 hosted runs (2.3%; July 0.4%), 24 of them Sonnet, concentrated
+  in the misplaced-anchor and line-number arms (off5 12, symptom 8, fb_lines 3, plus
+  fb_list 1, control 1, and one Opus symptom run). All 26 transcripts were checked
+  (`results/tool_use_r1.csv`): none touched `changes.json`, `validate.R`, feedback or
+  arm files, results, or docs. Two runs wrote only `/tmp/seed_check.R` (a scratch
+  copy to test the script); every task file is unchanged (manifest and git verified).
+  Handling as pre-stated: kept as recorded, with a sensitivity analysis excluding them.

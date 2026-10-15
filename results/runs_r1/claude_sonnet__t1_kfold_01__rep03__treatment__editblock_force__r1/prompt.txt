@@ -1,0 +1,63 @@
+You are an expert R programmer. You are given an R script that is flawed or incomplete, followed by requested changes.
+
+Requirements:
+- use base R only: no library() or require() calls, and no external packages (no ggplot2, dplyr, tidyverse, data.table, caret, etc.)
+- preserve the variable and function names referenced in the requests
+- This script is large. Return your changes ONLY as one or more edit blocks, nothing else. Each block has exactly this form:
+<<<<<<< SEARCH
+(exact lines copied verbatim from the current script)
+=======
+(the replacement lines)
+>>>>>>> REPLACE
+The SEARCH text must match the current script exactly (including whitespace) and must be unique in the file. Use one block per change. Do not include any other text.
+
+Respond with ONLY the R code in a single ```r code block, and nothing else.
+
+--- Current script (seed.R) ---
+# Cross-validated error for mtcars
+d <- mtcars
+# build a model of mpg ~ wt + hp and evaluate it by 5-fold CV
+# (base R only; do not use any CV package)
+
+--- Requested changes ---
+# Feedback: seed.R
+File: `/home/billy/Documents/Projects/research/filemark_usage/tasks/t1_kfold_01/seed.R`
+Exported: deterministic (generated)
+
+---
+
+## Comment 1 (lines 3–4)
+
+**Selected text:**
+```
+# build a model of mpg ~ wt + hp and evaluate it by 5-fold CV
+# (base R only; do not use any CV package)
+```
+
+**Feedback:** Implement 5-fold cross-validation by hand (base R only) for lm(mpg ~ wt + hp). Use set.seed(1) before assigning folds. Store the number of folds in 'k' (= 5).
+
+---
+
+## Comment 2 (line 4)
+
+**Selected text:**
+```
+# (base R only; do not use any CV package)
+```
+
+**Feedback:** Store the per-fold test RMSEs in a numeric vector named 'fold_rmse' of length 5.
+
+---
+
+## Comment 3 (line 4)
+
+**Selected text:**
+```
+# (base R only; do not use any CV package)
+```
+
+**Feedback:** Store the overall cross-validated RMSE (the mean of the per-fold RMSEs) in 'cv_rmse'.
+
+---
+
+

@@ -1,0 +1,775 @@
+```r
+# Analysis library: clinical trial summary
+# Base R only. make_data() builds the dataset; analyze_block_* compute results;
+# the driver at the bottom runs every block and stores its result in res_<i>.
+make_data <- function(n = 150) {
+  x1 <- rnorm(n)
+  x2 <- runif(n, -1, 1)
+  x3 <- rnorm(n, 5, 2)
+  x3[seq(1, n, by = 10)] <- NA            # inject missingness
+  x4 <- as.numeric(rpois(n, 3))
+  g  <- factor(sample(c('a','b','c'), n, replace = TRUE))
+  y  <- 1.5 * x1 - 0.8 * x2 + 0.3 * x4 + rnorm(n)
+  data.frame(y, x1, x2, x3, x4, g)
+}
+
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+# (analysis library continues)
+analyze_block_1 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 1]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_2 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 2]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_3 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 3]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_4 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 4]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_5 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 5]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_6 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 6]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_7 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 7]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_8 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 8]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_9 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 9]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_10 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 10]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_11 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 11]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_12 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 12]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_13 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 13]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_14 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 14]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_15 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 15]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_16 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 16]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_17 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 17]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_18 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 18]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_19 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 19]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_20 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1, data = d)            # [block 20]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_21 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 21]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_22 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 22]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_23 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 23]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_24 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 24]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_25 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 25]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_26 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 26]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_27 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 27]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_28 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 28]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_29 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 29]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_30 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 30]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_31 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 31]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_32 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 32]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_33 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 33]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_34 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 34]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_35 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 35]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_36 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 36]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_37 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 37]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_38 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 38]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_39 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 39]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_40 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 40]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_41 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 41]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_42 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 42]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_43 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 43]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_44 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 44]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_45 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 45]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_46 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 46]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_47 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)       # [block 47]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_48 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 48]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_49 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 49]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_50 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 50]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_51 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 51]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_52 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 52]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_53 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 53]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_54 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 54]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_55 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 55]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_56 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 56]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_57 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 57]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_58 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 58]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_59 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 59]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_60 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 60]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_61 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 61]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_62 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 62]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_63 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 63]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_64 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 64]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_65 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 65]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_66 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 66]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_67 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 67]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_68 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 68]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_69 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block 69]
+  prop <- cnt / nrow(d)
+  list(cnt = cnt, prop = prop)
+}
+
+analyze_block_70 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1 + x2, data = d)       # [block 70]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_71 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3, na.rm = TRUE)       # [block 71]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+analyze_block_72 <- function(d) {
+  # group-wise summary of y by factor g
+  gm <- tapply(d$y, d$g, mean)         # [block 72]
+  counts <- table(d$g)
+  list(gm = gm, counts = counts)
+}
+
+analyze_block_73 <- function(d) {
+  # standardize x1 to unit standard deviation
+  z <- (d$x1 - mean(d$x1)) / sd(d$x1)  # [block 73]
+  sdz <- sd(z)
+  mnz <- mean(z)
+  list(sdz = sdz, mnz = mnz)
+}
+
+analyze_block_74 <- function(d) {
+  # how many observations have x1 greater than 1
+  cnt <- sum(d$x1 > 1)                 # [block

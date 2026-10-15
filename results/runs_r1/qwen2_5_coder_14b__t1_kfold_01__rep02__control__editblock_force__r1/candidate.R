@@ -1,0 +1,20 @@
+# Cross-validated error for mtcars
+d <- mtcars
+set.seed(1)
+k <- 5
+n <- nrow(d)
+fold_indices <- sample(rep(1:k, length.out = n))
+fold_rmse <- numeric(k)
+
+for (i in 1:k) {
+  train_data <- d[fold_indices != i, ]
+  test_data <- d[fold_indices == i, ]
+  
+  model <- lm(mpg ~ wt + hp, data = train_data)
+  predictions <- predict(model, newdata = test_data)
+  rmse <- sqrt(mean((test_data$mpg - predictions)^2))
+  fold_rmse[i] <- rmse
+}
+
+cv_rmse <- mean(fold_rmse)
+# (base R only; do not use any CV package)
