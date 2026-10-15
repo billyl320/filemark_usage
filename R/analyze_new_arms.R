@@ -81,6 +81,7 @@ holm <- function(p) { out <- rep(NA_real_, length(p)); ok <- !is.na(p); out[ok] 
 
 cells <- function(dd) aggregate(cbind(ltok, cor_s, cor_l, out_tokens) ~ model + task_id + tier + cond, dd, mean)
 cl_all <- cells(d); cl_notool <- cells(d[!d$tool, ])
+write.csv(cl_all, file.path(OUT, "cells.csv"), row.names = FALSE)   # task-level cell means (figures)
 
 # contrast a - b for one model over the tasks both conditions cover
 contrast <- function(cl, m, a, b, exp, label) {

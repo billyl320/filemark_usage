@@ -1,4 +1,4 @@
-New-arm analysis (2026-10-14 20:09): 6552 reference and 3654 new runs; boot 10000
+New-arm analysis (2026-10-14 20:15): 6552 reference and 3654 new runs; boot 10000
 
 E-A A1 format at fixed wording (treatment@editblock minus fb_list@editblock), confirmatory, Holm across the experiment's local contrasts:
   qwen2.5-coder:14b  tok   -9.8% [-22.7, +3.8]  8/10 p 0.21 pH   1 | cor strict 0.407->0.936 (+0.528) 15/3 p 0.00016 pH 0.0011 | lenient +0.528 p 0.00016 pH 0.0011
