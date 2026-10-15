@@ -1,0 +1,17 @@
+{
+  "run_id": "claude_sonnet__t4_lib_01__rep01__off5__editblock__r1",
+  "mode": "lenient",
+  "contract": "editblock",
+  "n_fences": 4,
+  "orig_run_status": "runs_fail",
+  "orig_score": 0,
+  "run_status": "runs_fail",
+  "reason": "block 3 (analyze_block_3) incorrect; block 7 (analyze_block_7) incorrect; block 15 (analyze_block_15) incorrect; block 16 (analyze_block_16) incorrect",
+  "n_pass": 0,
+  "n_total": 4,
+  "score": 0,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "partial: block 2: no match"
+}

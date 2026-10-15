@@ -1,0 +1,17 @@
+{
+  "run_id": "claude_sonnet__t4_lib_03__rep02__off5__editblock__r1",
+  "mode": "lenient",
+  "contract": "editblock",
+  "n_fences": 4,
+  "orig_run_status": "error",
+  "orig_score": 0,
+  "run_status": "error",
+  "reason": "execution error: /home/billy/Documents/Projects/research/filemark/filemark_usage/results/runs_lenient/claude_sonnet__t4_lib_03__rep02__off5__e:59:1: unexpected '==' 58:   gm <- tapply(d$y, d$g, mean)         # [block 6] 59: ==     ^",
+  "n_pass": 0,
+  "n_total": 0,
+  "score": 0,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "partial: block 2: no match"
+}

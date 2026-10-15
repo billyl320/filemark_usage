@@ -1,0 +1,17 @@
+{
+  "run_id": "claude_sonnet__t4_lib_05__rep03__off5__editblock__r1",
+  "mode": "lenient",
+  "contract": "editblock",
+  "n_fences": 8,
+  "orig_run_status": "runs_fail",
+  "orig_score": 0,
+  "run_status": "error",
+  "reason": "execution error: object 'z' not found",
+  "n_pass": 0,
+  "n_total": 0,
+  "score": 0,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "ok"
+}

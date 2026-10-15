@@ -1,0 +1,17 @@
+{
+  "run_id": "llama3_1_latest__t3_lib_01__rep01__treatment__editblock_force__r1",
+  "mode": "lenient",
+  "contract": "editblock",
+  "n_fences": 6,
+  "orig_run_status": "error",
+  "orig_score": 0,
+  "run_status": "runs_fail",
+  "reason": "block 3 (analyze_block_3) incorrect",
+  "n_pass": 2,
+  "n_total": 3,
+  "score": 0.6667,
+  "constraint_ok": true,
+  "constraint_reason": "base R only",
+  "patch_ok": true,
+  "patch_reason": "ok"
+}

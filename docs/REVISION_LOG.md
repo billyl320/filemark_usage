@@ -463,3 +463,45 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   corrected with the corrected T4-T6 numbers (lenient, run level): with FileMark feedback
   qwen2.5-coder 91-97% and qwen3-coder 100% correct (holistic 17-51%); gemma4 33-60%;
   llama3.1 12-13%; gemma3 0% (whole scripts). Backup in the same folder.
+
+## 2026-10-14: pre-registered analysis of the new arms
+
+- Strict gate PASS on both new waves (2,610/2,610 local, 1,116/1,116 hosted); lenient
+  re-score changed 3 local and 45 hosted outcomes (multi-fence answers).
+- `R/analyze_new_arms.R` implements Section 6 as written: task-level contrasts, exact
+  sign-flip (18 tasks), Wilcoxon check, cluster bootstrap. Holm family, by the stricter
+  reading of "within each experiment and outcome across those five models": all of an
+  experiment's named contrasts for the five local models together (E-A 10 tests,
+  E-B 15); the per-contrast family is reported as a check
+  (`results/new_arms/contrasts.csv`). Hosted rows are exploratory (nominal p) and
+  exclude the drift-check runs; a tool-use-excluded version is included.
+- E-A (local, confirmatory). A1 format at fixed wording (treatment vs fb_list):
+  correctness up for qwen2.5-coder +52.8 points (pH 0.0011), gemma4 +34.4 (pH 0.0081),
+  llama3.1 +8.5 (pH 0.02), same under lenient; qwen3-coder +24.1 (pH 0.19); gemma3 at
+  floor; tokens gemma4 -17.2% (pH 7.6e-5), others n.s. A2 wording at fixed format
+  (fb_list vs control): no local contrast survives Holm (qwen3-coder correctness +27.6,
+  p 0.031, pH 0.12). So the format (anchor, quoted span, layout), not the wording,
+  carries the local correctness effect. Hosted (exploratory): A1 tokens Opus -26.7%,
+  Sonnet -70.5%; A2 tokens Opus -10.1% (p 0.037), Sonnet -12.0% (n.s.).
+- E-B (local, confirmatory), against accurate anchors. The pre-registered expectation
+  ("small effects, because the comment text names the exact code") is NOT borne out.
+  off5: correctness qwen2.5-coder 0.936 to 0.000, qwen3-coder 1.000 to 0.315, gemma4
+  0.455 to 0.000, llama3.1 0.085 to 0.000 (all pH <= 0.02, both scorings); tokens up
+  for qwen2.5-coder (+204%), llama3.1 (+228%), gemma4 (+27%). caller: qwen2.5-coder
+  -54.7 points and gemma4 -34.4 (pH <= 0.0095); qwen3-coder unaffected (the driver line
+  names the right function). symptom: qwen2.5-coder -71.4, gemma4 -38.1, qwen3-coder
+  -31.5 (pH 0.047), llama3.1 -8.5 (pH 0.02). Mechanism checked on the off5 prompts and
+  responses: the rendering is as designed (anchor and quoted line point to a
+  neighbouring function's code), and the models trust the quoted span and edit there
+  (wrong results, no matching block, or broken function structure). Hosted
+  (exploratory): off5 tokens Opus +374% and Sonnet +298%, Sonnet correctness 0.919 to
+  0.296 (lenient -0.593), Opus stays correct; caller and symptom raise Claude tokens
+  (+58% to +151%) with little correctness change.
+- Collateral damage (descriptive): only the off5 arm damages unflawed blocks (local 19
+  of 80 checked runs, 16 of them qwen2.5-coder; Sonnet 25 of 49; Opus 0 of 54); no
+  damaging run passed its validator. Full-rewrite T4 runs: 11 of 175 local.
+- E-C (confirmatory local): arm x tier under the edit-block contract across T1-T6:
+  correctness differs by tier for qwen2.5-coder (pH 5.5e-5) and qwen3-coder (pH 0.0016),
+  both scorings; tokens only for llama3.1 (pH 0.0018). Hosted (exploratory): the token
+  effect grows with tier under one contract (Opus F 6.8, p 2.3e-4; Sonnet F 42.0,
+  p 1.2e-12), so for Claude the size effect is not a contract artifact (R1.3).
