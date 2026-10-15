@@ -10,7 +10,7 @@ setwd(normalizePath("."))
 rd <- function(f) read.csv(f, stringsAsFactors = FALSE)
 out <- character(0)
 blk <- function(id, title, src, df) {
-  df[] <- lapply(df, function(v) if (is.numeric(v)) signif(v, 3) else v)
+  df[] <- lapply(df, function(v) if (is.numeric(v)) signif(v, 5) else v)
   out <<- c(out, sprintf("### [%s] %s", id, title), sprintf("# source: %s", src),
             capture.output(print(df, row.names = FALSE)), "")
 }
@@ -32,7 +32,7 @@ blk("B3", "Main design: correctness per model, lenient scoring", "results/cluste
                p = l$cor_p_signflip, p_holm = l$cor_p_signflip_holm))
 ps <- mc("results/clustered/r1_strict_pooled.csv"); pl <- mc("results/clustered/r1_lenient_pooled.csv")
 blk("B4", "Main design: pooled correctness over models (task level)", "results/clustered/r1_{strict,lenient}_pooled.csv",
-    rbind(cbind(scoring = "strict", ps), cbind(scoring = "lenient", pl)))
+    transform(rbind(cbind(scoring = "strict", ps), cbind(scoring = "lenient", pl)), cor_diff = pct(cor_diff), score_diff = pct(score_diff)))
 blk("B5", "Main design: per-tier token change and correctness difference (descriptive, lenient)",
     "results/clustered/r1_lenient_tiers.csv", transform(mc("results/clustered/r1_lenient_tiers.csv"),
       tok_change = pct(tok_change), cor_diff = pct(cor_diff)))
@@ -90,7 +90,12 @@ blk("B18", "Collateral damage in the new arms by model and arm (only arms with d
 ft <- mc("results/failure_taxonomy/r1_main_summary.csv")
 blk("B19", "Failure taxonomy, main design, corrected data (runs per category)", "results/failure_taxonomy/r1_main_summary.csv",
     ft[ft$runs > 0, ])
-blk("B20", "Hosted drift check (pre-registered rule)", "results/drift_check.csv", mc("results/drift_check.csv"))
+blk("B20", "Hosted drift check (pre-registered rule), changes in percent", "results/drift_check.csv",
+    transform(mc("results/drift_check.csv"), median_change = pct(median_change), range_lo = pct(range_lo), range_hi = pct(range_hi), half_mde = pct(half_mde)))
+tu <- mc("results/tool_use_r1.csv")
+blk("B28", "Hosted tool use: July main wave and revision new arms (runs with more than one turn)", "results/run_accounting.md, results/tool_use_r1.csv",
+    data.frame(set = c("July (main design and function-patch wave)", "revision new arms and drift check"), runs = c(2808, 1116),
+               tool_use_runs = c(11, nrow(tu)), pct = c(pct(11 / 2808), pct(nrow(tu) / 1116))))
 cs <- mc("results/case_sonnet.csv")
 blk("B21", "Claude Sonnet discordant pairs (main design)", "results/case_sonnet.csv",
     as.data.frame(table(mechanism = cs$mechanism, failing_arm = cs$failing_arm)))

@@ -505,3 +505,12 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   both scorings; tokens only for llama3.1 (pH 0.0018). Hosted (exploratory): the token
   effect grows with tier under one contract (Opus F 6.8, p 2.3e-4; Sonnet F 42.0,
   p 1.2e-12), so for Claude the size effect is not a contract artifact (R1.3).
+
+## 2026-10-14: claim-ledger check; one rounding correction
+
+- `results/paper_numbers_r1.txt` (`R/paper_numbers_r1.R`, 28 blocks) is the claim ledger
+  for the revised manuscript; `filemark_tosem/tools/check_ledger.py` checks every decimal
+  number on a line marked `% block Bn` against those blocks (half-unit rounding
+  tolerance). All 132 checked numbers match after one correction: the E-C split-plot F
+  for Claude Sonnet is 41.948, so it is reported as 41.9; the entries above (2026-10-14,
+  "Sonnet F 42.0") rounded a two-decimal display (41.95) a second time.
