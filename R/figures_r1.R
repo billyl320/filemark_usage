@@ -114,7 +114,7 @@ effect_fig <- function(file, effs, ref_label, msg) {
       text(0, length(ms) + 0.45, "no difference", pos = if (par("usr")[2] > 0.4 * diff(par("usr")[1:2])) 4 else 2, cex = 0.8, col = "grey30")
       for (k in seq_along(effs)) for (j in seq_along(ms)) { v <- vals[[k]][[j]]$cor
         segments(v[2], y0[j] + off[k], v[3], y0[j] + off[k], col = effs[[k]]$col, lwd = 1.5)
-        points(v[1], y0[j] + off[k], pch = effs[[k]]$pch, col = effs[[k]]$col, cex = 1.3, lwd = 1.5) }
+        points(v[1], y0[j] + off[k], pch = effs[[k]]$pch, col = effs[[k]]$col, cex = 1.3, lwd = 1.5) }   # cleveland: four effects per model row; cex 1.3 keeps them apart
       ylab_models(ms); dir_x("right")
       mtext("(a) local models, confirmatory", side = 3, line = 0.3, adj = 0, cex = 0.85)
     } else {
@@ -129,7 +129,7 @@ effect_fig <- function(file, effs, ref_label, msg) {
       text(0, length(ms) + 0.45, "no difference", pos = if (par("usr")[2] > 0.4 * diff(par("usr")[1:2])) 4 else 2, cex = 0.8, col = "grey30")
       for (k in seq_along(effs)) for (j in seq_along(ms)) { v <- lr(vals[[k]][[j]]$tok)
         segments(v[2], y0[j] + off[k], v[3], y0[j] + off[k], col = effs[[k]]$col, lwd = 1.5)
-        points(v[1], y0[j] + off[k], pch = effs[[k]]$pch, col = effs[[k]]$col, cex = 1.3, lwd = 1.5) }
+        points(v[1], y0[j] + off[k], pch = effs[[k]]$pch, col = effs[[k]]$col, cex = 1.3, lwd = 1.5) }   # cleveland: four effects per model row; cex 1.3 keeps them apart
       ylab_models(ms); dir_x("left")
       mtext("(b) Claude, exploratory", side = 3, line = 0.3, adj = 0, cex = 0.85)
     }
@@ -154,7 +154,7 @@ effect_fig("fig_r1_misplaced.png", ref_label = "accurate anchor", effs = list(
 
 # ---- 5. seed length by tier (padding appendix): boxplots, one panel per tier --------
 sl <- rd("results/stats_seed_lines.csv")
-open_fig("fig_r1_seed_lines.png", 5.4, 3.2)
+open_fig("fig_r1_seed_lines.png", 5.4, 3.2)   # cleveland: descriptive (seed length), no better or worse direction
 layout(matrix(c(1, 1, 1, 2:7), 3, byrow = TRUE), heights = c(0.12, 0.44, 0.44))
 key_strip(legend = c("all lines", "code lines (padding removed)"), fill = c("steelblue", "darkorange"), border = "grey20")
 for (i in seq_len(nrow(sl))) {

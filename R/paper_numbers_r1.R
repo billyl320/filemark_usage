@@ -17,26 +17,27 @@ blk <- function(id, title, src, df) {
 pct <- function(x) round(100 * x, 1)
 mc <- function(f) { x <- rd(f); x }
 
-# ---- main design, corrected data ------------------------------------------------
+# ---- main experiment, corrected data ------------------------------------------------
 s <- mc("results/clustered/r1_strict_models.csv"); l <- mc("results/clustered/r1_lenient_models.csv")
-blk("B1", "Main design: output tokens per model, task level (36 tasks), identical under both scorings",
+blk("B1", "Main experiment: output tokens per model, task level (36 tasks), identical under both scorings",
     "results/clustered/r1_lenient_models.csv",
     data.frame(model = l$model, tok_change_pct = pct(l$tok_change), ci_lo = pct(l$tok_ci_lo), ci_hi = pct(l$tok_ci_hi),
                tasks_fewer = l$tok_tasks_fewer, tasks_more = l$tok_tasks_more, p = l$tok_p_signflip, p_holm = l$tok_p_signflip_holm))
-blk("B2", "Main design: correctness per model, strict scoring", "results/clustered/r1_strict_models.csv",
+blk("B2", "Main experiment: correctness per model, strict scoring", "results/clustered/r1_strict_models.csv",
     data.frame(model = s$model, control = s$cor_ctrl, treatment = s$cor_treat, diff_pts = pct(s$cor_diff),
+               ci_lo = pct(s$cor_ci_lo), ci_hi = pct(s$cor_ci_hi),
                up = s$cor_tasks_up, down = s$cor_tasks_down, p = s$cor_p_signflip, p_holm = s$cor_p_signflip_holm))
-blk("B3", "Main design: correctness per model, lenient scoring", "results/clustered/r1_lenient_models.csv",
+blk("B3", "Main experiment: correctness per model, lenient scoring", "results/clustered/r1_lenient_models.csv",
     data.frame(model = l$model, control = l$cor_ctrl, treatment = l$cor_treat, diff_pts = pct(l$cor_diff),
                ci_lo = pct(l$cor_ci_lo), ci_hi = pct(l$cor_ci_hi), up = l$cor_tasks_up, down = l$cor_tasks_down,
                p = l$cor_p_signflip, p_holm = l$cor_p_signflip_holm))
 ps <- mc("results/clustered/r1_strict_pooled.csv"); pl <- mc("results/clustered/r1_lenient_pooled.csv")
-blk("B4", "Main design: pooled correctness over models (task level)", "results/clustered/r1_{strict,lenient}_pooled.csv",
+blk("B4", "Main experiment: pooled correctness over models (task level)", "results/clustered/r1_{strict,lenient}_pooled.csv",
     transform(rbind(cbind(scoring = "strict", ps), cbind(scoring = "lenient", pl)), cor_diff = pct(cor_diff), score_diff = pct(score_diff)))
-blk("B5", "Main design: per-tier token change and correctness difference (descriptive, lenient)",
+blk("B5", "Main experiment: per-tier token change and correctness difference (descriptive, lenient)",
     "results/clustered/r1_lenient_tiers.csv", transform(mc("results/clustered/r1_lenient_tiers.csv"),
       tok_change = pct(tok_change), cor_diff = pct(cor_diff)))
-blk("B6", "Main design: arm x tier, split-plot ANOVA on task means", "results/clustered/r1_{strict,lenient}_interaction.csv",
+blk("B6", "Main experiment: arm x tier, split-plot ANOVA on task means", "results/clustered/r1_{strict,lenient}_interaction.csv",
     rbind(cbind(scoring = "strict", mc("results/clustered/r1_strict_interaction.csv")),
           cbind(scoring = "lenient", mc("results/clustered/r1_lenient_interaction.csv"))))
 blk("B7", "Clustering: ICC and design effects (13 replicates)", "results/clustered/r1_lenient_icc.csv",
@@ -58,7 +59,8 @@ blk("B9", "Per-call means by model, arm, tier group (hosted cost in USD at backe
 na <- mc("results/new_arms/contrasts.csv")
 sel <- function(x) data.frame(contrast = x$contrast, model = x$model, tok_pct = pct(x$tok_change), tok_lo = pct(x$tok_ci_lo),
   tok_hi = pct(x$tok_ci_hi), tok_p = x$tok_p, tok_pH = x$tok_p_holm, cor_s_b = x$cor_s_b, cor_s_a = x$cor_s_a,
-  cor_s_pts = pct(x$cor_s_diff), cor_s_pH = x$cor_s_p_holm, cor_l_pts = pct(x$cor_l_diff), cor_l_p = x$cor_l_p, cor_l_pH = x$cor_l_p_holm)
+  cor_s_pts = pct(x$cor_s_diff), cor_s_lo = pct(x$cor_s_ci_lo), cor_s_hi = pct(x$cor_s_ci_hi), cor_s_pH = x$cor_s_p_holm,
+  cor_l_pts = pct(x$cor_l_diff), cor_l_lo = pct(x$cor_l_ci_lo), cor_l_hi = pct(x$cor_l_ci_hi), cor_l_p = x$cor_l_p, cor_l_pH = x$cor_l_p_holm)
 blk("B10", "E-A decomposition, confirmatory (local; Holm across the experiment)", "results/new_arms/contrasts.csv",
     sel(na[na$scope == "confirmatory" & na$experiment == "E-A", ]))
 blk("B11", "E-B misplaced anchors, confirmatory (local; Holm across the experiment)", "results/new_arms/contrasts.csv",
@@ -88,19 +90,19 @@ cn$arm2 <- sub("^.*__rep[0-9]+__([a-z0-9_]+)__.*$", "\\1", cn$run_id); cn <- cn[
 blk("B18", "Collateral damage in the new arms by model and arm (only arms with damage)", "results/collateral/r1_newarms_*_runs.csv",
     { a <- aggregate(cbind(runs = 1, damaged = unflawed_changed > 0) ~ model + arm2, cn, sum); a[a$damaged > 0, ] })
 ft <- mc("results/failure_taxonomy/r1_main_summary.csv")
-blk("B19", "Failure taxonomy, main design, corrected data (runs per category)", "results/failure_taxonomy/r1_main_summary.csv",
+blk("B19", "Failure taxonomy, main experiment, corrected data (runs per category)", "results/failure_taxonomy/r1_main_summary.csv",
     ft[ft$runs > 0, ])
 blk("B20", "Hosted drift check (pre-registered rule), changes in percent", "results/drift_check.csv",
     transform(mc("results/drift_check.csv"), median_change = pct(median_change), range_lo = pct(range_lo), range_hi = pct(range_hi), half_mde = pct(half_mde)))
 tu <- mc("results/tool_use_r1.csv")
 blk("B28", "Hosted tool use: July main wave and revision new arms (runs with more than one turn)", "results/run_accounting.md, results/tool_use_r1.csv",
-    data.frame(set = c("July (main design and function-patch wave)", "revision new arms and drift check"), runs = c(2808, 1116),
+    data.frame(set = c("July (main experiment and function-patch wave)", "revision new arms and drift check"), runs = c(2808, 1116),
                tool_use_runs = c(11, nrow(tu)), pct = c(pct(11 / 2808), pct(nrow(tu) / 1116))))
 cs <- mc("results/case_sonnet.csv")
-blk("B21", "Claude Sonnet discordant pairs (main design)", "results/case_sonnet.csv",
+blk("B21", "Claude Sonnet discordant pairs (main experiment)", "results/case_sonnet.csv",
     as.data.frame(table(mechanism = cs$mechanism, failing_arm = cs$failing_arm)))
 pw <- mc("results/power/r1_lenient_power.csv")
-blk("B22", "Task-level minimum detectable effects, main design", "results/power/r1_lenient_power.csv",
+blk("B22", "Task-level minimum detectable effects, main experiment", "results/power/r1_lenient_power.csv",
     pw[, c("model", "tasks", "n_tasks", "outcome", "icc", "deff", "mde_natural")])
 blk("B23", "New-arm minimum detectable effects (Section 7 and addendum)", "results/power/new_arm_mde.csv", mc("results/power/new_arm_mde.csv"))
 
@@ -112,15 +114,64 @@ blk("B24", "Original (truncated) vs corrected local results, lenient (Appendix o
     transform(m, tok_change.orig = pct(tok_change.orig), tok_change.r1 = pct(tok_change.r1), cor_diff.orig = pct(cor_diff.orig), cor_diff.r1 = pct(cor_diff.r1)))
 pp <- mc("results/clustered/r1_patch_lenient_models.csv")
 blk("B25", "Function-patch wave (T4-T6, 18 tasks), corrected data, lenient", "results/clustered/r1_patch_lenient_models.csv",
-    data.frame(model = pp$model, tok_pct = pct(pp$tok_change), tok_pH = pp$tok_p_signflip_holm, control = pp$cor_ctrl,
-               treatment = pp$cor_treat, cor_pts = pct(pp$cor_diff), up = pp$cor_tasks_up, down = pp$cor_tasks_down, cor_pH = pp$cor_p_signflip_holm))
+    data.frame(model = pp$model, tok_pct = pct(pp$tok_change), tok_lo = pct(pp$tok_ci_lo), tok_hi = pct(pp$tok_ci_hi),
+               tok_pH = pp$tok_p_signflip_holm, control = pp$cor_ctrl, treatment = pp$cor_treat, cor_pts = pct(pp$cor_diff),
+               cor_lo = pct(pp$cor_ci_lo), cor_hi = pct(pp$cor_ci_hi), up = pp$cor_tasks_up, down = pp$cor_tasks_down,
+               cor_pH = pp$cor_p_signflip_holm))
 
 gr <- mc("results/clustered/r1_lenient_groups.csv")
-blk("B26", "Main design: output tokens and correctness by tier group (T1-T3, T4-T6), task level", "results/clustered/r1_lenient_groups.csv",
+blk("B26", "Main experiment: output tokens and correctness by tier group (T1-T3, T4-T6), task level", "results/clustered/r1_lenient_groups.csv",
     data.frame(model = gr$model, group = gr$set, n_tasks = gr$n_tasks, tok_pct = pct(gr$tok_change), tok_lo = pct(gr$tok_ci_lo), tok_hi = pct(gr$tok_ci_hi),
                tok_p = gr$tok_p_signflip, cor_ctrl = gr$cor_ctrl, cor_treat = gr$cor_treat, cor_pts = pct(gr$cor_diff), cor_p = gr$cor_p_signflip))
 blk("B27", "Hosted latency per call (s) and cost per call (USD), by arm and tier group", "results/tokens_cost/r1_summary.csv",
     ts[grepl("claude", ts$model), c("model", "arm", "tgroup", "out_tokens", "time_sec", "cost_cli", "cost_api")])
+
+# ---- author's review round 1 (2026-10-22) ----------------------------------------
+he <- mc("results/hierarchical/estimates.csv"); he <- he[he$kind == "lmm", ]
+blk("B29", "Hierarchical robustness check (added, not pre-registered): penalized mixed models, tokens as % change in the geometric mean, correctness as points (linear probability model)",
+    "results/hierarchical/estimates.csv",
+    data.frame(family = he$family, contrast = he$contrast, model = he$model, outcome = he$outcome,
+               effect = pct(he$effect),
+               ci_lo = pct(he$ci_lo), ci_hi = pct(he$ci_hi), p = he$p, p_holm = he$p_holm, singular = he$singular,
+               note = substr(he$note, 1, 28)))
+ag <- mc("results/hierarchical/agreement.csv"); lg <- mc("results/hierarchical/estimates.csv")
+lg <- lg[lg$kind == "logit" & !grepl("^no variation", lg$note), ]
+tst <- ag[ag$task_level_decision != "not testable" | ag$hierarchical_decision != "not testable", ]
+blk("B30", "Hierarchical vs task-level Holm decisions: summary, then every disagreement", "results/hierarchical/{agreement,estimates}.csv",
+    data.frame(item = c("reported fits", "singular", "with convergence warnings", "failed", "logistic diagnostic: estimable fits",
+                        "logistic diagnostic: failed", "logistic diagnostic: with warnings", "logistic diagnostic: SE > 10",
+                        "testable comparisons", "decisions agree", "directions agree", "directions comparable",
+                        "main experiment: testable", "main experiment: decisions agree",
+                        "decomposition (E-A): testable", "decomposition (E-A): decisions agree",
+                        "misplaced anchors (E-B): testable", "misplaced anchors (E-B): decisions agree"),
+               n = c(nrow(he), sum(he$singular %in% TRUE), sum(grepl("^warning", he$note)), sum(he$note == "fit failed"),
+                     nrow(lg), sum(lg$note == "fit failed"), sum(grepl("^warning", lg$note)), sum(lg$se > 10, na.rm = TRUE),
+                     nrow(tst), sum(tst$decisions_agree), sum(tst$same_direction %in% TRUE), sum(!is.na(tst$same_direction)),
+                     sum(tst$family == "main"), sum(tst$decisions_agree & tst$family == "main"),
+                     sum(tst$family == "E-A"), sum(tst$decisions_agree & tst$family == "E-A"),
+                     sum(tst$family == "E-B"), sum(tst$decisions_agree & tst$family == "E-B"))))
+dis <- tst[!tst$decisions_agree | !(tst$same_direction %in% TRUE), ]
+blk("B31", "Hierarchical vs task-level: every disagreement in decision or direction (Holm p; effects in % for tokens, points for correctness)",
+    "results/hierarchical/agreement.csv",
+    data.frame(family = dis$family, contrast = dis$contrast, model = dis$model, outcome = dis$outcome,
+               task_level_effect = pct(dis$task_level_effect), task_level_pH = dis$task_level_p_holm,
+               hierarchical_effect = pct(dis$hierarchical_effect), hierarchical_pH = dis$hierarchical_p_holm,
+               decision_agrees = dis$decisions_agree, direction_agrees = dis$same_direction))
+fr <- ft[ft$scoring == "lenient" & ft$tgroup == "T4-T6" & !grepl("claude", ft$model), ]
+fr$row <- c("cut off at the token cap" = "cut off at the output limit", "edit blocks: full script instead" = "whole script instead of edit blocks",
+            "edit blocks: malformed markers" = "malformed edit markers", "edit blocks: none (other)" = "other",
+            "edit blocks: SEARCH not found/unique" = "SEARCH text matches no line", "empty answer, reasoning used the budget" = "reasoning used the whole budget",
+            "runs_fail: requested changes wrong" = "ran, requested changes wrong", "runtime error" = "other")[fr$category]
+blk("B32", "Failed local runs on T4-T6 (main experiment, lenient): per table row, runs by arm and the model with the most runs (share of the row, both arms)",
+    "results/failure_taxonomy/r1_main_summary.csv",
+    do.call(rbind, lapply(split(fr, fr$row), function(x) { bm <- tapply(x$runs, x$model, sum); top <- names(which.max(bm))
+      data.frame(row = x$row[1], control = sum(x$runs[x$arm == "control"]), treatment = sum(x$runs[x$arm == "treatment"]),
+                 top_model = top, top_runs = max(bm), top_share_pct = pct(max(bm) / sum(x$runs))) })))
+dm <- mc("results/truncation_damage_by_tier.csv")
+blk("B33", "Original local runs damaged by the 4,096-token window, by model and tier (prompt cut, or answer cut with the whole prompt read)",
+    "results/truncation_damage_by_tier.csv",
+    rbind(dm, data.frame(model = "all", tier = "all", runs = sum(dm$runs), input_cut = sum(dm$input_cut),
+                         answer_cut = sum(dm$answer_cut), damaged = sum(dm$damaged))))
 
 hdr <- c("# paper_numbers_r1.txt: claim ledger for tosem_main_r1.tex (generated by R/paper_numbers_r1.R;",
          "# do not edit by hand). Percentages are % change or percentage points as labelled.", "")

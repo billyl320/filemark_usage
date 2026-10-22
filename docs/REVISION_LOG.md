@@ -561,3 +561,15 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   pairs; the decomposition and misplaced-anchor figures are now effect plots with 95% CIs
   and a labelled zero line (the no-anchor list is a second reference in the
   misplaced-anchor figure); the seed-length figure is a boxplot per tier.
+- Claim ledger (`R/paper_numbers_r1.R`, `results/paper_numbers_r1.txt`, 33 blocks): new
+  blocks B29 (hierarchical estimates), B30 (agreement summary, per experiment), B31 (every
+  disagreement in decision or direction), B32 (failure table: model with the most runs and
+  its share, replacing the manuscript's "Mainly"), B33 (damage map by tier); B2, B10, B11,
+  B15, B16, and B25 gain 95% intervals; block titles say "main experiment".
+  `filemark_tosem/tools/check_ledger.py` now also checks every decimal number in a table
+  followed by a block marker: 595 of 595 match.
+- Citation audit addendum (`paper/citation_audit.md`): ten references for the Statistical
+  Methods appendix verified against Crossref; Card et al. 1980 re-verified (operator times
+  confirmed against Kieras's KLM guide); Aider's description verified.
+- `docs/ADDONS_R1_DRAFT.md`: A1, A2, and A4 not run, future work (author decision
+  2026-10-22).

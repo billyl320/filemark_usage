@@ -1,6 +1,14 @@
 # Revision R1 add-ons: minimal designs for the October 21 checkpoint
 
-Status: DRAFT. Nothing here has run. Author decisions of 2026-10-09: A1 is an optional
+Status (2026-10-22): NOT RUN, future work. Author decision of 2026-10-22 at the
+October 21 checkpoint: A1 (SWE-bench subset) is future work, because the remaining weeks go
+to the author's review and editing rounds, and it would be revisited only if time
+unexpectedly allows, which the author does not expect. A2 and A4 are not run either
+and are named as future work in the paper (Threats, external validity; Conclusion). The
+response letter answers R1.4, R2.3, and R3.2 with explicit future-work statements. The
+designs below are kept for a later study.
+
+Earlier status: DRAFT. Nothing here has run. Author decisions of 2026-10-09: A1 is an optional
 task, run only if time allows after the core work progresses, with its caveats stated
 (including that the Claude models may have been trained on these public repositories
 and fixes). A3 is declined. A2 and A4 stay open for the October 21 checkpoint. The author deferred all four add-ons on 2026-10-08 ("none for now,

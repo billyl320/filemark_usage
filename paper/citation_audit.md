@@ -101,3 +101,68 @@ each VERIFIED on this date against an authoritative record.
   https://aider.chat/docs/more/edit-formats.html (fetched 2026-10-09): the "diff" edit format
   "asks the LLM to specify file edits as a series of search/replace blocks", with
   `<<<<<<< SEARCH` / `=======` / `>>>>>>> REPLACE` markers. Cited for the edit-block contract.
+
+**Addendum 2026-10-22 (author's review round 1, Statistical Methods appendix):** ten
+references added to `main_r1.bib`, each VERIFIED on this date against its Crossref record
+(`api.crossref.org/works/<DOI>`), with the gaps in Crossref filled from the publisher or a
+library catalogue as noted.
+- `matthews_serial_1990`: J. N. Matthews, D. G. Altman, M. J. Campbell, P. Royston, *Analysis
+  of Serial Measurements in Medical Research*, BMJ 300(6719):230--235, 1990 (Crossref, DOI
+  10.1136/bmj.300.6719.230). Cited for the two-stage summary-measures analysis.
+- `good_permutation_2005`: Phillip I. Good, *Permutation, Parametric and Bootstrap Tests of
+  Hypotheses*, 3rd ed., Springer Series in Statistics, Springer, New York, 2005 (Crossref
+  title, series, year, ISBN 038720279X, DOI 10.1007/b138696; Crossref lists no author, so
+  the author and edition come from library catalogue records and the publisher listing).
+  Cited for the sign-flip permutation test.
+- `field_bootstrapping_2007`: C. A. Field and A. H. Welsh, *Bootstrapping Clustered Data*,
+  Journal of the Royal Statistical Society Series B 69(3):369--390, 2007 (Crossref, DOI
+  10.1111/j.1467-9868.2007.00593.x). Cited for the cluster bootstrap.
+- `bates_lme4_2015`: Douglas Bates, Martin Maechler, Ben Bolker, Steve Walker, *Fitting
+  Linear Mixed-Effects Models Using lme4*, Journal of Statistical Software 67(1):1--48, 2015
+  (Crossref, DOI 10.18637/jss.v067.i01; pages from the JSS record and the package's
+  citation file). Cited for the mixed-model fitting.
+- `chung_nondegenerate_2013`: Yeojin Chung, Sophia Rabe-Hesketh, Vincent Dorie, Andrew
+  Gelman, Jingchen Liu, *A Nondegenerate Penalized Likelihood Estimator for Variance
+  Parameters in Multilevel Models*, Psychometrika 78(4):685--709, 2013 (Crossref, DOI
+  10.1007/s11336-013-9328-2). Cited for blme's penalized (non-singular) fits; blme 1.0.8's
+  `blmer` default `cov.prior = wishart` checked with `args(blme::blmer)`.
+- `gelman_weakly_2008`: Andrew Gelman, Aleks Jakulin, Maria Grazia Pittau, Yu-Sung Su, *A
+  Weakly Informative Default Prior Distribution for Logistic and Other Regression Models*,
+  The Annals of Applied Statistics 2(4):1360--1383, 2008 (Crossref, DOI 10.1214/08-AOAS191).
+  Cited for the normal(2.5) prior of the diagnostic logistic fits.
+- `baayen_mixed_2008`: R. H. Baayen, D. J. Davidson, D. M. Bates, *Mixed-Effects Modeling
+  with Crossed Random Effects for Subjects and Items*, Journal of Memory and Language
+  59(4):390--412, 2008 (Crossref, DOI 10.1016/j.jml.2007.12.005). Cited for tasks as random
+  items.
+- `killip_icc_2004`: Shersten Killip, Ziyad Mahfoud, Kevin Pearce, *What Is an Intracluster
+  Correlation Coefficient? Crucial Concepts for Primary Care Researchers*, Annals of Family
+  Medicine 2(3):204--208, 2004 (Crossref, DOI 10.1370/afm.141; Crossref lists only the
+  first author, the full author list is from the journal's article page). Cited for the
+  intraclass correlation and design effect.
+- `bloom_mde_1995`: Howard S. Bloom, *Minimum Detectable Effects: A Simple Way to Report the
+  Statistical Power of Experimental Designs*, Evaluation Review 19(5):547--556, 1995
+  (Crossref, DOI 10.1177/0193841X9501900504). Cited for minimum detectable effects.
+- `gomila_logistic_2021`: Robin Gomila, *Logistic or Linear? Estimating Causal Effects of
+  Experimental Treatments on Binary Outcomes Using Regression Analysis*, Journal of
+  Experimental Psychology: General 150(4):700--709, 2021 (Crossref, DOI 10.1037/xge0000920).
+  Cited for the linear probability model.
+
+Re-verified the same day (author comment 20 and comment 4):
+- `card_keystroke_1980`: the Crossref record matches the bib entry exactly (Communications
+  of the ACM 23(7):396--410, 1980, DOI 10.1145/358886.358895). The operator times were
+  checked against a second source, David Kieras, *Using the Keystroke-Level Model to
+  Estimate Execution Times* (University of Michigan, 1993), which gives K = 0.28 s for an
+  average nonsecretarial typist (40 wpm), P = 1.1 s, and H = 0.4 s, as used; M is 1.35 s in
+  Card et al. and 1.2 s in Kieras, and Kieras counts a mouse-button press as 0.1 s rather
+  than a keystroke. With Kieras's values one anchored comment also takes about 5 s, so the
+  estimate stands. The paper now names the typist class exactly ("average non-secretary
+  typist, 40 words per minute"). Kieras's guide is not cited in the paper.
+- `aider_editformats`: Aider's home page (https://aider.chat/, fetched 2026-10-22) describes
+  it as "AI pair programming in your terminal" that commits its changes with git, and its
+  repository (https://github.com/Aider-AI/aider) carries the Apache-2.0 license, which
+  supports the paper's new definition of Aider as an open-source tool for AI pair
+  programming in the terminal.
+- References dropped from the reference list because the paper no longer cites them (the
+  run-level tests were removed): `mcnemar_note_1947`, `bhattacharyya_statistical_1977`.
+  Their entries stay in `main_r1.bib`.
+
