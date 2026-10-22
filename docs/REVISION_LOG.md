@@ -514,3 +514,50 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   tolerance). All 132 checked numbers match after one correction: the E-C split-plot F
   for Claude Sonnet is 41.948, so it is reported as 41.9; the entries above (2026-10-14,
   "Sonnet F 42.0") rounded a two-decimal display (41.95) a second time.
+
+## 2026-10-22: author's review round 1; hierarchical robustness check (added, not pre-registered)
+
+- The author reviewed the drafted manuscript in FileMark
+  (`filemark_tosem/tosem_main_r1.feedback.md`, 27 comments) and asked why the paper still
+  used the original analysis although Referee 1 asked for a different one. The primary
+  analysis had already changed to the pre-registered two-stage task-level analysis (runs
+  averaged within model, task, and arm; arms compared across tasks), but the methods text
+  still named the old run-level tests as a secondary analysis and said the results were
+  "checked with mixed-effects models", which does not hold for correctness (the lme4
+  logistic fits in `results/clustered/` are singular or separated). Author decision: keep
+  the task-level analysis as primary, remove the run-level tests from the paper, and add a
+  properly fitted hierarchical model as a reported robustness check.
+- Installed `blme` 1.0.8 (CRAN) into the user R library (`~/R/x86_64-pc-linux-gnu-library/4.5`).
+- New `R/analyze_hierarchical.R` (ADDED after the results were known; a robustness check,
+  not part of the pre-registration; it changes no primary result). Per model, runs nested
+  in tasks, penalized (blme) linear mixed models with random task intercepts and arm
+  slopes: log(out + 1) for tokens, and a linear probability model for correctness (strict
+  and lenient). Wald z tests, Holm within the task-level families. A penalized logistic
+  model (normal prior, sd 2.5, on the fixed effects) is kept as a diagnostic only: 50
+  estimable fits, 6 failed, 20 with convergence warnings, 6 with SE > 10 (separation and
+  ceiling effects), so it is not reported as a result.
+- Results (`results/hierarchical/`): 96 reported fits, 0 singular, 0 failed, 3 with
+  convergence warnings (qwen3-coder main correctness, max|grad| 0.0023 against a
+  tolerance of 0.002, both scorings; qwen3-coder caller tokens, degenerate Hessian); the
+  decisions of those three agree with the task-level analysis. Holm decisions agree in 74
+  of 82 testable comparisons and directions in 80 of 82. Disagreements: llama3.1's
+  new-arm correctness effects (A1 +8.5 points, off5 and symptom -8.5 points, task-level
+  Holm p 0.0195, hierarchical 0.22 to 0.30, both scorings) are not confirmed; two token
+  contrasts near 0.05 cross it in the other direction (main gemma4 0.053 to 0.036;
+  llama3.1 symptom 0.066 to 0.024). Every main-experiment correctness decision agrees.
+  Token effects from the mixed model are changes in the geometric mean (log scale), so
+  their size differs from the task-level change; decisions and directions are compared.
+- `R/analyze_new_arms.R`: cluster-bootstrap 95% CIs for the correctness differences
+  (`cor_s_ci_lo/hi`, `cor_l_ci_lo/hi`), drawn from an isolated random-number stream (seed
+  20261022, the global stream restored) so every earlier column of `contrasts.csv`,
+  `descriptive.csv`, and `ec_anova.csv` stays identical (checked).
+- New `R/damage_map.R` (`results/truncation_damage_by_tier.csv`): of 7,015 original local
+  runs, 3,754 were damaged by the 4,096-token window: the prompt was cut in all 3,117 T5
+  and T6 runs, and the answer was cut in 637 T1 to T4 runs (gemma4 in every tier, 8 of
+  156 at T1 to 307 of 310 at T4; gemma3 156 of 312 at T4; qwen3-coder 39 and llama3.1 8 at
+  T4). This replaces the manuscript's loose "T3 or T4" (author comment 5).
+- `R/figures_r1.R` redrawn for the author's comments: direction labels (better/worse) on
+  every outcome axis; gemma3 and llama3.1 symbols swapped so model families share symbol
+  pairs; the decomposition and misplaced-anchor figures are now effect plots with 95% CIs
+  and a labelled zero line (the no-anchor list is a second reference in the
+  misplaced-anchor figure); the seed-length figure is a boxplot per tier.

@@ -1,0 +1,22 @@
+Hierarchical robustness check (2026-10-22 08:10): 96 reported fits (linear mixed models), singular 0, with warnings 3, failed 0
+Diagnostic logistic mixed models (correctness): 50 estimable fits, 6 failed, 20 with convergence warnings, 6 with SE > 10
+Decisions (Holm p < 0.05) agree in 74 of 82 testable comparisons; directions agree in 80 of 82.
+Disagreements:
+ family                   contrast           model           outcome
+   main       treatment vs control      gemma4:26b     output tokens
+    E-A A1 format at fixed wording llama3.1:latest  correct (strict)
+    E-A A1 format at fixed wording llama3.1:latest correct (lenient)
+    E-B           off5 vs accurate llama3.1:latest  correct (strict)
+    E-B           off5 vs accurate llama3.1:latest correct (lenient)
+    E-B        symptom vs accurate llama3.1:latest     output tokens
+    E-B        symptom vs accurate llama3.1:latest  correct (strict)
+    E-B        symptom vs accurate llama3.1:latest correct (lenient)
+ task_level_p_holm hierarchical_p_holm
+        0.05334947          0.03639489
+        0.01953125          0.22195830
+        0.01953125          0.22195830
+        0.01953125          0.29594328
+        0.01953125          0.29594328
+        0.06629944          0.02421727
+        0.01953125          0.29594328
+        0.01953125          0.29594328

@@ -1,0 +1,97 @@
+"family","contrast","model","outcome","task_level_effect","task_level_p_holm","task_level_decision","hierarchical_effect","hierarchical_p_holm","hierarchical_decision","same_direction","decisions_agree"
+"main","treatment vs control","claude-opus","output tokens",-0.224756118289712,0.014219857801422,"reject",-0.146827062871312,0.00616556392325951,"reject",TRUE,TRUE
+"main","treatment vs control","claude-opus","correct (strict)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"main","treatment vs control","claude-opus","correct (lenient)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"main","treatment vs control","claude-sonnet","output tokens",-0.574523734905214,6.99993000069999e-05,"reject",-0.504635574018998,1.23584485361855e-08,"reject",TRUE,TRUE
+"main","treatment vs control","claude-sonnet","correct (strict)",-0.0448717948717949,0.035759642403576,"reject",-0.044871794871794,0.0339565892774304,"reject",TRUE,TRUE
+"main","treatment vs control","claude-sonnet","correct (lenient)",-0.00854700854700855,1,"do not reject",-0.0085470085470081,0.64913243867859,"do not reject",TRUE,TRUE
+"main","treatment vs control","qwen2.5-coder:14b","output tokens",-0.10045834653924,0.282267177328227,"do not reject",-0.0794654196570073,0.267622013968323,"do not reject",TRUE,TRUE
+"main","treatment vs control","qwen2.5-coder:14b","correct (strict)",0.305555555555556,0.000239997600024,"reject",0.305555555555571,4.02045289163324e-05,"reject",TRUE,TRUE
+"main","treatment vs control","qwen2.5-coder:14b","correct (lenient)",0.305555555555556,0.000239997600024,"reject",0.305555555555571,4.02045289163324e-05,"reject",TRUE,TRUE
+"main","treatment vs control","qwen3-coder:30b","output tokens",-0.440160181317566,0.134918650813492,"do not reject",-0.167021841670443,0.170685054354158,"do not reject",TRUE,TRUE
+"main","treatment vs control","qwen3-coder:30b","correct (strict)",0.258547008547009,0.00620993790062099,"reject",0.258547008546993,0.00117763959223559,"reject",TRUE,TRUE
+"main","treatment vs control","qwen3-coder:30b","correct (lenient)",0.258547008547009,0.00620993790062099,"reject",0.258547008546993,0.00117763959223559,"reject",TRUE,TRUE
+"main","treatment vs control","llama3.1:latest","output tokens",0.0137329916627569,0.730272697273027,"do not reject",-0.0774074535056523,0.720526676843988,"do not reject",FALSE,TRUE
+"main","treatment vs control","llama3.1:latest","correct (strict)",0.0918803418803419,0.000239997600024,"reject",0.0918803418803443,0.000505058200106794,"reject",TRUE,TRUE
+"main","treatment vs control","llama3.1:latest","correct (lenient)",0.0918803418803419,0.000239997600024,"reject",0.0918803418803443,0.000505058200106794,"reject",TRUE,TRUE
+"main","treatment vs control","gemma3:27b","output tokens",0.0169434320864368,0.807021929780702,"do not reject",-0.00410924027229442,0.779878241995478,"do not reject",FALSE,TRUE
+"main","treatment vs control","gemma3:27b","correct (strict)",-0.00854700854700855,1,"do not reject",-0.00854700854701024,0.324566219339295,"do not reject",TRUE,TRUE
+"main","treatment vs control","gemma3:27b","correct (lenient)",-0.00854700854700855,1,"do not reject",-0.00854700854701024,0.64913243867859,"do not reject",TRUE,TRUE
+"main","treatment vs control","gemma4:26b","output tokens",-0.129315817398463,0.0533494665053349,"do not reject",-0.100798317676251,0.0363948883700335,"reject",TRUE,FALSE
+"main","treatment vs control","gemma4:26b","correct (strict)",0.206374643874644,0.000439995600044,"reject",0.205128205128214,0.000160640997652678,"reject",TRUE,TRUE
+"main","treatment vs control","gemma4:26b","correct (lenient)",0.206374643874644,0.000439995600044,"reject",0.205128205128214,0.000160640997652678,"reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","qwen2.5-coder:14b","output tokens",-0.0979394845532542,1,"do not reject",-0.0979394845533899,1,"do not reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","qwen2.5-coder:14b","correct (strict)",0.528490028490029,0.00112152099609375,"reject",0.528490028490023,9.88846558491428e-07,"reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","qwen2.5-coder:14b","correct (lenient)",0.528490028490029,0.00112152099609375,"reject",0.528490028490023,9.88846558491428e-07,"reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","qwen3-coder:30b","output tokens",-0.404614633982806,0.3076171875,"do not reject",-0.404614633983651,0.208442037681659,"do not reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","qwen3-coder:30b","correct (strict)",0.240740740740741,0.1875,"do not reject",0.240740740740714,0.0896932477428051,"do not reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","qwen3-coder:30b","correct (lenient)",0.240740740740741,0.1875,"do not reject",0.240740740740714,0.0896932477428051,"do not reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","llama3.1:latest","output tokens",-0.152727847566866,1,"do not reject",-0.152727847566914,1,"do not reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","llama3.1:latest","correct (strict)",0.0854700854700855,0.01953125,"reject",0.0854700854700859,0.22195830046305,"do not reject",TRUE,FALSE
+"E-A","A1 format at fixed wording","llama3.1:latest","correct (lenient)",0.0854700854700855,0.01953125,"reject",0.0854700854700859,0.22195830046305,"do not reject",TRUE,FALSE
+"E-A","A1 format at fixed wording","gemma3:27b","output tokens",0.0071891503303203,1,"do not reject",0.00718915033035494,1,"do not reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","gemma3:27b","correct (strict)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-A","A1 format at fixed wording","gemma3:27b","correct (lenient)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-A","A1 format at fixed wording","gemma4:26b","output tokens",-0.172422542756777,7.62939453125e-05,"reject",-0.172297189117777,0.000985878561549122,"reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","gemma4:26b","correct (strict)",0.344373219373219,0.008056640625,"reject",0.34188034188034,0.00148743258528131,"reject",TRUE,TRUE
+"E-A","A1 format at fixed wording","gemma4:26b","correct (lenient)",0.344373219373219,0.008056640625,"reject",0.34188034188034,0.00148743258528131,"reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","qwen2.5-coder:14b","output tokens",-0.065293450121272,1,"do not reject",-0.0652934501213379,1,"do not reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","qwen2.5-coder:14b","correct (strict)",0.0783475783475783,0.53125,"do not reject",0.0783475783475779,0.495746288854707,"do not reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","qwen2.5-coder:14b","correct (lenient)",0.0783475783475783,0.53125,"do not reject",0.0783475783475779,0.495746288854707,"do not reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","qwen3-coder:30b","output tokens",0.193423694754777,1,"do not reject",0.193423694754796,1,"do not reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","qwen3-coder:30b","correct (strict)",0.276353276353276,0.125,"do not reject",0.276353276353252,0.0896932477428051,"do not reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","qwen3-coder:30b","correct (lenient)",0.276353276353276,0.125,"do not reject",0.276353276353252,0.0896932477428051,"do not reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","llama3.1:latest","output tokens",-0.00149099234835526,1,"do not reject",-0.00149099234837546,1,"do not reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","llama3.1:latest","correct (strict)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-A","A2 wording at fixed format","llama3.1:latest","correct (lenient)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-A","A2 wording at fixed format","gemma3:27b","output tokens",0.0110277968924011,1,"do not reject",0.0110277968920744,1,"do not reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","gemma3:27b","correct (strict)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-A","A2 wording at fixed format","gemma3:27b","correct (lenient)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-A","A2 wording at fixed format","gemma4:26b","output tokens",-0.0158415474592863,1,"do not reject",-0.0158415474592555,1,"do not reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","gemma4:26b","correct (strict)",0.0555555555555555,0.53125,"do not reject",0.0555555555555556,0.495746288854707,"do not reject",TRUE,TRUE
+"E-A","A2 wording at fixed format","gemma4:26b","correct (lenient)",0.0555555555555555,0.53125,"do not reject",0.0555555555555556,0.495746288854707,"do not reject",TRUE,TRUE
+"E-B","off5 vs accurate","qwen2.5-coder:14b","output tokens",2.04092434171807,0.00011444091796875,"reject",2.04092434171806,1.81684939765231e-33,"reject",TRUE,TRUE
+"E-B","off5 vs accurate","qwen2.5-coder:14b","correct (strict)",-0.935897435897436,9.1552734375e-05,"reject",-0.935897435897435,1.93530562012219e-153,"reject",TRUE,TRUE
+"E-B","off5 vs accurate","qwen2.5-coder:14b","correct (lenient)",-0.935897435897436,9.1552734375e-05,"reject",-0.935897435897435,1.93530562012219e-153,"reject",TRUE,TRUE
+"E-B","off5 vs accurate","qwen3-coder:30b","output tokens",0.200772086796356,0.375869750976562,"do not reject",0.200772086797076,0.438152733430117,"do not reject",TRUE,TRUE
+"E-B","off5 vs accurate","qwen3-coder:30b","correct (strict)",-0.685185185185185,0.001953125,"reject",-0.685185185185235,1.82117421605625e-09,"reject",TRUE,TRUE
+"E-B","off5 vs accurate","qwen3-coder:30b","correct (lenient)",-0.685185185185185,0.001953125,"reject",-0.685185185185235,1.82117421605625e-09,"reject",TRUE,TRUE
+"E-B","off5 vs accurate","llama3.1:latest","output tokens",2.27571259821351,0.0001678466796875,"reject",2.2757125982134,7.78159669087093e-11,"reject",TRUE,TRUE
+"E-B","off5 vs accurate","llama3.1:latest","correct (strict)",-0.0854700854700855,0.01953125,"reject",-0.0854700854700854,0.295943283071465,"do not reject",TRUE,FALSE
+"E-B","off5 vs accurate","llama3.1:latest","correct (lenient)",-0.0854700854700855,0.01953125,"reject",-0.0854700854700854,0.295943283071465,"do not reject",TRUE,FALSE
+"E-B","off5 vs accurate","gemma3:27b","output tokens",0.00451590316994332,1,"do not reject",0.00451590317006856,1,"do not reject",TRUE,TRUE
+"E-B","off5 vs accurate","gemma3:27b","correct (strict)",0.037037037037037,1,"do not reject",0.0370370370370366,0.374077367963824,"do not reject",TRUE,TRUE
+"E-B","off5 vs accurate","gemma3:27b","correct (lenient)",0.037037037037037,1,"do not reject",0.0370370370370366,0.374077367963824,"do not reject",TRUE,TRUE
+"E-B","off5 vs accurate","gemma4:26b","output tokens",0.266031580476531,0.00011444091796875,"reject",0.265842209249393,9.93771345455185e-06,"reject",TRUE,TRUE
+"E-B","off5 vs accurate","gemma4:26b","correct (strict)",-0.455484330484331,0.0010986328125,"reject",-0.452991452991451,3.30823832612397e-06,"reject",TRUE,TRUE
+"E-B","off5 vs accurate","gemma4:26b","correct (lenient)",-0.455484330484331,0.0010986328125,"reject",-0.452991452991451,3.30823832612397e-06,"reject",TRUE,TRUE
+"E-B","caller vs accurate","qwen2.5-coder:14b","output tokens",0.00932492673847451,1,"do not reject",0.00932492673855134,1,"do not reject",TRUE,TRUE
+"E-B","caller vs accurate","qwen2.5-coder:14b","correct (strict)",-0.547008547008547,9.1552734375e-05,"reject",-0.547008547008546,1.43385544021604e-11,"reject",TRUE,TRUE
+"E-B","caller vs accurate","qwen2.5-coder:14b","correct (lenient)",-0.547008547008547,9.1552734375e-05,"reject",-0.547008547008546,1.43385544021604e-11,"reject",TRUE,TRUE
+"E-B","caller vs accurate","qwen3-coder:30b","output tokens",-0.0165473233005932,1,"do not reject",-0.0165471572707698,1,"do not reject",TRUE,TRUE
+"E-B","caller vs accurate","qwen3-coder:30b","correct (strict)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-B","caller vs accurate","qwen3-coder:30b","correct (lenient)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-B","caller vs accurate","llama3.1:latest","output tokens",-0.160251088904406,0.8968505859375,"do not reject",-0.160251088904418,1,"do not reject",TRUE,TRUE
+"E-B","caller vs accurate","llama3.1:latest","correct (strict)",-0.066951566951567,0.27734375,"do not reject",-0.0669515669515667,0.374077367963824,"do not reject",TRUE,TRUE
+"E-B","caller vs accurate","llama3.1:latest","correct (lenient)",-0.066951566951567,0.27734375,"do not reject",-0.0669515669515667,0.374077367963824,"do not reject",TRUE,TRUE
+"E-B","caller vs accurate","gemma3:27b","output tokens",0.00360882370827231,0.8968505859375,"do not reject",0.00360882370817417,1,"do not reject",TRUE,TRUE
+"E-B","caller vs accurate","gemma3:27b","correct (strict)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-B","caller vs accurate","gemma3:27b","correct (lenient)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-B","caller vs accurate","gemma4:26b","output tokens",0.240321468188059,0.00011444091796875,"reject",0.240135489547916,6.23676249951622e-05,"reject",TRUE,TRUE
+"E-B","caller vs accurate","gemma4:26b","correct (strict)",-0.344373219373219,0.009521484375,"reject",-0.341880341880342,0.000988966469395555,"reject",TRUE,TRUE
+"E-B","caller vs accurate","gemma4:26b","correct (lenient)",-0.344373219373219,0.009521484375,"reject",-0.341880341880342,0.000988966469395555,"reject",TRUE,TRUE
+"E-B","symptom vs accurate","qwen2.5-coder:14b","output tokens",0.124532680619882,0.375869750976562,"do not reject",0.124532680619874,0.277576183213816,"do not reject",TRUE,TRUE
+"E-B","symptom vs accurate","qwen2.5-coder:14b","correct (strict)",-0.713675213675214,9.1552734375e-05,"reject",-0.713675213675214,4.49838817108201e-29,"reject",TRUE,TRUE
+"E-B","symptom vs accurate","qwen2.5-coder:14b","correct (lenient)",-0.713675213675214,9.1552734375e-05,"reject",-0.713675213675214,4.49838817108201e-29,"reject",TRUE,TRUE
+"E-B","symptom vs accurate","qwen3-coder:30b","output tokens",0.0821607167965255,0.4375,"do not reject",0.0821615612551929,1,"do not reject",TRUE,TRUE
+"E-B","symptom vs accurate","qwen3-coder:30b","correct (strict)",-0.314814814814815,0.046875,"reject",-0.314814814814871,0.0173907949847408,"reject",TRUE,TRUE
+"E-B","symptom vs accurate","qwen3-coder:30b","correct (lenient)",-0.314814814814815,0.046875,"reject",-0.314814814814871,0.0173907949847408,"reject",TRUE,TRUE
+"E-B","symptom vs accurate","llama3.1:latest","output tokens",0.926429056033629,0.0662994384765625,"do not reject",0.926429056033642,0.0242172670687054,"reject",TRUE,FALSE
+"E-B","symptom vs accurate","llama3.1:latest","correct (strict)",-0.0854700854700855,0.01953125,"reject",-0.0854700854700854,0.295943283071465,"do not reject",TRUE,FALSE
+"E-B","symptom vs accurate","llama3.1:latest","correct (lenient)",-0.0854700854700855,0.01953125,"reject",-0.0854700854700854,0.295943283071465,"do not reject",TRUE,FALSE
+"E-B","symptom vs accurate","gemma3:27b","output tokens",-0.00741982654104745,1,"do not reject",-0.00741982654116047,1,"do not reject",TRUE,TRUE
+"E-B","symptom vs accurate","gemma3:27b","correct (strict)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-B","symptom vs accurate","gemma3:27b","correct (lenient)",0,NA,"not testable",NA,NA,"not testable",NA,TRUE
+"E-B","symptom vs accurate","gemma4:26b","output tokens",0.246926209867714,0.00011444091796875,"reject",0.246739185410403,5.46551862181993e-05,"reject",TRUE,TRUE
+"E-B","symptom vs accurate","gemma4:26b","correct (strict)",-0.381410256410256,0.0025634765625,"reject",-0.378917378917382,0.000280171153530099,"reject",TRUE,TRUE
+"E-B","symptom vs accurate","gemma4:26b","correct (lenient)",-0.381410256410256,0.0025634765625,"reject",-0.378917378917382,0.000280171153530099,"reject",TRUE,TRUE

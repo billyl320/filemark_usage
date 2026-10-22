@@ -83,6 +83,14 @@ cells <- function(dd) aggregate(cbind(ltok, cor_s, cor_l, out_tokens) ~ model + 
 cl_all <- cells(d); cl_notool <- cells(d[!d$tool, ])
 write.csv(cl_all, file.path(OUT, "cells.csv"), row.names = FALSE)   # task-level cell means (figures)
 
+# cluster bootstrap on its own random stream (seed 20261022), added in FileMark round 1 for the
+# correctness intervals; it leaves the random stream, and so every earlier output, unchanged
+iso_boot <- function(v, tier) {
+  if (exists(".Random.seed", envir = globalenv())) { old <- get(".Random.seed", envir = globalenv())
+    on.exit(assign(".Random.seed", old, envir = globalenv())) }
+  set.seed(20261022); boot_ci(v, tier)
+}
+
 # contrast a - b for one model over the tasks both conditions cover
 contrast <- function(cl, m, a, b, exp, label) {
   x <- cl[cl$model == m & cl$cond == a, ]; y <- cl[cl$model == m & cl$cond == b, ]
@@ -96,7 +104,9 @@ contrast <- function(cl, m, a, b, exp, label) {
     cor_s_a = mean(z$cor_s.a), cor_s_b = mean(z$cor_s.b), cor_s_diff = mean(ds), cor_s_up = sum(ds > 0), cor_s_down = sum(ds < 0),
     cor_s_p = signflip_p(ds), cor_s_p_wilcox = wilcox_p(ds),
     cor_l_a = mean(z$cor_l.a), cor_l_b = mean(z$cor_l.b), cor_l_diff = mean(dlen), cor_l_up = sum(dlen > 0), cor_l_down = sum(dlen < 0),
-    cor_l_p = signflip_p(dlen), cor_l_p_wilcox = wilcox_p(dlen), stringsAsFactors = FALSE)
+    cor_l_p = signflip_p(dlen), cor_l_p_wilcox = wilcox_p(dlen),
+    cor_s_ci_lo = iso_boot(ds, z$tier)[1], cor_s_ci_hi = iso_boot(ds, z$tier)[2],
+    cor_l_ci_lo = iso_boot(dlen, z$tier)[1], cor_l_ci_hi = iso_boot(dlen, z$tier)[2], stringsAsFactors = FALSE)
 }
 E <- "editblock"
 spec <- list(
