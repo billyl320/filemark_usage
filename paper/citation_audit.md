@@ -166,3 +166,34 @@ Re-verified the same day (author comment 20 and comment 4):
   run-level tests were removed): `mcnemar_note_1947`, `bhattacharyya_statistical_1977`.
   Their entries stay in `main_r1.bib`.
 
+
+**Addendum 2026-10-23 (author's review round 2):** seven references added to `main_r1.bib`,
+each VERIFIED on this date against its Crossref record.
+- `thabane_sensitivity_2013`: Thabane et al., *A tutorial on sensitivity analyses in clinical
+  trials: the what, why, when and how*, BMC Medical Research Methodology 13:92, 2013 (DOI
+  10.1186/1471-2288-13-92). Cited for repeating a test under different assumptions.
+- `barr_random_2013`: Barr, Levy, Scheepers, Tily, *Random effects structure for confirmatory
+  hypothesis testing: Keep it maximal*, Journal of Memory and Language 68(3):255--278, 2013
+  (DOI 10.1016/j.jml.2012.11.001). Cited for keeping the random arm slope.
+- `kenward_small_1997`: Kenward and Roger, *Small Sample Inference for Fixed Effects from
+  Restricted Maximum Likelihood*, Biometrics 53(3):983--997, 1997 (DOI 10.2307/2533558;
+  Crossref gives the first page only, the end page is from the standard citation).
+- `halekoh_kenward_2014`: Halekoh and Hojsgaard, *A Kenward-Roger Approximation and Parametric
+  Bootstrap Methods for Tests in Linear Mixed Models: The R Package pbkrtest*, Journal of
+  Statistical Software 59(9):1--30, 2014 (DOI 10.18637/jss.v059.i09; pages from the package's
+  citation file).
+- `pustejovsky_small_2018`: Pustejovsky and Tipton, *Small-Sample Methods for Cluster-Robust
+  Variance Estimation and Hypothesis Testing in Fixed Effects Models*, Journal of Business &
+  Economic Statistics 36(4):672--683, 2018 (DOI 10.1080/07350015.2016.1247004).
+- `welch_comparison_1951`: Welch, *On the Comparison of Several Mean Values: An Alternative
+  Approach*, Biometrika 38(3-4):330--336, 1951 (DOI 10.1093/biomet/38.3-4.330).
+- `kruskal_ranks_1952`: Kruskal and Wallis, *Use of Ranks in One-Criterion Variance Analysis*,
+  Journal of the American Statistical Association 47(260):583--621, 1952 (DOI
+  10.1080/01621459.1952.10483441).
+
+Also checked: Montgomery's split-plot textbook example (a paper mill, three pulp preparation
+methods on whole batches and four cooking temperatures on samples within a batch), which
+course notes from Penn State STAT 503 and Purdue STAT 514 reproduce from the book (Section
+14.4 of the 8th edition); the paper cites the 10th edition without a section number.
+References no longer cited after the switch to the frequentist check: `chung_nondegenerate_2013`
+and `gelman_weakly_2008` (entries kept in `main_r1.bib`).

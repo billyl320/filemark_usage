@@ -1,0 +1,114 @@
+Frequentist hierarchical check (2026-10-23 09:56): 82 LMM fits, singular 42 (correlation at +-1 28, variance at zero 14), with warnings 7, KR test failed 1
+Agreement with the task-level decisions (Holm p < 0.05), by experiment:
+        experiment testable kr_decisions_agree kr_directions_agree
+   main experiment       19                 19                  17
+     decomposition       24                 22                  24
+ misplaced anchors       38                 34                  38
+               all       81                 75                  79
+ kr_directions_comparable cr2_testable cr2_decisions_agree cr2_directions_agree
+                       19           19                  19                   17
+                       24           24                  22                   24
+                       38           39                  35                   39
+                       81           82                  76                   80
+ kr_tests_failed singular_fits fits
+               0             5   19
+               0             8   24
+               1            29   39
+               1            42   82
+KR disagreements:
+ family                   contrast           model           outcome
+    E-A A1 format at fixed wording llama3.1:latest  correct (strict)
+    E-A A1 format at fixed wording llama3.1:latest correct (lenient)
+    E-B           off5 vs accurate llama3.1:latest  correct (strict)
+    E-B           off5 vs accurate llama3.1:latest correct (lenient)
+    E-B        symptom vs accurate llama3.1:latest  correct (strict)
+    E-B        symptom vs accurate llama3.1:latest correct (lenient)
+ task_level_p_holm kr_p_holm singular
+        0.01953125 0.2492974     TRUE
+        0.01953125 0.2492974     TRUE
+        0.01953125 0.3323883     TRUE
+        0.01953125 0.3323883     TRUE
+        0.01953125 0.3323883     TRUE
+        0.01953125 0.3323883     TRUE
+CR2 disagreements:
+ family                   contrast           model           outcome
+    E-A A1 format at fixed wording llama3.1:latest  correct (strict)
+    E-A A1 format at fixed wording llama3.1:latest correct (lenient)
+    E-B           off5 vs accurate llama3.1:latest  correct (strict)
+    E-B           off5 vs accurate llama3.1:latest correct (lenient)
+    E-B        symptom vs accurate llama3.1:latest  correct (strict)
+    E-B        symptom vs accurate llama3.1:latest correct (lenient)
+ task_level_p_holm cr2_p_holm
+        0.01953125  0.1313224
+        0.01953125  0.1313224
+        0.01953125  0.1050579
+        0.01953125  0.1050579
+        0.01953125  0.1050579
+        0.01953125  0.1050579
+Residual diagnostics, log-token fits (skewness, excess kurtosis, |resid|~fitted rho):
+ family                   contrast             model resid_skew resid_exkurt
+   main       treatment vs control       claude-opus    0.93482         5.22
+   main       treatment vs control     claude-sonnet    0.62027         3.97
+   main       treatment vs control qwen2.5-coder:14b    3.42630        38.40
+   main       treatment vs control   qwen3-coder:30b    1.80785        53.42
+   main       treatment vs control   llama3.1:latest    2.41952        11.80
+   main       treatment vs control        gemma3:27b    2.72752        52.74
+   main       treatment vs control        gemma4:26b   -0.96484         3.59
+    E-A A1 format at fixed wording qwen2.5-coder:14b    1.53895        28.80
+    E-A A1 format at fixed wording   qwen3-coder:30b    0.00286        67.94
+    E-A A1 format at fixed wording   llama3.1:latest    1.73716         4.25
+    E-A A1 format at fixed wording        gemma3:27b   -4.05485        22.70
+    E-A A1 format at fixed wording        gemma4:26b   -1.98380         4.04
+    E-A A2 wording at fixed format qwen2.5-coder:14b    1.78354         7.32
+    E-A A2 wording at fixed format   qwen3-coder:30b    0.85785        10.35
+    E-A A2 wording at fixed format   llama3.1:latest    1.61453         4.27
+    E-A A2 wording at fixed format        gemma3:27b   -2.04834        18.43
+    E-A A2 wording at fixed format        gemma4:26b   -4.01811        17.46
+    E-B           off5 vs accurate qwen2.5-coder:14b   -1.55140        16.88
+    E-B           off5 vs accurate   qwen3-coder:30b    4.00128        43.50
+    E-B           off5 vs accurate   llama3.1:latest    1.66864         3.39
+    E-B           off5 vs accurate        gemma3:27b   -1.16015        19.09
+    E-B           off5 vs accurate        gemma4:26b   -2.03677         4.37
+    E-B         caller vs accurate qwen2.5-coder:14b    0.82115        13.92
+    E-B         caller vs accurate   qwen3-coder:30b   -6.92775       141.00
+    E-B         caller vs accurate   llama3.1:latest    1.76736         4.24
+    E-B         caller vs accurate        gemma3:27b   -5.26548        32.11
+    E-B         caller vs accurate        gemma4:26b   -2.02216         4.29
+    E-B        symptom vs accurate qwen2.5-coder:14b   -0.04131        12.08
+    E-B        symptom vs accurate   qwen3-coder:30b   -6.92874       141.01
+    E-B        symptom vs accurate   llama3.1:latest    1.77856         4.21
+    E-B        symptom vs accurate        gemma3:27b   -4.05748        22.72
+    E-B        symptom vs accurate        gemma4:26b   -2.02167         4.27
+ hetero_rho sw_p_intercepts sw_p_slopes
+     0.0711        3.50e-03    3.56e-02
+     0.2716        2.03e-02    9.04e-05
+    -0.4308        1.28e-01    9.20e-05
+     0.1748        1.62e-03    4.31e-09
+    -0.1775        5.03e-03    4.13e-03
+    -0.0389        1.22e-02    5.09e-09
+    -0.4284        7.39e-05    2.05e-02
+     0.1304        8.55e-02    1.09e-02
+     0.1622        1.83e-03    4.63e-05
+     0.4567        4.22e-01    8.59e-01
+     0.3021        2.76e-04    6.38e-08
+    -0.4708        1.31e-01    1.31e-01
+    -0.1786        3.94e-01    6.73e-01
+     0.2349        5.87e-05    9.64e-04
+     0.0769        1.41e-01    1.41e-01
+     0.3205        4.46e-04    1.53e-06
+    -0.6081              NA    1.41e-04
+     0.4838        2.56e-01    6.67e-03
+     0.3385        6.06e-05    2.69e-05
+     0.3844        5.49e-01    3.08e-01
+    -0.6420        1.99e-04    8.59e-05
+    -0.6212        1.38e-01    1.38e-01
+     0.1786        2.03e-01    4.31e-01
+     0.2989        5.97e-05    1.04e-06
+     0.4050        4.89e-01    4.89e-01
+     0.2777        1.93e-04    1.93e-04
+    -0.5486        1.43e-01    1.43e-01
+     0.1833        1.88e-01    4.71e-01
+    -0.5163        5.97e-05    2.37e-08
+     0.3410        4.03e-01    5.57e-01
+     0.1726        2.03e-04    7.26e-08
+    -0.5636        1.39e-01    1.39e-01

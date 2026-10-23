@@ -1,0 +1,5 @@
+"experiment","testable","kr_decisions_agree","kr_directions_agree","kr_directions_comparable","cr2_testable","cr2_decisions_agree","cr2_directions_agree","kr_tests_failed","singular_fits","fits"
+"main experiment",19,19,17,19,19,19,17,0,5,19
+"decomposition",24,22,24,24,24,22,24,0,8,24
+"misplaced anchors",38,34,38,38,39,35,39,1,29,39
+"all",81,75,79,81,82,76,80,1,42,82

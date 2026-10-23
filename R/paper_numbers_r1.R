@@ -126,37 +126,71 @@ blk("B26", "Main experiment: output tokens and correctness by tier group (T1-T3,
 blk("B27", "Hosted latency per call (s) and cost per call (USD), by arm and tier group", "results/tokens_cost/r1_summary.csv",
     ts[grepl("claude", ts$model), c("model", "arm", "tgroup", "out_tokens", "time_sec", "cost_cli", "cost_api")])
 
-# ---- author's review round 1 (2026-10-22) ----------------------------------------
-he <- mc("results/hierarchical/estimates.csv"); he <- he[he$kind == "lmm", ]
-blk("B29", "Hierarchical robustness check (added, not pre-registered): penalized mixed models, tokens as % change in the geometric mean, correctness as points (linear probability model)",
-    "results/hierarchical/estimates.csv",
+# ---- author's review rounds 1 and 2 (2026-10-22, 2026-10-23) ----------------------
+# The hierarchical check is the frequentist version (R/analyze_hierarchical_freq.R, no prior,
+# Kenward-Roger tests, CR2 cluster-robust check); the blme version in results/hierarchical/
+# is superseded and no longer cited.
+he <- mc("results/hierarchical_freq/estimates.csv")
+blk("B29", "Hierarchical robustness check (frequentist, added, not pre-registered): lme4 REML with random task intercept and arm slope, Kenward-Roger test; CR2 cluster-robust check (OLS with task fixed effects); tokens as % change in the geometric mean, correctness as points",
+    "results/hierarchical_freq/estimates.csv",
     data.frame(family = he$family, contrast = he$contrast, model = he$model, outcome = he$outcome,
-               effect = pct(he$effect),
-               ci_lo = pct(he$ci_lo), ci_hi = pct(he$ci_hi), p = he$p, p_holm = he$p_holm, singular = he$singular,
-               note = substr(he$note, 1, 28)))
-ag <- mc("results/hierarchical/agreement.csv"); lg <- mc("results/hierarchical/estimates.csv")
-lg <- lg[lg$kind == "logit" & !grepl("^no variation", lg$note), ]
-tst <- ag[ag$task_level_decision != "not testable" | ag$hierarchical_decision != "not testable", ]
-blk("B30", "Hierarchical vs task-level Holm decisions: summary, then every disagreement", "results/hierarchical/{agreement,estimates}.csv",
-    data.frame(item = c("reported fits", "singular", "with convergence warnings", "failed", "logistic diagnostic: estimable fits",
-                        "logistic diagnostic: failed", "logistic diagnostic: with warnings", "logistic diagnostic: SE > 10",
-                        "testable comparisons", "decisions agree", "directions agree", "directions comparable",
-                        "main experiment: testable", "main experiment: decisions agree",
-                        "decomposition (E-A): testable", "decomposition (E-A): decisions agree",
-                        "misplaced anchors (E-B): testable", "misplaced anchors (E-B): decisions agree"),
-               n = c(nrow(he), sum(he$singular %in% TRUE), sum(grepl("^warning", he$note)), sum(he$note == "fit failed"),
-                     nrow(lg), sum(lg$note == "fit failed"), sum(grepl("^warning", lg$note)), sum(lg$se > 10, na.rm = TRUE),
-                     nrow(tst), sum(tst$decisions_agree), sum(tst$same_direction %in% TRUE), sum(!is.na(tst$same_direction)),
-                     sum(tst$family == "main"), sum(tst$decisions_agree & tst$family == "main"),
-                     sum(tst$family == "E-A"), sum(tst$decisions_agree & tst$family == "E-A"),
-                     sum(tst$family == "E-B"), sum(tst$decisions_agree & tst$family == "E-B"))))
-dis <- tst[!tst$decisions_agree | !(tst$same_direction %in% TRUE), ]
-blk("B31", "Hierarchical vs task-level: every disagreement in decision or direction (Holm p; effects in % for tokens, points for correctness)",
-    "results/hierarchical/agreement.csv",
+               effect = pct(he$effect), ci_lo = pct(he$ci_lo), ci_hi = pct(he$ci_hi), ddf = he$ddf_kr, p_kr = he$p_kr,
+               p_kr_holm = he$p_kr_holm, singular = he$singular, boundary = he$boundary, effect_cr2 = pct(he$effect_cr2),
+               df_cr2 = he$df_cr2, p_cr2_holm = he$p_cr2_holm, note = substr(he$note, 1, 24)))
+ag <- mc("results/hierarchical_freq/agreement.csv"); be <- mc("results/hierarchical_freq/agreement_by_experiment.csv")
+fitted <- he[!is.na(he$singular), ]
+blk("B30", "Hierarchical vs task-level Holm decisions: agreement by experiment (Kenward-Roger and CR2), fit counts",
+    "results/hierarchical_freq/{agreement_by_experiment,estimates}.csv",
+    rbind(be[, c("experiment", "testable", "kr_decisions_agree", "kr_directions_agree", "kr_directions_comparable", "cr2_testable",
+                 "cr2_decisions_agree", "cr2_directions_agree", "kr_tests_failed", "singular_fits", "fits")],
+          data.frame(experiment = c("fits with convergence warnings", "singular: correlation at +-1", "singular: variance at zero", "correctness fits, no variation"),
+                     testable = c(sum(grepl("^warning", fitted$note)), sum(fitted$singular & fitted$boundary == "correlation at +-1"),
+                                  sum(fitted$singular & grepl("variance at zero", fitted$boundary)), sum(grepl("^no variation", he$note))),
+                     kr_decisions_agree = NA, kr_directions_agree = NA, kr_directions_comparable = NA, cr2_testable = NA,
+                     cr2_decisions_agree = NA, cr2_directions_agree = NA, kr_tests_failed = NA, singular_fits = NA, fits = NA)))
+dis <- ag[(!ag$kr_agrees & !ag$kr_failed) | !ag$cr2_agrees | !(ag$kr_same_direction %in% TRUE) & !is.na(ag$kr_same_direction) | ag$kr_failed, ]
+blk("B31", "Hierarchical vs task-level: every disagreement in decision or direction, and the failed Kenward-Roger test (Holm p; % for tokens, points for correctness)",
+    "results/hierarchical_freq/agreement.csv",
     data.frame(family = dis$family, contrast = dis$contrast, model = dis$model, outcome = dis$outcome,
                task_level_effect = pct(dis$task_level_effect), task_level_pH = dis$task_level_p_holm,
-               hierarchical_effect = pct(dis$hierarchical_effect), hierarchical_pH = dis$hierarchical_p_holm,
-               decision_agrees = dis$decisions_agree, direction_agrees = dis$same_direction))
+               kr_effect = pct(dis$kr_effect), kr_pH = dis$kr_p_holm, cr2_pH = dis$cr2_p_holm, kr_failed = dis$kr_failed,
+               kr_agrees = dis$kr_agrees, cr2_agrees = dis$cr2_agrees, direction_agrees = dis$kr_same_direction))
+tokd <- fitted[fitted$outcome == "output tokens", ]
+blk("B34", "Hierarchical model diagnostics (frequentist fits): residual skewness, excess kurtosis, |residual| vs fitted Spearman rho, Shapiro-Wilk p of random effects; token fits and all fits",
+    "results/hierarchical_freq/estimates.csv",
+    data.frame(set = c("token fits", "all fits"),
+               n = c(nrow(tokd), nrow(fitted)),
+               skew_min = c(min(tokd$resid_skew), min(fitted$resid_skew)), skew_max = c(max(tokd$resid_skew), max(fitted$resid_skew)),
+               exkurt_min = c(min(tokd$resid_exkurt), min(fitted$resid_exkurt)), exkurt_max = c(max(tokd$resid_exkurt), max(fitted$resid_exkurt)),
+               exkurt_over_3 = c(sum(tokd$resid_exkurt > 3), sum(fitted$resid_exkurt > 3)),
+               rho_min = c(min(tokd$hetero_rho), min(fitted$hetero_rho, na.rm = TRUE)), rho_max = c(max(tokd$hetero_rho), max(fitted$hetero_rho, na.rm = TRUE)),
+               abs_rho_over_0.3 = c(sum(abs(tokd$hetero_rho) > 0.3), sum(abs(fitted$hetero_rho) > 0.3, na.rm = TRUE)),
+               sw_int_below_0.05 = c(sum(tokd$sw_p_intercepts < 0.05, na.rm = TRUE), sum(fitted$sw_p_intercepts < 0.05, na.rm = TRUE)),
+               sw_slope_below_0.05 = c(sum(tokd$sw_p_slopes < 0.05, na.rm = TRUE), sum(fitted$sw_p_slopes < 0.05, na.rm = TRUE))))
+blk("B35", "Main experiment: relative change in the share of correct runs, treatment / control - 1 (task level)",
+    "results/clustered/r1_{strict,lenient}_models.csv",
+    data.frame(model = l$model, control = l$cor_ctrl, treatment = l$cor_treat, relative_pct = pct(l$cor_treat / l$cor_ctrl - 1),
+               points = pct(l$cor_diff), strict_relative_pct = pct(s$cor_treat / s$cor_ctrl - 1)))
+ic <- mc("results/interaction_checks/checks.csv")
+blk("B36", "Arm x tier interaction: one-way ANOVA of task-level differences (equals the split-plot test) and its checks (Welch, permutation, Kruskal-Wallis, Fligner-Killeen, Shapiro-Wilk), with Holm across models",
+    "results/interaction_checks/checks.csv",
+    ic[, c("set", "model", "outcome", "n_tasks", "F", "p_F", "p_welch", "p_perm", "p_kw", "p_fligner", "p_shapiro", "sd_min", "sd_max",
+           "p_F_holm", "p_welch_holm", "p_perm_holm", "p_kw_holm")])
+tc <- mc("results/tokens_cost/r1_contrasts_ci.csv")
+blk("B37", "Main experiment by tier group, all models (Table 5): change in output tokens, total tokens as run, cost as run, cost via API, seconds per call; % with 95% CI and Holm p; seconds per arm",
+    "results/tokens_cost/r1_contrasts_ci.csv",
+    data.frame(model = tc$model, tgroup = tc$tgroup,
+               out = pct(tc$out_tokens_change), out_lo = pct(tc$out_tokens_ci_lo), out_hi = pct(tc$out_tokens_ci_hi), out_pH = tc$out_tokens_p_holm,
+               tot = pct(tc$total_tokens_as_run_change), tot_lo = pct(tc$total_tokens_as_run_ci_lo), tot_hi = pct(tc$total_tokens_as_run_ci_hi), tot_pH = tc$total_tokens_as_run_p_holm,
+               cost = pct(tc$cost_cli_change), cost_lo = pct(tc$cost_cli_ci_lo), cost_hi = pct(tc$cost_cli_ci_hi), cost_pH = tc$cost_cli_p_holm,
+               api = pct(tc$cost_api_change), api_lo = pct(tc$cost_api_ci_lo), api_hi = pct(tc$cost_api_ci_hi), api_pH = tc$cost_api_p_holm,
+               sec = pct(tc$time_sec_change), sec_lo = pct(tc$time_sec_ci_lo), sec_hi = pct(tc$time_sec_ci_hi), sec_pH = tc$time_sec_p_holm,
+               sec_c = tc$time_sec_control, sec_t = tc$time_sec_treatment))
+cm <- aggregate(cbind(correct = run_status == "correct") ~ model + task_id + arm, mc("results/results_main_agentic_r1.csv"), mean)
+blk("B38", "Main experiment: task x arm cells (per model) in which every run or no run was correct (separation for a logistic model)",
+    "results/results_main_agentic_r1.csv",
+    data.frame(cells = nrow(cm), all_or_none = sum(cm$correct %in% c(0, 1)), share_pct = pct(mean(cm$correct %in% c(0, 1)))))
+
 fr <- ft[ft$scoring == "lenient" & ft$tgroup == "T4-T6" & !grepl("claude", ft$model), ]
 fr$row <- c("cut off at the token cap" = "cut off at the output limit", "edit blocks: full script instead" = "whole script instead of edit blocks",
             "edit blocks: malformed markers" = "malformed edit markers", "edit blocks: none (other)" = "other",
@@ -172,6 +206,23 @@ blk("B33", "Original local runs damaged by the 4,096-token window, by model and 
     "results/truncation_damage_by_tier.csv",
     rbind(dm, data.frame(model = "all", tier = "all", runs = sum(dm$runs), input_cut = sum(dm$input_cut),
                          answer_cut = sum(dm$answer_cut), damaged = sum(dm$damaged))))
+
+icx <- ic[!is.na(ic$p_F_holm), ]
+dz <- function(p) ifelse(is.na(p), NA, p < 0.05)
+blk("B39", "Interaction tests per model (Holm across models): decisions of the F test against Welch, permutation, and Kruskal-Wallis; then min/max Holm p of rejected and retained F tests",
+    "results/interaction_checks/checks.csv",
+    do.call(rbind, lapply(split(icx, icx$set), function(x) data.frame(set = x$set[1], tests = nrow(x),
+      F_reject = sum(dz(x$p_F_holm)), welch_defined = sum(!is.na(x$p_welch_holm)), welch_agrees = sum(dz(x$p_welch_holm) == dz(x$p_F_holm), na.rm = TRUE),
+      perm_agrees = sum(dz(x$p_perm_holm) == dz(x$p_F_holm)), kw_agrees = sum(dz(x$p_kw_holm) == dz(x$p_F_holm)),
+      max_pH_rejected = max(x$p_F_holm[dz(x$p_F_holm)]), min_pH_retained = min(x$p_F_holm[!dz(x$p_F_holm)])))))
+blk("B40", "Hierarchical check: Kenward-Roger vs CR2 decisions, and singular or warned fits whose KR decision differs from CR2",
+    "results/hierarchical_freq/agreement.csv",
+    { a <- ag[!ag$kr_failed & !(ag$kr_decision == "not testable" & ag$cr2_decision == "not testable"), ]
+      sg <- a[a$singular %in% TRUE, ]
+      data.frame(item = c("comparisons (KR computed)", "KR and CR2 agree", "singular fits compared", "singular fits: KR and CR2 agree",
+                          "llama3.1 new-arm correctness: min KR pH", "max KR pH", "min CR2 pH", "max CR2 pH"),
+                 value = c(nrow(a), sum(a$kr_decision == a$cr2_decision), nrow(sg), sum(sg$kr_decision == sg$cr2_decision),
+                           { l <- ag[ag$model == "llama3.1:latest" & ag$family != "main" & !ag$kr_agrees & !ag$kr_failed, ]; c(min(l$kr_p_holm), max(l$kr_p_holm), min(l$cr2_p_holm), max(l$cr2_p_holm)) })) })
 
 hdr <- c("# paper_numbers_r1.txt: claim ledger for tosem_main_r1.tex (generated by R/paper_numbers_r1.R;",
          "# do not edit by hand). Percentages are % change or percentage points as labelled.", "")

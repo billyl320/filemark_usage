@@ -168,4 +168,22 @@ for (i in seq_len(nrow(sl))) {
   mtext(sprintf("%s (%d seeds)", r$tier, r$n_seeds), side = 3, line = 0.2, adj = 0, cex = 0.8)
 }
 dev.off()
+
+# ---- 6. hierarchical robustness check: residual diagnostics of the token models -----------
+# QQ plot and residuals against fitted values for each main-experiment token model
+# (R/analyze_hierarchical_freq.R; standardized conditional residuals of log(out + 1)).
+qq <- rd("results/hierarchical_freq/qq_main_tokens.csv")
+open_fig("fig_r1_hier_qq.png", 5.4, 6.4)   # cleveland: diagnostic plot, no better or worse direction
+layout(matrix(1:16, 4, byrow = TRUE))
+for (m in MODELS) {
+  r <- qq[qq$model == m, ]; q <- qqnorm(r$resid, plot.it = FALSE)
+  par(mar = c(2.9, 3.0, 1.5, 0.5), mgp = c(1.8, 0.5, 0), las = 1)
+  plot(q$x, q$y, pch = 1, cex = 0.5, col = "grey35", xlab = "Normal quantile", ylab = "Residual", cex.lab = 0.9, cex.axis = 0.85)   # cleveland: hundreds of residuals; small symbols keep them apart
+  abline(0, 1, col = "firebrick", lwd = 1.5); text(par("usr")[1], par("usr")[4], "normal line", adj = c(-0.05, 1.3), cex = 0.85, col = "firebrick")
+  mtext(paste(LABEL[m], "QQ"), side = 3, line = 0.2, adj = 0, cex = 0.8)
+  plot(r$fitted, r$resid, pch = 1, cex = 0.5, col = "grey35", xlab = "Fitted log tokens", ylab = "Residual", cex.lab = 0.9, cex.axis = 0.85)   # cleveland: hundreds of residuals; small symbols keep them apart
+  abline(h = 0, col = "firebrick", lwd = 1.5); text(par("usr")[1], 0, "zero", adj = c(-0.1, -0.5), cex = 0.85, col = "firebrick")
+  mtext("residual vs fitted", side = 3, line = 0.2, adj = 0, cex = 0.8)
+}
+dev.off()
 cat("wrote", length(list.files(plotdir, pattern = "^fig_r1_")), "figures to", plotdir, "\n")

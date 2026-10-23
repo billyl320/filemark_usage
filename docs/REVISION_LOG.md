@@ -573,3 +573,35 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   confirmed against Kieras's KLM guide); Aider's description verified.
 - `docs/ADDONS_R1_DRAFT.md`: A1, A2, and A4 not run, future work (author decision
   2026-10-22).
+
+## 2026-10-23: author's review round 2; frequentist hierarchical check and interaction checks (added, not pre-registered)
+
+- The author asked whether the blme check is Bayesian. It was a hybrid: blme's estimate is
+  the posterior mode under a prior on the random-effect covariance (equal to a penalized
+  likelihood estimate), and Wald p-values were attached. Author decision: fully frequentist.
+  `R/analyze_hierarchical.R` and `results/hierarchical/` are kept unchanged as superseded.
+- Installed `clubSandwich` 0.7.0 (CRAN) into the user R library.
+- New `R/analyze_hierarchical_freq.R` (`results/hierarchical_freq/`): lme4 REML,
+  y ~ arm + (1 + arm | task), Kenward-Roger test (pbkrtest), no prior. 82 fits (14
+  correctness contrasts without variation), 42 singular (28 correlation at +-1, 14 variance at
+  zero), 7 with convergence warnings, 1 Kenward-Roger test not computable (qwen3-coder,
+  return-line tokens). CR2 cluster-robust check (OLS with task fixed effects, Satterthwaite
+  df) for every contrast. Agreement with the task-level Holm decisions: 75 of 81 (mixed
+  model) and 76 of 82 (CR2); main experiment 19 of 19 under both; the only disagreements are
+  llama3.1's new-arm correctness effects (6). The two checks agree with each other in all 81
+  comparisons, including all 42 singular fits. Diagnostics: token residuals heavy-tailed
+  (excess kurtosis 3.4 to 141), random effects non-normal in many fits; QQ figure
+  `results/plots_r1/fig_r1_hier_qq.png`.
+- New `R/interaction_checks.R` (`results/interaction_checks/`): the one-way ANOVA of
+  task-level differences equals the reported split-plot (main) and one-way (contract
+  control) F in every unit; variances differ across tiers (Fligner-Killeen p <= 0.0063
+  pooled); Welch, permutation (20,000), and Kruskal-Wallis checks agree with every Holm
+  decision of the F test (Welch where defined).
+- New `R/tokens_cost_ci.R` (`results/tokens_cost/r1_contrasts_ci.csv`): 95% cluster-bootstrap
+  intervals and Holm p for total tokens, cost as run, cost via API, and seconds per call, all
+  models by tier group; changes identical to `r1_contrasts.csv`; output tokens taken from the
+  primary analysis.
+- `R/paper_numbers_r1.R`: B29 to B31 repointed to the frequentist check; new B34 (diagnostics),
+  B35 (relative correctness change, for the abstract), B36 and B39 (interaction checks), B37
+  (Table 5), B38 (separation share, 81.9% of cells), B40 (mixed model vs CR2). 40 blocks.
+- `R/figures_r1.R`: the residual diagnostics figure.
