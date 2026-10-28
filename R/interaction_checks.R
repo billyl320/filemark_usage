@@ -8,7 +8,8 @@
 # pre-registered F test assumes normal differences with equal variance in every tier. The
 # checks: Fligner-Killeen test of equal variances, Shapiro-Wilk test of the residuals, Welch's
 # ANOVA (unequal variances allowed), a permutation test of the tier effect on the differences
-# (20,000 permutations of the tier labels), and Kruskal-Wallis on the differences. The last
+# (100,000 permutations of the tier labels; FileMark round 3 made it the primary test, because
+# the F test's equal-variance assumption fails), and Kruskal-Wallis on the differences. The last
 # replaces the earlier rank-transform check, which ranked the 72 cell means and refitted the
 # split-plot model, an approach that is unreliable for interaction tests.
 #
@@ -18,7 +19,7 @@
 # control (its confirmatory scope).
 #
 #   Rscript R/interaction_checks.R
-# Writes results/interaction_checks/{checks.csv,report.txt}.
+# Writes results/interaction_checks/{checks.csv,tier_limits.csv,report.txt}.
 
 setwd(normalizePath("."))
 OUT <- "results/interaction_checks"; dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
@@ -26,7 +27,7 @@ set.seed(20261023)
 rd <- function(f) read.csv(f, stringsAsFactors = FALSE)
 LOCAL <- c("qwen2.5-coder:14b", "qwen3-coder:30b", "llama3.1:latest", "gemma3:27b", "gemma4:26b")
 HOSTED <- c("claude-opus", "claude-sonnet")
-B <- 20000
+B <- 100000
 
 f_stat <- function(y, g) { k <- nlevels(g); n <- length(y); mu <- mean(y)
   m <- tapply(y, g, mean); nn <- tapply(y, g, length)
@@ -94,11 +95,26 @@ res$F_split_plot[cx] <- mapply(function(m, o) { r <- ec[ec$model == m, ]
 mismatch <- which(!is.na(res$F) & !is.na(res$F_split_plot) & abs(res$F - res$F_split_plot) > 1e-6 * pmax(1, abs(res$F)))
 write.csv(res, file.path(OUT, "checks.csv"), row.names = FALSE)
 
+# ---- limits of per-tier inference (six tasks per tier): the smallest attainable two-sided
+# sign-flip p, its Holm-adjusted value across six tiers, and the per-tier minimum detectable
+# effect (power 0.80, alpha 0.05) from the pooled within-tier SD of the task-level differences
+n_tier <- 6; p_min <- 2 / 2^n_tier; mult <- (qt(0.975, n_tier - 1) + qt(0.80, n_tier - 1)) / sqrt(n_tier)
+lim <- do.call(rbind, lapply(units[-1], function(u) do.call(rbind, lapply(c("ltok", "cor_l"), function(o) {
+  if (u$set != "main experiment") return(NULL)
+  s2 <- tapply(u$z[[o]], u$z$tier, var); sdw <- sqrt(mean(s2, na.rm = TRUE)); e <- mult * sdw
+  data.frame(model = u$model, outcome = c(ltok = "output tokens", cor_l = "correct (lenient)")[[o]], n_per_tier = n_tier,
+             p_min_two_sided = p_min, p_min_holm6 = min(1, 6 * p_min), mde_multiplier_sd = mult, sd_within_tier = sdw,
+             mde_natural = if (o == "ltok") 100 * (exp(e) - 1) else 100 * e,
+             mde_unit = if (o == "ltok") "% tokens" else "points") }))))
+write.csv(lim, file.path(OUT, "tier_limits.csv"), row.names = FALSE)
+
 rep_lines <- c(sprintf("Interaction checks (%s), %d permutations per test", format(Sys.time(), "%Y-%m-%d %H:%M"), B),
   sprintf("One-way F on task-level differences equals the reported split-plot / one-way F in every unit: %s (mismatches %d)",
           if (length(mismatch)) "NO" else "yes", length(mismatch)),
   capture.output(print(res[, c("set", "model", "outcome", "F", "p_F", "p_welch", "p_perm", "p_kw", "p_fligner", "p_shapiro", "sd_min", "sd_max")],
                        row.names = FALSE, digits = 3)),
+  "", sprintf("Per-tier limits: n = 6 tasks, smallest two-sided sign-flip p %.4f (Holm over six tiers %.3f), MDE = %.2f SD of the task-level differences", p_min, min(1, 6 * p_min), mult),
+  capture.output(print(lim[, c("model", "outcome", "sd_within_tier", "mde_natural", "mde_unit")], row.names = FALSE, digits = 3)),
   "", "Holm-adjusted (per set and outcome across models; contract control local only):",
   capture.output(print(res[!is.na(fam), c("set", "model", "outcome", "p_F_holm", "p_welch_holm", "p_perm_holm", "p_kw_holm")], row.names = FALSE, digits = 3)))
 writeLines(rep_lines, file.path(OUT, "report.txt")); cat(rep_lines, sep = "\n")

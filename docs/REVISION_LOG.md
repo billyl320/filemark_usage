@@ -605,3 +605,57 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   B35 (relative correctness change, for the abstract), B36 and B39 (interaction checks), B37
   (Table 5), B38 (separation share, 81.9% of cells), B40 (mixed model vs CR2). 40 blocks.
 - `R/figures_r1.R`: the residual diagnostics figure.
+
+## 2026-10-28: author's review round 3; two token estimands, count models, permutation primary (added, not pre-registered)
+
+- Author decisions (FileMark round 3): total tokens as the primary efficiency outcome; both
+  token estimands reported side by side; permutation test of the tier effect primary; the
+  hierarchical token check as a count model; the paper restructured in timeline order.
+- `R/tokens_cost_ci.R`, round-3 block (own seed 20261028, earlier columns byte-identical):
+  `total_tokens_api` (task prompt tokens, one tokenizer, plus output tokens) per tier group;
+  all-task (36) rows for every measure; `results/tokens_cost/r1_tiers_total.csv` (per-tier
+  aggregate change in total and output tokens, six tasks per cell, descriptive). Its sign-flip
+  p-values test the log of task means and are not cited (note in the header).
+- New `R/token_estimands.R` (`results/token_estimands/{main,new_arms}.csv`): typical-task
+  change exp(mean task-level difference of mean run-level logs) - 1 with the pre-registered
+  sign-flip test (output-token p-values copied from the clustered outputs after an exact
+  match of the estimates), and aggregate change (ratio of totals) with a new permutation test
+  that swaps arms within tasks (exact 2^n for n <= 20, 100,000 draws for n = 36). The two
+  differ in sign for total tokens over all 36 tasks for Opus (+6.9% typical, -1.7% aggregate)
+  and qwen3-coder (+4.4%, -5.2%); every main-experiment and new-arm value validated against
+  the pre-registered files.
+- `R/interaction_checks.R`: B = 100,000 permutations (smallest p 1e-5); per-tier limits
+  (`results/interaction_checks/tier_limits.csv`): six tasks give a smallest two-sided
+  sign-flip p of 0.03125, Holm over six tiers 0.1875, MDE 1.4248 SD of the task-level
+  differences (16.7% of output tokens for Opus, 34.7 points of correctness for qwen2.5-coder).
+  Pooled permutation p: 1e-5 (tokens, strict), 2e-5 (lenient); the F and Kruskal-Wallis
+  decisions agree with the permutation decision in all 34 per-model tests, Welch in all 15
+  where defined.
+- `R/analyze_hierarchical_freq.R` rewritten (seed 20261028): token outcomes are counts
+  (output tokens; total tokens for the main experiment). Poisson GLMM fitted first (Pearson
+  dispersion 1.4 to 519 for the main experiment's output tokens, 0.7 to 141 for total tokens,
+  up to 1,304 in the new arms); reported model `glmer.nb(y ~ trt + (1 + trt | task_id))`
+  (Wald z, theta, dispersion 0.61 to 2.12, randomized quantile residuals); backup quasi-Poisson
+  GLM with task fixed effects and CR2 (Satterthwaite) where NB failed (9, all new arms, 3 vs
+  13 replicates) or was singular (1); log LMM (Kenward-Roger) and log CR2 kept as checks;
+  correctness unchanged (LPM REML KR, CR2). Task-level reference for tokens is now the
+  typical-task estimand with its sign-flip p (`results/token_estimands/main.csv`).
+  Agreement with the task-level Holm decisions: reported model 80 of 89 (main 26 of 26,
+  decomposition 21 of 24, misplaced 33 of 39), direction 88 of 89 (the one exception
+  qwen3-coder caller-line tokens, -1.7% vs +1.1%, neither significant); CR2 check 73 of 89
+  (main 20 of 26); log LMM 38 of 38 token comparisons. LMM singular 42 of 89 (28 correlation
+  at +-1, 14 variance at zero), 1 failed. Disagreements: llama3.1's six new-arm correctness
+  effects (8.5 points) and three new-arm token contrasts where the backup stands in (gemma4
+  format -17.2%, gemma4 return line +24.7%, llama3.1 offset +227.6%). Diagnostics:
+  `qq_main_tokens_raw.csv` (raw-scale LMM), `nb_resid_main.csv`, `boxcox.csv` (exponents
+  Opus -0.10, Sonnet -0.65, qwen2.5-coder 0.10, qwen3-coder -0.50, llama3.1 -0.65, gemma3
+  0.30, gemma4 0.55).
+- `R/paper_numbers_r1.R`: B29 to B31, B34, B36, B37, B39, B40 recomputed for the new methods;
+  new B41 (all-task both estimands), B42 (new arms both estimands), B43 (per-tier totals), B44
+  (per-tier limits), B30b (count-fit summary). 45 blocks; 750 of 750 manuscript numbers match.
+- `R/figures_r1.R`: main figure 2 x 2 (total tokens, output tokens, hosted cost via the API by
+  tier group, correctness); tier figure 2 x 2 with the legend in the fourth cell (total tokens,
+  output tokens, correctness); three diagnostic figures (raw LMM, log LMM with Box-Cox
+  exponent, negative-binomial quantile residuals; QQ and residuals against fitted per model).
+- Citation audit addendum (`paper/citation_audit.md`): Box and Cox 1964, Ver Hoef and Boveng
+  2007, Dunn and Smyth 1996, Hilbe 2011, verified on Crossref.

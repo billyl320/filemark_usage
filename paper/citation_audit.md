@@ -197,3 +197,15 @@ course notes from Penn State STAT 503 and Purdue STAT 514 reproduce from the boo
 14.4 of the 8th edition); the paper cites the 10th edition without a section number.
 References no longer cited after the switch to the frequentist check: `chung_nondegenerate_2013`
 and `gelman_weakly_2008` (entries kept in `main_r1.bib`).
+
+## Addendum 2026-10-28 (FileMark round 3): count models and the transformation
+
+Verified against Crossref metadata (DOI resolves to the record) before being added to
+`main_r1.bib` and cited in Appendices A.5 and B.
+
+| Key | Reference | Verified | Used for |
+|---|---|---|---|
+| box_analysis_1964 | Box, G. E. P. and Cox, D. R. (1964). An Analysis of Transformations. J. R. Stat. Soc. B 26(2):211-243. DOI 10.1111/j.2517-6161.1964.tb00553.x | Crossref | Box-Cox exponent per model (Appendix B) |
+| verhoef_quasipoisson_2007 | Ver Hoef, J. M. and Boveng, P. L. (2007). Quasi-Poisson vs. Negative Binomial Regression: How Should We Model Overdispersed Count Data? Ecology 88(11):2766-2772. DOI 10.1890/07-0043.1 | Crossref | Quasi-Poisson backup (Appendix A.5) |
+| dunn_randomized_1996 | Dunn, P. K. and Smyth, G. K. (1996). Randomized Quantile Residuals. J. Comput. Graph. Stat. 5(3):236-244. DOI 10.1080/10618600.1996.10474708 | Crossref | Negative-binomial residual diagnostics (Appendix B) |
+| hilbe_negative_2011 | Hilbe, J. M. (2011). Negative Binomial Regression, 2nd ed. Cambridge University Press. DOI 10.1017/CBO9780511973420, ISBN 9780521198158 | Crossref | Negative-binomial model and overdispersion (Appendix A.5) |

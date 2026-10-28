@@ -1,0 +1,84 @@
+Token estimands (2026-10-28 08:38): main experiment 105 contrasts, new arms 35 contrasts
+Main experiment, all tasks (typical task | aggregate):
+  claude-opus        output tokens    typ -14.7 (-17.4, -11.9) pH 0.014 | agg -22.5 (-25.6, -19.3) pH 0.0006
+  claude-opus        total tokens     typ +6.9 (+5.3, +8.6) pH 0.047 | agg -1.7 (-2.9, -0.5) pH 0.44
+  claude-opus        cost via API     typ -4.5 (-6.8, -1.9) pH 0.2 | agg -12.8 (-15.2, -10.4) pH 0.0006
+  claude-opus        cost as run      typ -0.0 (-0.6, +0.6) pH 0.99 | agg -2.4 (-3.2, -1.5) pH 0.031
+  claude-opus        seconds per call typ -10.6 (-12.7, -8.4) pH 0.027 | agg -16.7 (-19.5, -13.8) pH 0.00075
+  claude-sonnet      output tokens    typ -50.5 (-53.8, -47.1) pH 7e-05 | agg -57.5 (-61.3, -53.0) pH 7e-05
+  claude-sonnet      total tokens     typ -4.2 (-6.4, -2.0) pH 0.62 | agg -11.7 (-14.3, -9.1) pH 0.001
+  claude-sonnet      cost via API     typ -26.6 (-29.8, -23.3) pH 4e-05 | agg -36.0 (-40.1, -31.6) pH 2e-05
+  claude-sonnet      cost as run      typ -4.5 (-5.7, -3.5) pH 0.0017 | agg -6.7 (-8.2, -5.3) pH 0.00024
+  claude-sonnet      seconds per call typ -39.2 (-42.6, -35.6) pH 7e-05 | agg -46.7 (-50.9, -42.0) pH 7e-05
+  qwen3-coder:30b    output tokens    typ -16.7 (-28.4, -4.9) pH 0.13 | agg -44.0 (-61.0, -15.1) pH 0.03
+  qwen3-coder:30b    total tokens     typ +4.4 (-2.9, +10.7) pH 0.78 | agg -5.2 (-13.8, +3.1) pH 0.46
+  qwen3-coder:30b    cost via API     typ NA (NA, NA) pH NA | agg NA (NA, NA) pH NA
+  qwen3-coder:30b    cost as run      typ NA (NA, NA) pH NA | agg NA (NA, NA) pH NA
+  qwen3-coder:30b    seconds per call typ -16.0 (-28.0, -4.4) pH 0.16 | agg -44.5 (-61.2, -14.2) pH 0.039
+  qwen2.5-coder:14b  output tokens    typ -7.9 (-15.8, +0.5) pH 0.28 | agg -10.0 (-16.1, -3.7) pH 0.038
+  qwen2.5-coder:14b  total tokens     typ +12.2 (+11.2, +13.2) pH 7e-05 | agg +4.9 (+4.2, +5.6) pH 7e-05
+  qwen2.5-coder:14b  cost via API     typ NA (NA, NA) pH NA | agg NA (NA, NA) pH NA
+  qwen2.5-coder:14b  cost as run      typ NA (NA, NA) pH NA | agg NA (NA, NA) pH NA
+  qwen2.5-coder:14b  seconds per call typ -6.7 (-14.3, +1.6) pH 0.44 | agg -10.6 (-16.9, -3.9) pH 0.049
+  gemma4:26b         output tokens    typ -10.1 (-15.0, -5.3) pH 0.053 | agg -12.9 (-15.8, -10.1) pH 0.00024
+  gemma4:26b         total tokens     typ -2.1 (-6.2, +1.8) pH 0.78 | agg -5.7 (-7.5, -3.9) pH 0.0033
+  gemma4:26b         cost via API     typ NA (NA, NA) pH NA | agg NA (NA, NA) pH NA
+  gemma4:26b         cost as run      typ NA (NA, NA) pH NA | agg NA (NA, NA) pH NA
+  gemma4:26b         seconds per call typ -9.5 (-14.3, -4.8) pH 0.075 | agg -12.6 (-15.5, -9.9) pH 0.00024
+  llama3.1:latest    output tokens    typ -7.7 (-16.6, +2.4) pH 0.73 | agg +1.4 (-20.9, +29.5) pH 0.94
+  llama3.1:latest    total tokens     typ +14.7 (+12.6, +16.9) pH 7e-05 | agg +5.9 (+2.9, +9.3) pH 0.018
+  llama3.1:latest    cost via API     typ NA (NA, NA) pH NA | agg NA (NA, NA) pH NA
+  llama3.1:latest    cost as run      typ NA (NA, NA) pH NA | agg NA (NA, NA) pH NA
+  llama3.1:latest    seconds per call typ -6.2 (-14.4, +3.6) pH 0.88 | agg -0.2 (-23.0, +28.0) pH 0.99
+  gemma3:27b         output tokens    typ -0.4 (-3.0, +2.0) pH 0.81 | agg +1.7 (+0.1, +3.4) pH 0.42
+  gemma3:27b         total tokens     typ +11.4 (+10.0, +12.5) pH 7e-05 | agg +4.2 (+3.5, +5.1) pH 7e-05
+  gemma3:27b         cost via API     typ NA (NA, NA) pH NA | agg NA (NA, NA) pH NA
+  gemma3:27b         cost as run      typ NA (NA, NA) pH NA | agg NA (NA, NA) pH NA
+  gemma3:27b         seconds per call typ +0.3 (-2.1, +2.5) pH 0.88 | agg +1.9 (+0.3, +3.6) pH 0.21
+Main experiment: contrasts whose two estimands differ in sign or in Holm decision:
+             model group         quantity typ_change typ_p_holm agg_change
+       claude-opus   all     total tokens   0.068900     0.0466   -0.01708
+       claude-opus   all     cost via API  -0.044800     0.1954   -0.12762
+       claude-opus   all      cost as run  -0.000123     0.9891   -0.02351
+     claude-sonnet   all     total tokens  -0.042164     0.6246   -0.11654
+     claude-sonnet T1-T3     cost via API   0.003880     0.8420   -0.00594
+   qwen3-coder:30b   all    output tokens  -0.167022     0.1349   -0.44016
+   qwen3-coder:30b   all     total tokens   0.044400     0.7762   -0.05222
+   qwen3-coder:30b   all seconds per call  -0.160239     0.1638   -0.44485
+   qwen3-coder:30b T4-T6    output tokens  -0.289453     0.2052   -0.55404
+   qwen3-coder:30b T4-T6 seconds per call  -0.288051     0.1936   -0.54789
+ qwen2.5-coder:14b   all    output tokens  -0.079465     0.2823   -0.10046
+ qwen2.5-coder:14b   all seconds per call  -0.066549     0.4397   -0.10583
+ qwen2.5-coder:14b T4-T6    output tokens  -0.156838     0.2463   -0.25049
+ qwen2.5-coder:14b T4-T6 seconds per call  -0.142338     0.2839   -0.24303
+        gemma4:26b   all    output tokens  -0.100805     0.0533   -0.12932
+        gemma4:26b   all     total tokens  -0.021214     0.7762   -0.05663
+        gemma4:26b   all seconds per call  -0.095289     0.0746   -0.12627
+        gemma4:26b T1-T3     total tokens   0.049952     0.4034   -0.00603
+   llama3.1:latest   all    output tokens  -0.077407     0.7303    0.01373
+   llama3.1:latest T4-T6    output tokens  -0.153991     0.3438    0.01225
+   llama3.1:latest T4-T6     total tokens   0.083917     0.0378    0.04171
+        gemma3:27b   all    output tokens  -0.004109     0.8070    0.01694
+ agg_p_holm
+    0.43960
+    0.00060
+    0.03059
+    0.00100
+    0.60914
+    0.02972
+    0.45853
+    0.03880
+    0.04504
+    0.03607
+    0.03816
+    0.04920
+    0.04504
+    0.03607
+    0.00024
+    0.00332
+    0.00024
+    0.91134
+    0.93552
+    0.96717
+    0.21425
+    0.42034

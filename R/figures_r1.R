@@ -29,21 +29,35 @@ dir_x <- function(better = c("left", "right")) {
   mtext(if (better == "left") "worse →" else "better →", side = 1, line = 3.0, at = u[2], adj = 1, cex = 0.8, col = "grey25")
 }
 
-# ---- 1. main experiment: output tokens and correctness per model ------------------------
+# ---- 1. main experiment: total tokens, output tokens, hosted cost, correctness per model ----
+# token and cost panels show the typical-task change (the quantity the pre-registered sign-flip
+# test addresses) with its 95% cluster-bootstrap interval; the tables also give the aggregate
 l <- rd("results/clustered/r1_lenient_models.csv"); s <- rd("results/clustered/r1_strict_models.csv")
+te <- rd("results/token_estimands/main.csv")
 ms <- rev(MODELS); l <- l[match(ms, l$model), ]; s <- s[match(ms, s$model), ]
-open_fig("fig_r1_main.png", 5.4, 3.2)
-layout(matrix(c(1, 1, 2, 3), 2, byrow = TRUE), heights = c(0.13, 0.87))
+eff_panel <- function(q, group, models, xlim, title, xlab, better, grid) {
+  e <- te[te$quantity == q & te$group %in% group & te$model %in% models, ]; e <- e[order(match(e$model, models)), ]
+  if (length(group) > 1) { e <- e[order(match(e$model, models), match(e$group, rev(group))), ]; lab <- paste(LABEL[e$model], e$group) } else lab <- LABEL[e$model]
+  y <- seq_len(nrow(e))
+  plot(100 * e$typ_change, y, xlim = xlim, ylim = c(0.6, length(y) + 0.4), yaxt = "n", type = "n", xlab = xlab, ylab = "", cex.lab = 0.95, cex.axis = 0.9)
+  grid_v(grid); abline(v = 0, col = "grey40", lwd = 1.2)
+  text(0, length(y) + 0.35, "no change", pos = if (par("usr")[2] > 0.4 * diff(par("usr")[1:2])) 4 else 2, cex = 0.85, col = "grey30")
+  segments(100 * e$typ_lo, y, 100 * e$typ_hi, y, lwd = 2)
+  points(100 * e$typ_change, y, pch = ifelse(!is.na(e$typ_p_holm) & e$typ_p_holm < 0.05, 19, 1), cex = 1.4)
+  axis(2, at = y, labels = lab, las = 1, tick = FALSE, cex.axis = 0.9); dir_x(better)
+  mtext(title, side = 3, line = 0.3, adj = 0, cex = 0.85)
+}
+open_fig("fig_r1_main.png", 5.4, 5.8)
+layout(matrix(c(1, 1, 2, 3, 4, 5), 3, byrow = TRUE), heights = c(0.08, 0.46, 0.46))
 key_strip(legend = c("Holm p < 0.05", "Holm p ≥ 0.05", "control", "treatment (FileMark)"),
           pch = c(19, 1, 1, 19), col = c("black", "black", "grey45", "steelblue4"), pt.cex = 1.4)
-par(mar = c(4.3, 7.4, 1.6, 0.6), mgp = c(1.9, 0.6, 0))
-plot(100 * l$tok_change, seq_along(ms), xlim = c(-70, 40), ylim = c(0.6, length(ms) + 0.4), yaxt = "n", type = "n",
-     xlab = "Output tokens, treatment vs control (%)", ylab = "", cex.lab = 0.95, cex.axis = 0.9)
-grid_v(seq(-60, 40, 20)); abline(v = 0, col = "grey40", lwd = 1.2)
-text(0, length(ms) + 0.35, "no change", pos = 4, cex = 0.85, col = "grey30")
-segments(100 * l$tok_ci_lo, seq_along(ms), 100 * l$tok_ci_hi, seq_along(ms), lwd = 2)
-points(100 * l$tok_change, seq_along(ms), pch = ifelse(l$tok_p_signflip_holm < 0.05, 19, 1), cex = 1.4)
-ylab_models(ms); dir_x("left"); mtext("(a) output tokens (95% CI)", side = 3, line = 0.3, adj = 0, cex = 0.85)
+par(mar = c(4.3, 7.6, 1.6, 0.6), mgp = c(1.9, 0.6, 0))
+eff_panel("total tokens", "all", ms, c(-30, 30), "(a) total tokens, typical task (95% CI)", "Total tokens, treatment vs control (%)", "left", seq(-30, 30, 10))
+par(mar = c(4.3, 7.6, 1.6, 0.6))
+eff_panel("output tokens", "all", ms, c(-70, 40), "(b) output tokens, typical task (95% CI)", "Output tokens, treatment vs control (%)", "left", seq(-60, 40, 20))
+par(mar = c(4.3, 7.6, 1.6, 0.6))
+eff_panel("cost via API", c("T1-T3", "T4-T6"), c("claude-sonnet", "claude-opus"), c(-60, 30), "(c) hosted cost via the API, by tier group",
+          "Cost of a call, treatment vs control (%)", "left", seq(-60, 30, 15))
 par(mar = c(4.3, 1.2, 1.6, 0.8))
 plot(l$cor_ctrl, seq_along(ms), xlim = c(0, 1), ylim = c(0.6, length(ms) + 0.4), yaxt = "n", type = "n",
      xlab = "Share of runs correct (lenient scoring)", ylab = "", cex.lab = 0.95, cex.axis = 0.9)
@@ -51,36 +65,38 @@ grid_v(seq(0, 1, 0.2)); segments(l$cor_ctrl, seq_along(ms), l$cor_treat, seq_alo
 points(l$cor_ctrl, seq_along(ms), pch = 1, cex = 1.4, col = "grey45", lwd = 1.5)
 points(l$cor_treat, seq_along(ms), cex = 1.4, col = "steelblue4", lwd = 1.5,
        pch = ifelse(l$cor_p_signflip_holm < 0.05 & s$cor_p_signflip_holm < 0.05, 19, 1))
-dir_x("right"); mtext("(b) correctness", side = 3, line = 0.3, adj = 0, cex = 0.85)
+axis(2, at = seq_along(ms), labels = LABEL[ms], las = 1, tick = FALSE, cex.axis = 0.9)
+dir_x("right"); mtext("(d) correctness", side = 3, line = 0.3, adj = 0, cex = 0.85)
 dev.off()
 
-# ---- 2. effect by size tier ------------------------------------------------------------
-tr <- rd("results/clustered/r1_lenient_tiers.csv"); tiers <- paste0("T", 1:6)
+# ---- 2. effect by size tier (descriptive, aggregate change per tier) ---------------------
+tr <- rd("results/clustered/r1_lenient_tiers.csv"); tt <- rd("results/tokens_cost/r1_tiers_total.csv"); tiers <- paste0("T", 1:6)
 pchs <- setNames(c(17, 2, 15, 0, 19, 1, 4), MODELS)            # family pairs: filled/open symbol
 ltys <- setNames(c(1, 1, 1, 1, 2, 2, 4), MODELS)
 cols <- setNames(c("black", "black", "steelblue4", "steelblue4", "darkorange3", "darkorange3", "#6a3d9a"), MODELS)
-open_fig("fig_r1_tier.png", 5.4, 3.0)
-layout(matrix(c(1, 1, 2, 3), 2, byrow = TRUE), heights = c(0.2, 0.8))
-par(mar = c(0, 0, 0, 0)); plot.new()
-legend("center", ncol = 4, bty = "n", cex = 0.85, legend = LABEL[MODELS], pch = pchs, lty = ltys, col = cols, pt.cex = 1.4, lwd = 2)
-for (panel in c("tok", "cor")) {
+open_fig("fig_r1_tier.png", 5.4, 5.6)
+layout(matrix(1:4, 2, byrow = TRUE))
+for (panel in c("tot", "tok", "cor")) {
   par(mar = c(3.2, 3.6, 1.6, 3.2), mgp = c(2.1, 0.6, 0), las = 1)
-  yl <- if (panel == "tok") c(-90, 100) else c(-25, 100)
+  yl <- switch(panel, tot = c(-40, 40), tok = c(-90, 100), cor = c(-25, 100))
   plot(NA, xlim = c(1, 6), ylim = yl, xaxt = "n", xlab = "Size tier (Table 1)", cex.lab = 0.95, cex.axis = 0.9,
-       ylab = if (panel == "tok") "Output tokens, change (%)" else "Correct runs, difference (points)")
+       ylab = switch(panel, tot = "Total tokens, change (%)", tok = "Output tokens, change (%)", cor = "Correct runs, difference (points)"))
   axis(1, at = 1:6, labels = tiers, cex.axis = 0.9)
   abline(h = 0, col = "grey40", lwd = 1.2); mtext("no\nchange", side = 4, at = 0, las = 1, line = 0.2, cex = 0.8, col = "grey30")
   # direction labels: fewer tokens and more correct runs are better
-  mtext(if (panel == "tok") "↑ worse" else "↑ better", side = 4, at = yl[2] - 6, las = 1, line = 0.2, cex = 0.8, col = "grey25")
-  mtext(if (panel == "tok") "↓ better" else "↓ worse", side = 4, at = yl[1] + 4, las = 1, line = 0.2, cex = 0.8, col = "grey25")
-  for (m in MODELS) { x <- tr[tr$model == m, ]; x <- x[match(tiers, x$tier), ]
-    y <- 100 * (if (panel == "tok") x$tok_change else x$cor_diff)
-    cap <- y > yl[2] - 5; yp <- pmin(y, yl[2] - 5)   # off-scale values are capped and labelled
+  mtext(if (panel == "cor") "↑ better" else "↑ worse", side = 4, at = yl[2] - 0.05 * diff(yl), las = 1, line = 0.2, cex = 0.8, col = "grey25")
+  mtext(if (panel == "cor") "↓ worse" else "↓ better", side = 4, at = yl[1] + 0.04 * diff(yl), las = 1, line = 0.2, cex = 0.8, col = "grey25")
+  for (m in MODELS) {
+    y <- if (panel == "tot") { x <- tt[tt$model == m, ]; 100 * x$total_tokens_api_change[match(tiers, x$tier)] } else {
+      x <- tr[tr$model == m, ]; x <- x[match(tiers, x$tier), ]; 100 * (if (panel == "tok") x$tok_change else x$cor_diff) }
+    cap <- y > yl[2] - 0.05 * diff(yl); yp <- pmin(y, yl[2] - 0.05 * diff(yl))   # off-scale values are capped and labelled
     lines(1:6, yp, lty = ltys[m], col = cols[m], lwd = 2); points(1:6, yp, pch = pchs[m], col = cols[m], cex = 1.4)
-    for (k in which(cap)) { arrows(k, yp[k] - 18, k, yp[k], length = 0.06, col = cols[m], lwd = 2)
-      text(k, yp[k] - 22, sprintf("%+.0f%%", y[k]), pos = 4, cex = 0.85, col = cols[m]) } }
-  mtext(if (panel == "tok") "(a) output tokens" else "(b) correctness (lenient)", side = 3, line = 0.3, adj = 0, cex = 0.85)
+    for (k in which(cap)) { arrows(k, yp[k] - 0.1 * diff(yl), k, yp[k], length = 0.06, col = cols[m], lwd = 2)
+      text(k, yp[k] - 0.12 * diff(yl), sprintf("%+.0f%%", y[k]), pos = 4, cex = 0.85, col = cols[m]) } }
+  mtext(switch(panel, tot = "(a) total tokens", tok = "(b) output tokens", cor = "(c) correctness (lenient)"), side = 3, line = 0.3, adj = 0, cex = 0.85)
 }
+par(mar = c(0, 0, 0, 0)); plot.new()
+legend("center", ncol = 2, bty = "n", cex = 0.9, legend = LABEL[MODELS], pch = pchs, lty = ltys, col = cols, pt.cex = 1.4, lwd = 2)
 dev.off()
 
 # ---- 3 and 4. new arms: effects with 95% CIs ------------------------------------------------
@@ -169,21 +185,27 @@ for (i in seq_len(nrow(sl))) {
 }
 dev.off()
 
-# ---- 6. hierarchical robustness check: residual diagnostics of the token models -----------
-# QQ plot and residuals against fitted values for each main-experiment token model
-# (R/analyze_hierarchical_freq.R; standardized conditional residuals of log(out + 1)).
-qq <- rd("results/hierarchical_freq/qq_main_tokens.csv")
-open_fig("fig_r1_hier_qq.png", 5.4, 6.4)   # cleveland: diagnostic plot, no better or worse direction
-layout(matrix(1:16, 4, byrow = TRUE))
-for (m in MODELS) {
-  r <- qq[qq$model == m, ]; q <- qqnorm(r$resid, plot.it = FALSE)
-  par(mar = c(2.9, 3.0, 1.5, 0.5), mgp = c(1.8, 0.5, 0), las = 1)
-  plot(q$x, q$y, pch = 1, cex = 0.5, col = "grey35", xlab = "Normal quantile", ylab = "Residual", cex.lab = 0.9, cex.axis = 0.85)   # cleveland: hundreds of residuals; small symbols keep them apart
-  abline(0, 1, col = "firebrick", lwd = 1.5); text(par("usr")[1], par("usr")[4], "normal line", adj = c(-0.05, 1.3), cex = 0.85, col = "firebrick")
-  mtext(paste(LABEL[m], "QQ"), side = 3, line = 0.2, adj = 0, cex = 0.8)
-  plot(r$fitted, r$resid, pch = 1, cex = 0.5, col = "grey35", xlab = "Fitted log tokens", ylab = "Residual", cex.lab = 0.9, cex.axis = 0.85)   # cleveland: hundreds of residuals; small symbols keep them apart
-  abline(h = 0, col = "firebrick", lwd = 1.5); text(par("usr")[1], 0, "zero", adj = c(-0.1, -0.5), cex = 0.85, col = "firebrick")
-  mtext("residual vs fitted", side = 3, line = 0.2, adj = 0, cex = 0.8)
+# ---- 6. hierarchical robustness check: residual diagnostics, one row per model -------------
+# three figures with the same layout (R/analyze_hierarchical_freq.R): the linear mixed model
+# on the raw token scale (before), on the log scale (after; Box-Cox exponent in the row label),
+# and the negative-binomial model's randomized quantile residuals
+bx <- rd("results/hierarchical_freq/boxcox.csv")
+diag_fig <- function(file, dat, xcol, xlab, rowlab) {
+  open_fig(file, 5.4, 7.4)   # cleveland: diagnostic plot, no better or worse direction
+  layout(matrix(1:14, 7, byrow = TRUE), heights = c(rep(1, 6), 1.3))
+  for (i in seq_along(MODELS)) { m <- MODELS[i]; r <- dat[dat$model == m, ]; q <- qqnorm(r$resid, plot.it = FALSE); last <- i == length(MODELS)
+    par(mar = c(if (last) 3.0 else 1.2, 3.4, 1.4, 0.5), mgp = c(1.7, 0.45, 0), las = 1)
+    plot(q$x, q$y, pch = 1, cex = 0.4, col = "grey35", xlab = if (last) "Normal quantile" else "", ylab = "Residual", cex.lab = 0.85, cex.axis = 0.8, xaxt = if (last) "s" else "n")   # cleveland: hundreds of residuals; small symbols keep them apart
+    abline(0, 1, col = "firebrick", lwd = 1.5); text(par("usr")[1], par("usr")[4], "normal line", adj = c(-0.05, 1.3), cex = 0.8, col = "firebrick")
+    mtext(rowlab(m), side = 3, line = 0.15, adj = 0, cex = 0.78)
+    plot(r[[xcol]], r$resid, pch = 1, cex = 0.4, col = "grey35", xlab = if (last) xlab else "", ylab = "Residual", cex.lab = 0.85, cex.axis = 0.8, xaxt = if (last) "s" else "n")   # cleveland: hundreds of residuals; small symbols keep them apart
+    abline(h = 0, col = "firebrick", lwd = 1.5); text(par("usr")[1], 0, "zero", adj = c(-0.1, -0.5), cex = 0.8, col = "firebrick")
+    mtext("residuals against fitted values", side = 3, line = 0.15, adj = 0, cex = 0.78) }
+  dev.off()
 }
-dev.off()
+diag_fig("fig_r1_hier_raw.png", rd("results/hierarchical_freq/qq_main_tokens_raw.csv"), "fitted", "Fitted output tokens", function(m) paste(LABEL[m], "QQ, raw scale"))   # cleveland: diagnostic plot, no better or worse direction
+diag_fig("fig_r1_hier_qq.png", rd("results/hierarchical_freq/qq_main_tokens.csv"), "fitted", "Fitted log output tokens",   # cleveland: diagnostic plot, no better or worse direction
+         function(m) sprintf("%s QQ, log scale (Box–Cox exponent %.2f)", LABEL[m], bx$lambda[bx$model == m]))
+nbr <- rd("results/hierarchical_freq/nb_resid_main.csv"); names(nbr)[names(nbr) == "qresid"] <- "resid"
+diag_fig("fig_r1_hier_nb.png", nbr, "fitted_log_mean", "Fitted log mean count", function(m) paste(LABEL[m], "QQ, negative-binomial quantile residuals"))   # cleveland: diagnostic plot, no better or worse direction
 cat("wrote", length(list.files(plotdir, pattern = "^fig_r1_")), "figures to", plotdir, "\n")

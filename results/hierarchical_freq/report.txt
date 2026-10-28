@@ -1,114 +1,121 @@
-Frequentist hierarchical check (2026-10-23 09:56): 82 LMM fits, singular 42 (correlation at +-1 28, variance at zero 14), with warnings 7, KR test failed 1
+Frequentist hierarchical check (2026-10-28 09:07): 39 count fits (NB: 30 converged, 1 singular, 9 with warnings, backup used 10; Poisson dispersion 0.0 to 1304.4, NB dispersion 0.61 to 2.12); 89 LMM fits, 42 singular
 Agreement with the task-level decisions (Holm p < 0.05), by experiment:
-        experiment testable kr_decisions_agree kr_directions_agree
-   main experiment       19                 19                  17
-     decomposition       24                 22                  24
- misplaced anchors       38                 34                  38
-               all       81                 75                  79
- kr_directions_comparable cr2_testable cr2_decisions_agree cr2_directions_agree
-                       19           19                  19                   17
-                       24           24                  22                   24
-                       38           39                  35                   39
-                       81           82                  76                   80
- kr_tests_failed singular_fits fits
-               0             5   19
-               0             8   24
-               1            29   39
-               1            42   82
-KR disagreements:
+        experiment rep_testable rep_agree rep_dir_agree rob_testable rob_agree
+   main experiment           26        26            26           26        20
+     decomposition           24        21            24           24        21
+ misplaced anchors           39        33            38           39        32
+               all           89        80            88           89        73
+ rob_dir_agree loglmm_token_testable loglmm_token_agree nb_fits nb_singular
+            22                    14                 14      14           0
+            23                    10                 10       8           0
+            38                    14                 14       8           1
+            83                    38                 38      30           1
+ nb_backup_used lmm_fits lmm_singular lmm_failed
+              0       26            5          0
+              2       24            8          0
+              8       39           29          1
+             10       89           42          1
+Reported-model disagreements:
  family                   contrast           model           outcome
     E-A A1 format at fixed wording llama3.1:latest  correct (strict)
     E-A A1 format at fixed wording llama3.1:latest correct (lenient)
+    E-A A1 format at fixed wording      gemma4:26b     output tokens
+    E-B           off5 vs accurate llama3.1:latest     output tokens
     E-B           off5 vs accurate llama3.1:latest  correct (strict)
     E-B           off5 vs accurate llama3.1:latest correct (lenient)
     E-B        symptom vs accurate llama3.1:latest  correct (strict)
     E-B        symptom vs accurate llama3.1:latest correct (lenient)
- task_level_p_holm kr_p_holm singular
-        0.01953125 0.2492974     TRUE
-        0.01953125 0.2492974     TRUE
-        0.01953125 0.3323883     TRUE
-        0.01953125 0.3323883     TRUE
-        0.01953125 0.3323883     TRUE
-        0.01953125 0.3323883     TRUE
-CR2 disagreements:
- family                   contrast           model           outcome
-    E-A A1 format at fixed wording llama3.1:latest  correct (strict)
-    E-A A1 format at fixed wording llama3.1:latest correct (lenient)
-    E-B           off5 vs accurate llama3.1:latest  correct (strict)
-    E-B           off5 vs accurate llama3.1:latest correct (lenient)
-    E-B        symptom vs accurate llama3.1:latest  correct (strict)
-    E-B        symptom vs accurate llama3.1:latest correct (lenient)
- task_level_p_holm cr2_p_holm
-        0.01953125  0.1313224
-        0.01953125  0.1313224
-        0.01953125  0.1050579
-        0.01953125  0.1050579
-        0.01953125  0.1050579
-        0.01953125  0.1050579
-Residual diagnostics, log-token fits (skewness, excess kurtosis, |resid|~fitted rho):
- family                   contrast             model resid_skew resid_exkurt
-   main       treatment vs control       claude-opus    0.93482         5.22
-   main       treatment vs control     claude-sonnet    0.62027         3.97
-   main       treatment vs control qwen2.5-coder:14b    3.42630        38.40
-   main       treatment vs control   qwen3-coder:30b    1.80785        53.42
-   main       treatment vs control   llama3.1:latest    2.41952        11.80
-   main       treatment vs control        gemma3:27b    2.72752        52.74
-   main       treatment vs control        gemma4:26b   -0.96484         3.59
-    E-A A1 format at fixed wording qwen2.5-coder:14b    1.53895        28.80
-    E-A A1 format at fixed wording   qwen3-coder:30b    0.00286        67.94
-    E-A A1 format at fixed wording   llama3.1:latest    1.73716         4.25
-    E-A A1 format at fixed wording        gemma3:27b   -4.05485        22.70
-    E-A A1 format at fixed wording        gemma4:26b   -1.98380         4.04
-    E-A A2 wording at fixed format qwen2.5-coder:14b    1.78354         7.32
-    E-A A2 wording at fixed format   qwen3-coder:30b    0.85785        10.35
-    E-A A2 wording at fixed format   llama3.1:latest    1.61453         4.27
-    E-A A2 wording at fixed format        gemma3:27b   -2.04834        18.43
-    E-A A2 wording at fixed format        gemma4:26b   -4.01811        17.46
-    E-B           off5 vs accurate qwen2.5-coder:14b   -1.55140        16.88
-    E-B           off5 vs accurate   qwen3-coder:30b    4.00128        43.50
-    E-B           off5 vs accurate   llama3.1:latest    1.66864         3.39
-    E-B           off5 vs accurate        gemma3:27b   -1.16015        19.09
-    E-B           off5 vs accurate        gemma4:26b   -2.03677         4.37
-    E-B         caller vs accurate qwen2.5-coder:14b    0.82115        13.92
-    E-B         caller vs accurate   qwen3-coder:30b   -6.92775       141.00
-    E-B         caller vs accurate   llama3.1:latest    1.76736         4.24
-    E-B         caller vs accurate        gemma3:27b   -5.26548        32.11
-    E-B         caller vs accurate        gemma4:26b   -2.02216         4.29
-    E-B        symptom vs accurate qwen2.5-coder:14b   -0.04131        12.08
-    E-B        symptom vs accurate   qwen3-coder:30b   -6.92874       141.01
-    E-B        symptom vs accurate   llama3.1:latest    1.77856         4.21
-    E-B        symptom vs accurate        gemma3:27b   -4.05748        22.72
-    E-B        symptom vs accurate        gemma4:26b   -2.02167         4.27
- hetero_rho sw_p_intercepts sw_p_slopes
-     0.0711        3.50e-03    3.56e-02
-     0.2716        2.03e-02    9.04e-05
-    -0.4308        1.28e-01    9.20e-05
-     0.1748        1.62e-03    4.31e-09
-    -0.1775        5.03e-03    4.13e-03
-    -0.0389        1.22e-02    5.09e-09
-    -0.4284        7.39e-05    2.05e-02
-     0.1304        8.55e-02    1.09e-02
-     0.1622        1.83e-03    4.63e-05
-     0.4567        4.22e-01    8.59e-01
-     0.3021        2.76e-04    6.38e-08
-    -0.4708        1.31e-01    1.31e-01
-    -0.1786        3.94e-01    6.73e-01
-     0.2349        5.87e-05    9.64e-04
-     0.0769        1.41e-01    1.41e-01
-     0.3205        4.46e-04    1.53e-06
-    -0.6081              NA    1.41e-04
-     0.4838        2.56e-01    6.67e-03
-     0.3385        6.06e-05    2.69e-05
-     0.3844        5.49e-01    3.08e-01
-    -0.6420        1.99e-04    8.59e-05
-    -0.6212        1.38e-01    1.38e-01
-     0.1786        2.03e-01    4.31e-01
-     0.2989        5.97e-05    1.04e-06
-     0.4050        4.89e-01    4.89e-01
-     0.2777        1.93e-04    1.93e-04
-    -0.5486        1.43e-01    1.43e-01
-     0.1833        1.88e-01    4.71e-01
-    -0.5163        5.97e-05    2.37e-08
-     0.3410        4.03e-01    5.57e-01
-     0.1726        2.03e-04    7.26e-08
-    -0.5636        1.39e-01    1.39e-01
+    E-B        symptom vs accurate      gemma4:26b     output tokens
+ task_level_p_holm                    rep_method rep_p_holm rob_p_holm
+      1.953125e-02 linear probability model (KR) 0.24929740 0.13132243
+      1.953125e-02 linear probability model (KR) 0.24929740 0.13132243
+      7.629395e-05    quasi-Poisson CR2 (backup) 0.11569299 0.11569299
+      1.678467e-04    quasi-Poisson CR2 (backup) 0.47667139 0.52963488
+      1.953125e-02 linear probability model (KR) 0.33238834 0.10505795
+      1.953125e-02 linear probability model (KR) 0.33238834 0.10505795
+      1.953125e-02 linear probability model (KR) 0.33238834 0.10505795
+      1.953125e-02 linear probability model (KR) 0.33238834 0.10505795
+      1.144409e-04    quasi-Poisson CR2 (backup) 0.06925677 0.08184891
+Robust-check disagreements:
+ family                   contrast             model           outcome
+   main       treatment vs control       claude-opus     output tokens
+   main       treatment vs control       claude-opus      total tokens
+   main       treatment vs control     claude-sonnet     output tokens
+   main       treatment vs control qwen2.5-coder:14b      total tokens
+   main       treatment vs control   llama3.1:latest      total tokens
+   main       treatment vs control        gemma4:26b     output tokens
+    E-A A1 format at fixed wording   llama3.1:latest  correct (strict)
+    E-A A1 format at fixed wording   llama3.1:latest correct (lenient)
+    E-A A1 format at fixed wording        gemma4:26b     output tokens
+    E-B           off5 vs accurate qwen2.5-coder:14b     output tokens
+    E-B           off5 vs accurate   llama3.1:latest     output tokens
+    E-B           off5 vs accurate   llama3.1:latest  correct (strict)
+    E-B           off5 vs accurate   llama3.1:latest correct (lenient)
+    E-B        symptom vs accurate   llama3.1:latest  correct (strict)
+    E-B        symptom vs accurate   llama3.1:latest correct (lenient)
+    E-B        symptom vs accurate        gemma4:26b     output tokens
+ task_level_p_holm rob_p_holm
+      1.421986e-02 0.25330587
+      4.663953e-02 0.66858947
+      6.999930e-05 0.25330587
+      6.999930e-05 0.21445077
+      6.999930e-05 0.66858947
+      5.334947e-02 0.02865558
+      1.953125e-02 0.13132243
+      1.953125e-02 0.13132243
+      7.629395e-05 0.11569299
+      1.144409e-04 0.34689173
+      1.678467e-04 0.52963488
+      1.953125e-02 0.10505795
+      1.953125e-02 0.10505795
+      1.953125e-02 0.10505795
+      1.953125e-02 0.10505795
+      1.144409e-04 0.08184891
+Main experiment, token models:
+             model       outcome pois_dispersion nb_theta nb_dispersion
+       claude-opus output tokens          67.190 2.18e+01         1.161
+       claude-opus  total tokens          16.870 2.05e+02         1.016
+     claude-sonnet output tokens         107.642 1.48e+01         1.048
+     claude-sonnet  total tokens          31.020 1.35e+02         0.996
+ qwen2.5-coder:14b output tokens          11.611 3.63e+01         1.524
+ qwen2.5-coder:14b  total tokens           0.706 5.48e+07         0.707
+   qwen3-coder:30b output tokens         133.908 1.33e+01         0.726
+   qwen3-coder:30b  total tokens          49.703 1.26e+02         0.957
+   llama3.1:latest output tokens         519.190 3.09e+00         1.870
+   llama3.1:latest  total tokens          97.299 6.60e+01         1.435
+        gemma3:27b output tokens           1.428 3.97e+03         0.729
+        gemma3:27b  total tokens           0.706 5.91e+04         0.610
+        gemma4:26b output tokens         206.765 1.77e+01         0.869
+        gemma4:26b  total tokens         141.177 3.54e+01         0.949
+ nb_effect nb_p_holm qp_effect qp_p_holm lmm_effect lmm_p_holm
+  -0.13866  1.08e-02   -0.2248   0.25331   -0.14683   1.29e-02
+   0.06791  3.21e-02   -0.0171   0.66859    0.06890   4.80e-02
+  -0.52533  5.29e-09   -0.5745   0.25331   -0.50464   4.45e-06
+  -0.04641  4.86e-01   -0.1165   0.23119   -0.04216   6.19e-01
+  -0.10389  6.33e-02   -0.1005   0.25331   -0.07947   2.86e-01
+   0.12029  4.95e-61    0.0492   0.21445    0.12192   6.50e-07
+  -0.22314  5.19e-02   -0.4402   0.17949   -0.16702   1.94e-01
+   0.03712  8.88e-01   -0.0522   0.66859    0.04440   7.02e-01
+  -0.04371  1.00e+00    0.0137   0.94067   -0.07741   7.23e-01
+   0.15631  1.10e-08    0.0589   0.66859    0.14661   1.52e-06
+  -0.00551  1.00e+00    0.0169   0.57376   -0.00411   7.80e-01
+   0.11248  2.67e-11    0.0424   0.00608    0.11351   9.90e-07
+  -0.08953  5.19e-02   -0.1292   0.02866   -0.10080   5.10e-02
+  -0.02107  8.88e-01   -0.0566   0.07687   -0.02123   7.02e-01
+Box-Cox exponent and residual diagnostics (raw LMM, log LMM, NB quantile residuals):
+             model lambda raw_skew raw_exkurt raw_rho   raw_sw log_skew
+       claude-opus  -0.10    5.228      60.00  0.5274 3.50e-38    0.935
+     claude-sonnet  -0.65    2.307      17.01  0.4800 3.62e-39    0.620
+ qwen2.5-coder:14b   0.10    7.389      86.12 -0.1889 5.49e-48    3.426
+   qwen3-coder:30b  -0.50    3.342      49.89  0.2392 8.02e-50    1.808
+   llama3.1:latest  -0.65    7.662      66.82  0.0693 5.70e-50    2.420
+        gemma3:27b   0.30   -4.094      44.33  0.4961 8.45e-51    2.728
+        gemma4:26b   0.55   -0.942       4.63 -0.0956 1.61e-23   -0.965
+ log_exkurt log_rho   log_sw nb_skew nb_exkurt  nb_rho    nb_sw
+       5.22  0.0711 6.05e-17   0.979      5.09  0.0981 2.89e-17
+       3.97  0.2716 4.51e-27   0.553      4.44  0.3667 7.84e-27
+      38.40 -0.4308 3.12e-44   2.537     27.38 -0.0884 2.60e-42
+      53.42  0.1748 3.91e-51  -3.527     40.07  0.3636 9.18e-51
+      11.80 -0.1775 2.12e-35   1.385      9.47  0.3592 1.10e-32
+      52.74 -0.0389 5.75e-50  -1.642     26.70 -0.3845 1.75e-48
+       3.59 -0.4284 3.82e-20  -0.667      2.88 -0.3940 4.74e-18

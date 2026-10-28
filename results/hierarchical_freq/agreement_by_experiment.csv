@@ -1,5 +1,5 @@
-"experiment","testable","kr_decisions_agree","kr_directions_agree","kr_directions_comparable","cr2_testable","cr2_decisions_agree","cr2_directions_agree","kr_tests_failed","singular_fits","fits"
-"main experiment",19,19,17,19,19,19,17,0,5,19
-"decomposition",24,22,24,24,24,22,24,0,8,24
-"misplaced anchors",38,34,38,38,39,35,39,1,29,39
-"all",81,75,79,81,82,76,80,1,42,82
+"experiment","rep_testable","rep_agree","rep_dir_agree","rob_testable","rob_agree","rob_dir_agree","loglmm_token_testable","loglmm_token_agree","nb_fits","nb_singular","nb_backup_used","lmm_fits","lmm_singular","lmm_failed"
+"main experiment",26,26,26,26,20,22,14,14,14,0,0,26,5,0
+"decomposition",24,21,24,24,21,23,10,10,8,0,2,24,8,0
+"misplaced anchors",39,33,38,39,32,38,14,14,8,1,8,39,29,1
+"all",89,80,88,89,73,83,38,38,30,1,10,89,42,1
