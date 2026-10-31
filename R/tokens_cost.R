@@ -24,6 +24,10 @@
 # Prices are backed out of the CLI cost records by least squares (exact fit):
 #   claude-opus-4-8: input 5, cache write (1 h) 10, cache read 0.5, output 25 $/Mtok
 #   claude-sonnet-5: input 3, cache write (1 h) 6,  cache read 0.3, output 15 $/Mtok
+# Note (FileMark round 4, 2026-10-31): the provider's pricing page lists Opus 4.8 at exactly these
+# prices and Sonnet 5 at 2, 4, 0.2, and 10 $/Mtok (its launch price, made standard; the planned
+# 3/15 never took effect). The CLI priced Sonnet at 1.5 times list for every token class; a common
+# factor cancels in every percentage change, so the analysis keeps the CLI's prices.
 
 args <- commandArgs(trailingOnly = TRUE)
 get_opt <- function(flag, default = NULL) { i <- which(args == flag)

@@ -1586,16 +1586,20 @@
 
 ### [B30b] Count-model fit summary (negative binomial for token counts): fits, convergence, singularity, backup use, Poisson and NB dispersion ratios
 # source: results/hierarchical_freq/estimates.csv
-                           item          n
-                     count fits 3.9000e+01
-                   NB converged 3.0000e+01
-                    NB singular 1.0000e+00
-                    backup used 1.0000e+01
-         Poisson dispersion min 1.0715e-03
-         Poisson dispersion max 1.3044e+03
-              NB dispersion min 6.1041e-01
-              NB dispersion max 2.1181e+00
- correctness fits, no variation 1.4000e+01
+                                        item          n
+                                  count fits 3.9000e+01
+                                NB converged 3.0000e+01
+                                 NB singular 1.0000e+00
+                                 backup used 1.0000e+01
+                      Poisson dispersion min 1.0715e-03
+                      Poisson dispersion max 1.3044e+03
+ Poisson dispersion, main output tokens, min 1.4284e+00
+ Poisson dispersion, main output tokens, max 5.1919e+02
+  Poisson dispersion, main total tokens, min 7.0616e-01
+  Poisson dispersion, main total tokens, max 1.4118e+02
+                           NB dispersion min 6.1041e-01
+                           NB dispersion max 2.1181e+00
+              correctness fits, no variation 1.4000e+01
 
 ### [B31] Hierarchical vs task-level: every comparison in which the reported model or the robust check differs from the task-level decision, or the direction differs (Holm p; % for tokens, points for correctness)
 # source: results/hierarchical_freq/agreement.csv
@@ -2278,4 +2282,53 @@
   7.3069   points
  29.2310 % tokens
  32.7740   points
+
+### [B45] Main experiment, run level: skewness (moment coefficient) of each outcome on the raw scale and on the log scale (log(count + 1) for tokens, log for seconds and cost), per model; FileMark round 4
+# source: results/scale/skewness.csv
+             model          outcome n_runs raw_skew log_skew
+       claude-opus    output tokens    936     1.96    -1.09
+       claude-opus     total tokens    936     0.97    -0.06
+       claude-opus seconds per call    936     2.02    -0.36
+       claude-opus     cost via API    936     1.09    -0.59
+     claude-sonnet    output tokens    936     2.94     0.14
+     claude-sonnet     total tokens    936     1.03     0.00
+     claude-sonnet seconds per call    936     3.11     1.01
+     claude-sonnet     cost via API    936     1.88    -0.29
+   qwen3-coder:30b    output tokens    936     5.49     0.01
+   qwen3-coder:30b     total tokens    936     0.96    -0.03
+   qwen3-coder:30b seconds per call    936     5.50     0.26
+ qwen2.5-coder:14b    output tokens    936     0.79    -0.24
+ qwen2.5-coder:14b     total tokens    936     1.03     0.08
+ qwen2.5-coder:14b seconds per call    936     1.14    -0.44
+        gemma4:26b    output tokens    935     0.05    -0.39
+        gemma4:26b     total tokens    935     0.48    -0.13
+        gemma4:26b seconds per call    936     0.07    -0.37
+        gemma3:27b    output tokens    936     0.73    -0.21
+        gemma3:27b     total tokens    936     0.87     0.02
+        gemma3:27b seconds per call    936     0.76    -0.17
+   llama3.1:latest    output tokens    936     7.64     0.79
+   llama3.1:latest     total tokens    936     1.11     0.08
+   llama3.1:latest seconds per call    936     7.92     0.96
+
+### [B46] Hosted cost via the API with the task prompt counted 1.0 (as reported), 1.3, or 1.5 times higher (tokenizer sensitivity): typical-task and aggregate change, %, and the prompt's mean share of the cost; FileMark round 4
+# source: results/tokens_cost/r1_cost_tokenizer_sensitivity.csv
+         model group prompt_factor typ_pct agg_pct prompt_share
+   claude-opus   all           1.0    -4.5   -12.8         0.29
+   claude-opus   all           1.3    -2.8   -11.0         0.34
+   claude-opus   all           1.5    -1.8   -10.0         0.37
+   claude-opus T1-T3           1.0    14.1    10.8         0.16
+   claude-opus T1-T3           1.3    14.9    11.5         0.20
+   claude-opus T1-T3           1.5    15.4    12.0         0.23
+   claude-opus T4-T6           1.0   -20.0   -19.1         0.42
+   claude-opus T4-T6           1.3   -17.7   -16.6         0.48
+   claude-opus T4-T6           1.5   -16.4   -15.3         0.51
+ claude-sonnet   all           1.0   -26.6   -36.0         0.36
+ claude-sonnet   all           1.3   -23.1   -32.1         0.41
+ claude-sonnet   all           1.5   -21.1   -29.9         0.43
+ claude-sonnet T1-T3           1.0     0.4    -0.6         0.17
+ claude-sonnet T1-T3           1.3     1.8     0.6         0.21
+ claude-sonnet T1-T3           1.5     2.6     1.3         0.23
+ claude-sonnet T4-T6           1.0   -46.3   -45.6         0.55
+ claude-sonnet T4-T6           1.3   -41.8   -40.4         0.60
+ claude-sonnet T4-T6           1.5   -39.3   -37.5         0.63
 

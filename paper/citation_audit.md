@@ -209,3 +209,15 @@ Verified against Crossref metadata (DOI resolves to the record) before being add
 | verhoef_quasipoisson_2007 | Ver Hoef, J. M. and Boveng, P. L. (2007). Quasi-Poisson vs. Negative Binomial Regression: How Should We Model Overdispersed Count Data? Ecology 88(11):2766-2772. DOI 10.1890/07-0043.1 | Crossref | Quasi-Poisson backup (Appendix A.5) |
 | dunn_randomized_1996 | Dunn, P. K. and Smyth, G. K. (1996). Randomized Quantile Residuals. J. Comput. Graph. Stat. 5(3):236-244. DOI 10.1080/10618600.1996.10474708 | Crossref | Negative-binomial residual diagnostics (Appendix B) |
 | hilbe_negative_2011 | Hilbe, J. M. (2011). Negative Binomial Regression, 2nd ed. Cambridge University Press. DOI 10.1017/CBO9780511973420, ISBN 9780521198158 | Crossref | Negative-binomial model and overdispersion (Appendix A.5) |
+
+## Addendum 2026-10-31 (FileMark round 4): pricing and the two estimands
+
+Verified on 2026-10-31 before being added to `main_r1.bib`.
+
+| Key | Reference | Verified | Used for |
+|---|---|---|---|
+| chen_frugalgpt_2024 | Chen, L., Zaharia, M., and Zou, J. (2024). FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance. Transactions on Machine Learning Research. OpenReview cSimKw5p6R; arXiv:2305.05176 | dblp (journals/tmlr/ChenZ024), ML Anthology; the cost model (prompt cost proportional to prompt length plus generation cost proportional to answer length) read in arXiv v1, pp. 1 and 3 | Introduction (pricing of hosted calls); 2.1.5 (cost via API) |
+| anthropic_pricing_2026 | Anthropic (2026). Pricing. Claude Developer Platform documentation, https://platform.claude.com/docs/en/about-claude/pricing, accessed October 31, 2026 | Page read: Opus 4.8 $5/$6.25/$10/$0.50/$25; Sonnet 5 $2/$2.50/$4/$0.20/$10 (footnote: launch price made standard, planned $3/$15 did not occur); Claude 4.7+ tokenizer about 30% more tokens | Introduction; 2.1.5 (prices); Threats (tokenizer) |
+| fleming_how_1986 | Fleming, P. J. and Wallace, J. J. (1986). How Not to Lie with Statistics: The Correct Way to Summarize Benchmark Results. CACM 29(3):218-221. DOI 10.1145/5666.5673 | DOI, dblp; abstract: geometric mean for normalized benchmark results | 2.1.7 (typical-task estimand) |
+| smith_characterizing_1988 | Smith, J. E. (1988). Characterizing Computer Performance with a Single Number. CACM 31(10):1202-1206. DOI 10.1145/63039.63043 | DOI, dblp; summary measures proportional to total time | 2.1.7 (aggregate estimand) |
+| keene_log_1995 | Keene, O. N. (1995). The Log Transformation Is Special. Statistics in Medicine 14(8):811-819. DOI 10.1002/sim.4780140810 | PubMed 7644861, DOI | 2.1.7 (log scale for multiplicative effects) |

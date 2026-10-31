@@ -47,7 +47,7 @@ eff_panel <- function(q, group, models, xlim, title, xlab, better, grid) {
   axis(2, at = y, labels = lab, las = 1, tick = FALSE, cex.axis = 0.9); dir_x(better)
   mtext(title, side = 3, line = 0.3, adj = 0, cex = 0.85)
 }
-open_fig("fig_r1_main.png", 5.4, 5.8)
+open_fig("fig_r1_main.png", 5.4, 4.8)   # 4.8 in since FileMark round 4 (length pass)
 layout(matrix(c(1, 1, 2, 3, 4, 5), 3, byrow = TRUE), heights = c(0.08, 0.46, 0.46))
 key_strip(legend = c("Holm p < 0.05", "Holm p ≥ 0.05", "control", "treatment (FileMark)"),
           pch = c(19, 1, 1, 19), col = c("black", "black", "grey45", "steelblue4"), pt.cex = 1.4)
@@ -58,7 +58,7 @@ eff_panel("output tokens", "all", ms, c(-70, 40), "(b) output tokens, typical ta
 par(mar = c(4.3, 7.6, 1.6, 0.6))
 eff_panel("cost via API", c("T1-T3", "T4-T6"), c("claude-sonnet", "claude-opus"), c(-60, 30), "(c) hosted cost via the API, by tier group",
           "Cost of a call, treatment vs control (%)", "left", seq(-60, 30, 15))
-par(mar = c(4.3, 1.2, 1.6, 0.8))
+par(mar = c(4.3, 7.6, 1.6, 0.6))   # own label margin (round 4: the labels had printed over panel c)
 plot(l$cor_ctrl, seq_along(ms), xlim = c(0, 1), ylim = c(0.6, length(ms) + 0.4), yaxt = "n", type = "n",
      xlab = "Share of runs correct (lenient scoring)", ylab = "", cex.lab = 0.95, cex.axis = 0.9)
 grid_v(seq(0, 1, 0.2)); segments(l$cor_ctrl, seq_along(ms), l$cor_treat, seq_along(ms), lwd = 2, col = "grey60")
@@ -74,7 +74,7 @@ tr <- rd("results/clustered/r1_lenient_tiers.csv"); tt <- rd("results/tokens_cos
 pchs <- setNames(c(17, 2, 15, 0, 19, 1, 4), MODELS)            # family pairs: filled/open symbol
 ltys <- setNames(c(1, 1, 1, 1, 2, 2, 4), MODELS)
 cols <- setNames(c("black", "black", "steelblue4", "steelblue4", "darkorange3", "darkorange3", "#6a3d9a"), MODELS)
-open_fig("fig_r1_tier.png", 5.4, 5.6)
+open_fig("fig_r1_tier.png", 5.4, 4.7)   # 4.7 in since FileMark round 4 (length pass)
 layout(matrix(1:4, 2, byrow = TRUE))
 for (panel in c("tot", "tok", "cor")) {
   par(mar = c(3.2, 3.6, 1.6, 3.2), mgp = c(2.1, 0.6, 0), las = 1)
@@ -186,6 +186,7 @@ for (i in seq_len(nrow(sl))) {
 dev.off()
 
 # ---- 6. hierarchical robustness check: residual diagnostics, one row per model -------------
+# (repository outputs since FileMark round 4; the paper prints the representative model, section 8)
 # three figures with the same layout (R/analyze_hierarchical_freq.R): the linear mixed model
 # on the raw token scale (before), on the log scale (after; Box-Cox exponent in the row label),
 # and the negative-binomial model's randomized quantile residuals
@@ -203,9 +204,77 @@ diag_fig <- function(file, dat, xcol, xlab, rowlab) {
     mtext("residuals against fitted values", side = 3, line = 0.15, adj = 0, cex = 0.78) }
   dev.off()
 }
-diag_fig("fig_r1_hier_raw.png", rd("results/hierarchical_freq/qq_main_tokens_raw.csv"), "fitted", "Fitted output tokens", function(m) paste(LABEL[m], "QQ, raw scale"))   # cleveland: diagnostic plot, no better or worse direction
-diag_fig("fig_r1_hier_qq.png", rd("results/hierarchical_freq/qq_main_tokens.csv"), "fitted", "Fitted log output tokens",   # cleveland: diagnostic plot, no better or worse direction
+diag_fig("fig_r1_hier_raw.png", rd("results/hierarchical_freq/qq_main_tokens_raw.csv"), "fitted", "Fitted output tokens", function(m) paste(LABEL[m], "QQ, raw scale"))   # cleveland: diagnostic plot for all seven models, a repository output (the paper shows Claude Sonnet, section 8); no better or worse direction
+diag_fig("fig_r1_hier_qq.png", rd("results/hierarchical_freq/qq_main_tokens.csv"), "fitted", "Fitted log output tokens",   # cleveland: diagnostic plot for all seven models, a repository output (the paper shows Claude Sonnet, section 8); no better or worse direction
          function(m) sprintf("%s QQ, log scale (Box–Cox exponent %.2f)", LABEL[m], bx$lambda[bx$model == m]))
 nbr <- rd("results/hierarchical_freq/nb_resid_main.csv"); names(nbr)[names(nbr) == "qresid"] <- "resid"
-diag_fig("fig_r1_hier_nb.png", nbr, "fitted_log_mean", "Fitted log mean count", function(m) paste(LABEL[m], "QQ, negative-binomial quantile residuals"))   # cleveland: diagnostic plot, no better or worse direction
+diag_fig("fig_r1_hier_nb.png", nbr, "fitted_log_mean", "Fitted log mean count", function(m) paste(LABEL[m], "QQ, negative-binomial quantile residuals"))   # cleveland: diagnostic plot for all seven models, a repository output (the paper shows Claude Sonnet, section 8); no better or worse direction
+
+# ---- 7. scale of the token counts: run-level histograms, raw and log (FileMark round 4) ------
+# comment 4 of round 4: one row per model; output tokens and total tokens (task prompt +
+# output), each on the raw scale and as log(count + 1); control as outlined bars, treatment as
+# filled bars, on common breaks per panel. Skewness of each panel: R/scale_checks.R.
+runs <- rd("results/tokens_cost/r1_runs.csv")
+kfmt <- function(v) ifelse(abs(v) >= 1000, paste0(signif(v / 1000, 3), "k"), format(v, trim = TRUE))
+hist_pair <- function(a, b, xlab, last, logscale) {
+  a <- a[is.finite(a)]; b <- b[is.finite(b)]
+  br <- seq(min(a, b), max(a, b), length.out = 31)
+  ha <- hist(a, breaks = br, plot = FALSE); hb <- hist(b, breaks = br, plot = FALSE)
+  par(mar = c(if (last) 2.7 else 1.6, 0.5, 1.2, 0.5), mgp = c(1.5, 0.3, 0), tcl = -0.2)
+  plot(NA, xlim = range(br), ylim = c(0, max(ha$counts, hb$counts)), xlab = if (last) xlab else "", ylab = "",
+       yaxt = "n", xaxt = "n", bty = "n", cex.lab = 0.85)
+  rect(br[-length(br)], 0, br[-1], hb$counts, col = "grey60", border = NA)
+  rect(br[-length(br)], 0, br[-1], ha$counts, col = NA, border = "black", lwd = 0.6)
+  at <- pretty(br, n = 4); at <- at[at >= min(br) & at <= max(br)]
+  axis(1, at = at, labels = if (logscale) format(at, trim = TRUE) else kfmt(at), cex.axis = 0.8)
+}
+open_fig("fig_r1_scale_hist.png", 5.4, 5.8)   # cleveland: descriptive histograms for all seven models, a repository output (the paper shows Claude Sonnet, section 8); no better or worse direction
+layout(rbind(rep(1, 4), matrix(2:29, 7, byrow = TRUE)), heights = c(0.32, rep(1, 6), 1.3))
+par(mar = c(0, 0, 0, 0)); plot.new()
+legend("center", horiz = TRUE, bty = "n", cex = 0.9, legend = c("control (outlined bars)", "treatment (filled bars)"),
+       fill = c(NA, "grey60"), border = c("black", NA))
+for (i in seq_along(MODELS)) { m <- MODELS[i]; z <- runs[runs$model == m, ]; last <- i == length(MODELS)
+  ca <- z$arm == "control"; tr <- z$arm == "treatment"
+  hist_pair(z$out_tokens[ca], z$out_tokens[tr], "Output tokens", last, FALSE)
+  mtext(LABEL[m], side = 3, line = 0.15, adj = 0, cex = 0.8)
+  hist_pair(log(z$out_tokens[ca] + 1), log(z$out_tokens[tr] + 1), "log(output tokens + 1)", last, TRUE)
+  hist_pair(z$total_tokens_api[ca], z$total_tokens_api[tr], "Total tokens", last, FALSE)
+  hist_pair(log(z$total_tokens_api[ca] + 1), log(z$total_tokens_api[tr] + 1), "log(total tokens + 1)", last, TRUE) }
+dev.off()
+
+# ---- 8. representative model for the paper: Claude Sonnet (FileMark round 4) ---------------
+# the author chose one representative model: the outcome's histograms on the raw and log scales
+# (section 7 draws them for all models) above the three residual diagnostics (section 6 draws
+# those for all models); all other models are repository outputs
+diag_rows <- function(file, m) {
+  open_fig(file, 5.4, 6.4)   # cleveland: diagnostic plot, no better or worse direction
+  # rows: key; output-token and total-token histograms (raw, log); three residual diagnostics
+  layout(rbind(c(1, 1), matrix(2:11, 5, byrow = TRUE)), heights = c(0.22, 0.85, 0.85, 1, 1, 1))
+  par(mar = c(0, 0, 0, 0)); plot.new()
+  legend("center", horiz = TRUE, bty = "n", cex = 0.9, legend = c("control (outlined bars)", "treatment (filled bars)"),
+         fill = c(NA, "grey60"), border = c("black", NA))
+  z <- runs[runs$model == m, ]; ca <- z$arm == "control"; tr <- z$arm == "treatment"
+  hist_pair(z$out_tokens[ca], z$out_tokens[tr], "Output tokens", TRUE, FALSE)
+  mtext("distribution, raw scale", side = 3, line = 0.15, adj = 0, cex = 0.8)
+  hist_pair(log(z$out_tokens[ca] + 1), log(z$out_tokens[tr] + 1), "log(output tokens + 1)", TRUE, TRUE)
+  mtext("distribution, log scale", side = 3, line = 0.15, adj = 0, cex = 0.8)
+  hist_pair(z$total_tokens_api[ca], z$total_tokens_api[tr], "Total tokens", TRUE, FALSE)
+  hist_pair(log(z$total_tokens_api[ca] + 1), log(z$total_tokens_api[tr] + 1), "log(total tokens + 1)", TRUE, TRUE)
+  sets <- list(list(d = rd("results/hierarchical_freq/qq_main_tokens_raw.csv"), x = "fitted", xl = "Fitted output tokens",
+                    lab = "raw-scale linear mixed model"),
+               list(d = rd("results/hierarchical_freq/qq_main_tokens.csv"), x = "fitted", xl = "Fitted log output tokens",
+                    lab = sprintf("log-scale linear mixed model (Box–Cox %.2f)", bx$lambda[bx$model == m])),
+               list(d = nbr, x = "fitted_log_mean", xl = "Fitted log mean count", lab = "negative-binomial quantile residuals"))
+  for (k in seq_along(sets)) { st <- sets[[k]]; r <- st$d[st$d$model == m, ]; q <- qqnorm(r$resid, plot.it = FALSE); last <- k == length(sets)
+    par(mar = c(2.9, 3.4, 1.4, 0.5), mgp = c(1.7, 0.45, 0), las = 1)
+    plot(q$x, q$y, pch = 1, cex = 0.45, col = "grey35", xlab = if (last) "Normal quantile" else "", ylab = "Residual", cex.lab = 0.85, cex.axis = 0.8)   # cleveland: hundreds of residuals; small symbols keep them apart
+    abline(0, 1, col = "firebrick", lwd = 1.5); text(par("usr")[1], par("usr")[4], "normal line", adj = c(-0.05, 1.3), cex = 0.8, col = "firebrick")
+    mtext(paste0("QQ: ", st$lab), side = 3, line = 0.15, adj = 0, cex = 0.8)
+    plot(r[[st$x]], r$resid, pch = 1, cex = 0.45, col = "grey35", xlab = st$xl, ylab = "Residual", cex.lab = 0.85, cex.axis = 0.8)   # cleveland: hundreds of residuals; small symbols keep them apart
+    abline(h = 0, col = "firebrick", lwd = 1.5); text(par("usr")[1], 0, "zero", adj = c(-0.1, -0.5), cex = 0.8, col = "firebrick")
+    mtext("residuals against fitted", side = 3, line = 0.15, adj = 0, cex = 0.8) }
+  dev.off()
+}
+diag_rows("fig_r1_hier_sonnet.png", "claude-sonnet")   # cleveland: diagnostic plot, no better or worse direction
+
 cat("wrote", length(list.files(plotdir, pattern = "^fig_r1_")), "figures to", plotdir, "\n")

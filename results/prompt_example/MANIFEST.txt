@@ -23,4 +23,10 @@ source results/runs/claude_sonnet__t2_lib_01__rep01__treatment/prompt.txt sha256
 extract results/prompt_example/t2_lib_01_shared_prefix.txt sha256 cb148772a456c9699c583f3cd0b8ad4f09aeb10b1a06d3b1ed930b53500d59eb
 extract results/prompt_example/t2_lib_01_control_tail.txt sha256 8e42f1236c8a076e70b97f14e475b11aab84ae35d64e46f412776d4dde9730fc
 extract results/prompt_example/t2_lib_01_treatment_tail.txt sha256 69d94a559d4b1044ed097f1398bb9c50a23659428d940da0d6b7723f399b8b1c
+t4_lib_01 comment 1, accurate anchor: line 36, quoted line matches seed: YES
+t4_lib_01 comment 1, off5 anchor: line 41, quoted line matches seed: YES
+t4_lib_01 comment 1, caller anchor: line 167, quoted line matches seed: YES
+t4_lib_01 comment 1, return anchor: line 38, quoted line matches seed: YES
+t4_lib_01 anchor excerpt: seed lines 34-41 and 162-167; feedback text of comment 1: This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).
+extract results/prompt_example/t4_lib_01_anchor_excerpt.tsv sha256 d100e8b1e3ab876d083de8b8aeda1164ea24107d56607e0ec6fe4dc71d4aef66
 distinct prompts in results/runs: 108

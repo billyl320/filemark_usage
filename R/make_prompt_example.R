@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # make_prompt_example.R: the paired-prompt example for referee comment R3.1
-# (revision R1). Extracts, from the STORED prompts, the part both arms share and the
+# (revision R1), and the misplaced-anchor excerpt for comment R3.4 (FileMark round 4). Extracts, from the STORED prompts, the part both arms share and the
 # part that differs, so the paper shows the prompts exactly as sent (nothing retyped).
 #
 #   Rscript R/make_prompt_example.R
@@ -65,6 +65,31 @@ note("t4_lib_01 flawed lines: %s", paste(vapply(ch$changes, function(c) c$start_
 
 # appendix example printed complete: a small library task (T2, full-rewrite contract)
 example("t2_lib_01", "")
+
+# the misplaced-anchor example (FileMark round 4, 2026-10-31, comment 10): where each arm puts
+# the anchor of comment 1 of t4_lib_01. The anchor lines come from tasks/t4_lib_01/arms_meta.json
+# (written by R/gen_arms.R) and are checked against the line label and quoted line of comment 1
+# in each arm's stored input. The excerpt shows the flawed function, the next function's header,
+# and the driver up to the call (seed lines 34-41 and 162-167).
+meta <- json_read_file("tasks/t4_lib_01/arms_meta.json"); a1 <- meta$anchors[[1]]
+arm_file <- c(accurate = "feedback.md", off5 = "arm_off5.md", caller = "arm_caller.md", "return" = "arm_symptom.md")
+arm_line <- c(accurate = a1$flawed_line, off5 = a1$off5_line, caller = a1$caller_line, "return" = a1$symptom_line)
+for (k in names(arm_file)) {
+  md <- readLines(file.path("tasks/t4_lib_01", arm_file[[k]]), warn = FALSE)
+  h <- grep("^## Comment 1 \\(line ", md)[1]
+  lab <- as.integer(sub("^## Comment 1 \\(line ([0-9]+)\\)$", "\\1", md[h]))
+  quoted <- md[h + 4]
+  if (lab != arm_line[[k]] || trimws(quoted) != trimws(seed[lab])) stop("anchor check failed for ", k)
+  note("t4_lib_01 comment 1, %s anchor: line %d, quoted line matches seed: YES", k, lab)
+}
+lab_of <- c("accurate anchor (main treatment)", "anchor 5 lines off", "caller line", "return line")
+names(lab_of) <- as.character(unname(arm_line))
+show <- c(34:41, 162:167)
+excerpt <- data.frame(line = show, code = seed[show], anchor = ifelse(as.character(show) %in% names(lab_of), lab_of[as.character(show)], ""),
+                      stringsAsFactors = FALSE)
+write.table(excerpt, file.path(OUT, "t4_lib_01_anchor_excerpt.tsv"), sep = "\t", quote = FALSE, row.names = FALSE)
+note("t4_lib_01 anchor excerpt: seed lines 34-41 and 162-167; feedback text of comment 1: %s", ch$changes[[1]]$feedback)
+note("extract %s sha256 %s", file.path(OUT, "t4_lib_01_anchor_excerpt.tsv"), sha256(file.path(OUT, "t4_lib_01_anchor_excerpt.tsv")))
 
 note("distinct prompts in results/runs: %s", system2("bash", c("-c", shQuote(
   "find results/runs -maxdepth 2 -name prompt.txt -print0 | xargs -0 md5sum | cut -d' ' -f1 | sort -u | wc -l")),

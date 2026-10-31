@@ -659,3 +659,36 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   exponent, negative-binomial quantile residuals; QQ and residuals against fitted per model).
 - Citation audit addendum (`paper/citation_audit.md`): Box and Cox 1964, Ver Hoef and Boveng
   2007, Dunn and Smyth 1996, Hilbe 2011, verified on Crossref.
+
+## 2026-10-31: author's review round 4; scale and price checks, representative-model figure, ledger checker fixes (added, descriptive)
+
+- New `R/scale_checks.R` (`results/scale/skewness.csv`): run-level skewness (moment coefficient,
+  as in R/analyze_hierarchical_freq.R) on the raw and log scales per model. Output tokens: raw 0.05
+  (gemma4) to 7.64 (llama3.1), log -1.09 to 0.79; total tokens raw 0.48 to 1.11, log within 0.13;
+  seconds raw 0.07 to 7.92, log -0.44 to 1.01; cost via API raw 1.09 and 1.88, log -0.59 and -0.29.
+- New `R/cost_sensitivity.R` (`results/tokens_cost/r1_cost_tokenizer_sensitivity.csv`): cost via
+  API with the task prompt scaled by 1.0, 1.3, and 1.5 (Claude 4.7+ tokenizers produce about 30%
+  more tokens, provider pricing page accessed 2026-10-31). Factor 1.0 reproduces
+  results/token_estimands/main.csv exactly. T4-T6 typical savings: Opus -20.0/-17.7/-16.4%,
+  Sonnet -46.3/-41.8/-39.3%; T1-T3 premium at most +15.4% (Opus) and +2.6% (Sonnet).
+- Pricing: the provider lists Opus 4.8 at 5/10/0.5/25 $/Mtok (exactly the backed-out prices) and
+  Sonnet 5 at 2/4/0.2/10 (launch price made standard; the planned 3/15 never took effect). The CLI
+  priced Sonnet at 1.5 times list for every token class; percentages are invariant, no recomputation
+  (note added to the header of R/tokens_cost.R).
+- `R/make_prompt_example.R`: writes `results/prompt_example/t4_lib_01_anchor_excerpt.tsv` (seed
+  lines 34-41 and 162-167 with the anchor of each arm from tasks/t4_lib_01/arms_meta.json); all
+  four anchors checked against the line label and quoted line of comment 1 in each arm's stored
+  input; earlier extracts byte-identical.
+- `R/figures_r1.R`: `fig_r1_hier_sonnet.png` (Claude Sonnet: histograms of output and total tokens,
+  raw and log, arms overlaid, above the three residual diagnostics) is the paper's representative
+  figure (author's instruction); `fig_r1_scale_hist.png` (histograms, all seven models) and the
+  three all-model diagnostic figures are repository outputs; main figure 4.8 in and tier figure 4.7
+  in tall (same text size), main panel d given its own label margin (its labels had overprinted
+  panel c).
+- `R/paper_numbers_r1.R`: B45 (skewness), B46 (tokenizer sensitivity), B30b gains the main
+  experiment's Poisson dispersion ranges (output 1.43 to 519, total 0.71 to 141). 47 blocks.
+- `filemark_tosem/tools/check_ledger.py`: block ids with a letter suffix (B30b) are now recognized
+  (lines tagged with them had been skipped), "e+NN" exponents parse correctly, and model version
+  numbers (Claude 4.7) are not read as results. 652 of 652 manuscript numbers match.
+- Citation audit addendum (`paper/citation_audit.md`): FrugalGPT (TMLR 2024), the Anthropic
+  pricing page, Fleming and Wallace 1986, Smith 1988, Keene 1995.
