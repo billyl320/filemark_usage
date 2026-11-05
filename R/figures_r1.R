@@ -47,7 +47,7 @@ eff_panel <- function(q, group, models, xlim, title, xlab, better, grid) {
   axis(2, at = y, labels = lab, las = 1, tick = FALSE, cex.axis = 0.9); dir_x(better)
   mtext(title, side = 3, line = 0.3, adj = 0, cex = 0.85)
 }
-open_fig("fig_r1_main.png", 5.4, 4.8)   # 4.8 in since FileMark round 4 (length pass)
+open_fig("fig_r1_main.png", 5.4, 4.5)   # 4.5 in since FileMark round 5 (length pass)
 layout(matrix(c(1, 1, 2, 3, 4, 5), 3, byrow = TRUE), heights = c(0.08, 0.46, 0.46))
 key_strip(legend = c("Holm p < 0.05", "Holm p ≥ 0.05", "control", "treatment (FileMark)"),
           pch = c(19, 1, 1, 19), col = c("black", "black", "grey45", "steelblue4"), pt.cex = 1.4)
@@ -74,7 +74,7 @@ tr <- rd("results/clustered/r1_lenient_tiers.csv"); tt <- rd("results/tokens_cos
 pchs <- setNames(c(17, 2, 15, 0, 19, 1, 4), MODELS)            # family pairs: filled/open symbol
 ltys <- setNames(c(1, 1, 1, 1, 2, 2, 4), MODELS)
 cols <- setNames(c("black", "black", "steelblue4", "steelblue4", "darkorange3", "darkorange3", "#6a3d9a"), MODELS)
-open_fig("fig_r1_tier.png", 5.4, 4.7)   # 4.7 in since FileMark round 4 (length pass)
+open_fig("fig_r1_tier.png", 5.4, 4.4)   # 4.4 in since FileMark round 5 (length pass)
 layout(matrix(1:4, 2, byrow = TRUE))
 for (panel in c("tot", "tok", "cor")) {
   par(mar = c(3.2, 3.6, 1.6, 3.2), mgp = c(2.1, 0.6, 0), las = 1)
@@ -161,10 +161,12 @@ effect_fig("fig_r1_decomp.png", ref_label = "comparison arm", effs = list(
        get = function(m, sc) get_eff(de, "fb_quote vs fb_list (quoted span only)", m)),
   list(label = "line numbers only (list + numbers − list)", pch = 4, col = "darkorange3",
        get = function(m, sc) get_eff(de, "fb_lines vs fb_list (line numbers only)", m))))
+# round 5: one Okabe-Ito hue per misplaced arm (vermillion, orange, bluish green), the hues of the paper's
+# anchor table (Carr and Pickle 2010: few colors, colorblind-safe, the same hue for the same arm everywhere)
 effect_fig("fig_r1_misplaced.png", ref_label = "accurate anchor", effs = list(
-  list(label = "anchor 5 lines off", pch = 4, col = "firebrick", get = function(m, sc) get_eff(na, "off5 vs accurate", m, sc)),
-  list(label = "anchor on the caller line", pch = 0, col = "firebrick", get = function(m, sc) get_eff(na, "caller vs accurate", m, sc)),
-  list(label = "anchor on the return line", pch = 2, col = "firebrick", get = function(m, sc) get_eff(na, "symptom vs accurate", m, sc)),
+  list(label = "anchor 5 lines off", pch = 4, col = "#D55E00", get = function(m, sc) get_eff(na, "off5 vs accurate", m, sc)),
+  list(label = "anchor on the caller line", pch = 0, col = "#E69F00", get = function(m, sc) get_eff(na, "caller vs accurate", m, sc)),
+  list(label = "anchor on the return line", pch = 2, col = "#009E73", get = function(m, sc) get_eff(na, "symptom vs accurate", m, sc)),
   list(label = "no anchor (feedback as list)", pch = 1, col = "grey40",
        get = function(m, sc) get_eff(na, "A1 format at fixed wording", m, sc, flip = TRUE))))
 
@@ -247,9 +249,9 @@ dev.off()
 # (section 7 draws them for all models) above the three residual diagnostics (section 6 draws
 # those for all models); all other models are repository outputs
 diag_rows <- function(file, m) {
-  open_fig(file, 5.4, 6.4)   # cleveland: diagnostic plot, no better or worse direction
-  # rows: key; output-token and total-token histograms (raw, log); three residual diagnostics
-  layout(rbind(c(1, 1), matrix(2:11, 5, byrow = TRUE)), heights = c(0.22, 0.85, 0.85, 1, 1, 1))
+  open_fig(file, 5.4, 5.0)   # cleveland: diagnostic plot, no better or worse direction
+  # rows: key; output-token and total-token histograms (raw, log); three residual diagnostics (5.0 in since round 5)
+  layout(rbind(c(1, 1), matrix(2:11, 5, byrow = TRUE)), heights = c(0.26, 0.75, 0.75, 1, 1, 1.08))
   par(mar = c(0, 0, 0, 0)); plot.new()
   legend("center", horiz = TRUE, bty = "n", cex = 0.9, legend = c("control (outlined bars)", "treatment (filled bars)"),
          fill = c(NA, "grey60"), border = c("black", NA))

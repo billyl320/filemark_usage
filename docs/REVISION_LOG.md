@@ -692,3 +692,10 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   numbers (Claude 4.7) are not read as results. 652 of 652 manuscript numbers match.
 - Citation audit addendum (`paper/citation_audit.md`): FrugalGPT (TMLR 2024), the Anthropic
   pricing page, Fleming and Wallace 1986, Smith 1988, Keene 1995.
+
+## 2026-11-05: author's review round 5; figure colors and sizes (no new results)
+
+- `R/figures_r1.R`: the three misplaced-anchor arms of `fig_r1_misplaced.png` in one Okabe-Ito hue
+  each (vermillion, orange, bluish green), the hues of the paper's anchor table, shapes unchanged;
+  main figure 4.5 in, tier figure 4.4 in, Sonnet figure 5.0 in tall at the same text size.
+- Citation audit addendum (`paper/citation_audit.md`): Carr and Pickle 2010.

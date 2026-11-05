@@ -221,3 +221,9 @@ Verified on 2026-10-31 before being added to `main_r1.bib`.
 | fleming_how_1986 | Fleming, P. J. and Wallace, J. J. (1986). How Not to Lie with Statistics: The Correct Way to Summarize Benchmark Results. CACM 29(3):218-221. DOI 10.1145/5666.5673 | DOI, dblp; abstract: geometric mean for normalized benchmark results | 2.1.7 (typical-task estimand) |
 | smith_characterizing_1988 | Smith, J. E. (1988). Characterizing Computer Performance with a Single Number. CACM 31(10):1202-1206. DOI 10.1145/63039.63043 | DOI, dblp; summary measures proportional to total time | 2.1.7 (aggregate estimand) |
 | keene_log_1995 | Keene, O. N. (1995). The Log Transformation Is Special. Statistics in Medicine 14(8):811-819. DOI 10.1002/sim.4780140810 | PubMed 7644861, DOI | 2.1.7 (log scale for multiplicative effects) |
+
+## Addendum 2026-11-05 (FileMark round 5): color use
+
+| Key | Reference | Verified | Used for |
+|---|---|---|---|
+| carr_micromaps_2010 | Carr, D. B. and Pickle, L. W. (2010). Visualizing Data Patterns with Micromaps. Chapman and Hall/CRC. DOI 10.1201/ebk1420075731 | Crossref record (title, authors, publisher, year) on 2026-11-05 | Color choices of the anchor table and the misplaced-anchor figure (few hues, light fills, strong marks, colorblind-safe, the same hue for the same arm across displays) |
