@@ -716,3 +716,12 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   reproduction, citation). `paper/citation_audit.md`: Kwon et al. 2023 and the re-verification of the
   whole reference list.
 - Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.
+
+## 2026-11-07 (later): two re-exports added at the author's request (no new results)
+
+- `old_feedback/main.feedback.md` (exported 2026-07-14) and `old_feedback/REVISION_EXPERIMENTS.feedback.md`
+  (exported 2026-10-10, moved from `docs/`) added. Each repeats the comments of its numbered
+  predecessor (`main.feedback_12.md`, three comments; `REVISION_EXPERIMENTS.feedback_1.md`, one
+  comment) and differs from it only in the export time. `old_feedback/README.md` lists both and says
+  so; its arXiv v1 table is now in date order.
+- Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.

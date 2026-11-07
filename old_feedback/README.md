@@ -1,6 +1,6 @@
 # Review exports: how the manuscript was edited
 
-Every draft of the paper was reviewed by the author in [FileMark](https://marketplace.visualstudio.com/items?itemName=billyl320.filemark), the tool under study. The author reads the draft, records comments anchored to lines of the LaTeX source (sometimes with a quoted span), and exports them as a `.feedback.md` file. That export is handed to an AI assistant (Claude, through Claude Code) with the request to apply the comments; the assistant applies each one, runs the manuscript checkers, and records how every comment was resolved. The author's own hand edits to the source precede each round and are committed separately, before the round is applied. The exports are kept here unchanged, so the process can be followed round by round. Line numbers inside an export refer to the source file at the time of export, which the file's header names.
+Every draft of the paper was reviewed by the author in [FileMark](https://marketplace.visualstudio.com/items?itemName=billyl320.filemark), the tool under study. The author reads the draft, records comments anchored to lines of the LaTeX source (sometimes with a quoted span), and exports them as a `.feedback.md` file. That export is handed to an AI assistant (Claude, through Claude Code) with the request to apply the comments; the assistant applies each one, runs the manuscript checkers, and records how every comment was resolved. The author's own hand edits to the source precede each round and are committed separately, before the round is applied. The exports are kept here unchanged, so the process can be followed round by round. Line numbers inside an export refer to the source file at the time of export, which the file's header names. Two files carry no round number, `main.feedback.md` and `REVISION_EXPERIMENTS.feedback.md`: each is a later export of comments already archived under a numbered name, identical to it apart from the export time, and is kept so that every export the author made is here.
 
 ## TOSEM revision R1 (`tosem_main_r1.tex`, October to November 2026)
 
@@ -31,6 +31,7 @@ The IEEE-format paper of the original study (`paper/arxiv_v1/`). Its rounds, in 
 |---|---|---|---|
 | `main.feedback_1.md` | 2026-07-03 | `main.tex` | 3 |
 | `main.feedback_2.md` | 2026-07-03 | `main.tex` | 5 |
+| `main.feedback3.md` | 2026-07-04 | `main.tex` | 11 |
 | `main.feedback_3.md` | 2026-07-06 | `main.tex` | 14 |
 | `main.feedback_4.md` | 2026-07-09 | `main.tex` | 3 |
 | `main.feedback_5.md` | 2026-07-09 | `main.tex` | 14 |
@@ -41,7 +42,9 @@ The IEEE-format paper of the original study (`paper/arxiv_v1/`). Its rounds, in 
 | `main.feedback_10.md` | 2026-07-13 | `main.tex` | 1 |
 | `main.feedback_11.md` | 2026-07-13 | `main.tex` | 1 |
 | `main.feedback_12.md` | 2026-07-14 | `main.tex` | 3 |
-| `main.feedback3.md` | 2026-07-04 | `main.tex` | 11 |
+| `main.feedback.md` | 2026-07-14 | `main.tex` | 3 |
+
+`main.feedback3.md` is the export of 2026-07-04, named without the underscore of the others. `main.feedback.md` repeats the three comments of `main.feedback_12.md` (sparing emphasis and a high-level opening of the Results), exported again on 2026-07-14 after the round that applied them; no round followed it.
 
 ## Other files reviewed the same way
 
@@ -50,13 +53,13 @@ Figures, TikZ diagrams, configuration, a task seed, and the revision's experimen
 | Export | Date | Reviewed file | Comments |
 |---|---|---|---|
 | `REVISION_EXPERIMENTS.feedback_1.md` | 2026-10-09 | `REVISION_EXPERIMENTS.md` | 1 |
+| `REVISION_EXPERIMENTS.feedback.md` | 2026-10-10 | `REVISION_EXPERIMENTS.md` | 1 |
 | `config.feedback_1.md` | 2026-07-13 | `config.R` | 1 |
 | `diagnostics_tokens.feedback_1.md` | 2026-07-13 | `diagnostics_tokens.R` | 1 |
 | `figures.feedback_1.md` | 2026-07-03 | `figures.R` | 4 |
 | `figures.feedback_2.md` | 2026-07-10 | `figures.R` | 1 |
 | `figures.feedback_3.md` | 2026-07-11 | `figures.R` | 3 |
 | `figures.feedback_4.md` | 2026-07-11 | `figures.R` | 3 |
-| `main.feedback.md` | 2026-07-14 | `main.tex` | 3 |
 | `t6_lib_01_seed.feedback_1.md` | 2026-07-13 | `seed.R` | 1 |
 | `tikz_generator.feedback_1.md` | 2026-07-11 | `tikz_generator.tex` | 1 |
 | `tikz_generator.feedback_2.md` | 2026-07-11 | `tikz_generator.tex` | 1 |
@@ -70,3 +73,5 @@ Figures, TikZ diagrams, configuration, a task seed, and the revision's experimen
 | `tikz_workflow.feedback_3.md` | 2026-07-10 | `tikz_workflow.tex` | 1 |
 | `tikz_workflow.feedback_4.md` | 2026-07-11 | `tikz_workflow.tex` | 1 |
 | `tikz_workflow.feedback_5.md` | 2026-07-11 | `tikz_workflow.tex` | 1 |
+
+`REVISION_EXPERIMENTS.feedback.md` repeats the one comment of `REVISION_EXPERIMENTS.feedback_1.md`, which asked whether the drift check described in the design document had been run, exported again on 2026-10-10 after the document had been corrected to say that it was planned.
