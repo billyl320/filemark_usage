@@ -1,0 +1,553 @@
+% TOSEM submission version — SINGLE-BLIND (per editorial office email,
+% 15-Jul-2026: authors on the first page; do NOT anonymize).
+% Human-AI collaboration FRAMING VERSION: applies the AE meta-review feedback
+% from the 2026-07-21 rejection of TOSEM-2026-0849 (make the human-AI
+% collaboration contribution explicit from abstract through discussion).
+% Path A CONFIRMED (Aleti email 2026-07-21, author commitment 2026-07-22):
+% this version is the special-issue resubmission manuscript.
+% The original framing is preserved unchanged in tosem_main.tex.
+\documentclass[acmsmall,screen,review]{acmart}
+
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\graphicspath{{plots/}}
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{Bib\TeX}}}
+
+\begin{document}
+
+\title{Line-Anchored Feedback Cuts Token Costs and Improves Correctness in AI Code Editing}
+
+\author{William Franz Lamberti}
+\orcid{0000-0003-1089-4485}
+\affiliation{%
+  \department{Computational and Data Sciences}
+  \institution{George Mason University}
+  \city{Fairfax}
+  \state{VA}
+  \country{USA}
+}
+\email{wlamber2@gmu.edu}
+
+\begin{abstract}
+Generated tokens drive the cost, latency, and energy of generative AI (GAI) code editing.  We show the format of feedback is a lever on all three. That format is also a human-AI collaboration (HAIC) interface: the channel through which a human reviewer's localized judgment reaches the model. Our experiment isolates this channel while holding the judgment constant. We compare two deliveries of the same requested changes: a holistic prompt (control) versus the structured, line-anchored export of FileMark (treatment).  FileMark is a VSCodium extension for inline comments on any file. In a paired experiment line anchoring cut generated tokens by 22\% (Claude Opus) and 58\% (Claude Sonnet), reaching 24\%--80\% on files of 100 lines or more, with four of seven models generating significantly fewer tokens after multiple-testing correction. Correctness rose where models had headroom: $+2.0$ points pooled and $+5$ to $+7$ points for three of five local models. An exploratory experiment in which the harness, not the GAI model, applies function-level patches lifts the edit-application burden: local-model correctness on 100+ line files roughly triples under anchoring. Line-anchored feedback reduces what stronger models \emph{spend} and improves what weaker models get \emph{right}.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10011007.10011074.10011099.10011102.10011103</concept_id>
+       <concept_desc>Software and its engineering~Software maintenance tools</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10011007.10011074.10011092.10011096</concept_id>
+       <concept_desc>Software and its engineering~Maintaining software</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10010147.10010178.10010179</concept_id>
+       <concept_desc>Computing methodologies~Natural language processing</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10003120.10003130</concept_id>
+       <concept_desc>Human-centered computing~Collaborative and social computing</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Software maintenance tools}
+\ccsdesc[500]{Software and its engineering~Maintaining software}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+\ccsdesc[300]{Human-centered computing~Collaborative and social computing}
+
+\keywords{Generative AI, Human-AI Collaboration, Human-in-the-Loop, Code Editing, Prompt Structure, Feedback Granularity, Token Efficiency, Code Review, Local Language Models}
+
+\maketitle
+
+\section{Introduction}
+
+Editing and repairing source code is still a human-AI collaboration (HAIC): generative artificial intelligence (GAI) systems propose and apply the changes while developers direct and review them \cite{liang_survey_2024}. Utilizing the words and definitions from others, we define artificial intelligence (AI) as a computer's ability to emulate human cognitive functions such as learning and problem solving \cite{lamberti_ai_policy_2024}. GAI is defined as the specialized branch of AI that creates new content (i.e., text, images, or code) from user-provided prompts after training on large corpora of existing content \cite{lamberti_ai_policy_2024}. Every such interaction with a GAI editor has a price. The tokens a model generates drive its inference cost, its latency, and its energy consumption \cite{schwartz_green_2020, luccioni_power_2024}. Some aspects of this cost are well understood, such as the pricing of hosted models per generated token. However, the effect of how feedback is delivered to the model on that cost is not well understood.
+
+A natural source of well-structured feedback for HAIC already exists in developer practice: code review. Modern code review is localized.  For instance, reviewers attach specific comments to specific lines.  This granularity is central to how review functions as a quality practice \cite{bacchelli_expectations_2013}. However, GAI assistants are typically given feedback in a different form, as a single holistic prompt. FileMark \cite{lamberti_filemark_2026} brings this localized form to GAI workflows. It is an extension for VS Code and VSCodium that records pull-request-style inline comments on any file, without requiring a repository or pull request, and exports them to a structured \texttt{.feedback.md} artifact intended to be handed to a GAI assistant. In collaboration terms, it makes the human half of the HAIC editing loop machine-readable: the reviewer's judgment about what to change and where, recorded in the localized form code review already uses.
+
+On the model side, whether a GAI assistant can act on such feedback is a question of automated program repair. Large pre-trained language models are strong program repairers, outperforming dedicated repair techniques when prompted directly \cite{xia_automated_2023}. Benchmarks such as SWE-bench evaluate models on repository-scale issue resolution \cite{jimenez_swebench_2024}, and EvalPlus shows that rigorous, test-augmented evaluation frequently overturns optimistic correctness claims \cite{liu_is_2023}. We adopt the same execution-based standard where every generated script is run in a sandbox and validated against ground truth recomputed from the executed data.  However, our object of study is the feedback format rather than the model.
+
+The value of the localized form itself is also well documented. Review value concentrates in localized, line-level comments, while also documenting the effort such reviews demand \cite{bacchelli_expectations_2013}. Subsequent work automated parts of the review loop with pre-trained models, learning to generate review comments and to revise code in response to them \cite{tufano_using_2022, li_automating_2022}. Our work inverts this direction: rather than generating review comments, we ask whether human-authored line-anchored comments, exported in a structured machine-readable format, make a GAI editor more effective than the same feedback expressed holistically when using a HAIC setup.
+
+How feedback is phrased matters as much as what it contains: prompt formulation is known to change model behavior substantially \cite{wei_chainofthought_2022}. Further, studies of GAI pair programming, itself a HAIC practice, find that programmers struggle when they must locate and repair the misalignment between intent and generated code \cite{vaithilingam_expectation_2022, barke_grounded_2023}; line-anchored feedback is a natural mechanism for communicating exactly that misalignment. To our knowledge, no prior controlled experiment isolates the effect of line anchoring while holding feedback content fixed.
+
+The stakes of the efficiency question are equally well established. The energy and monetary costs of deep learning have been quantified for training \cite{strubell_energy_2019}. More recently deployment is where inference dominates lifetime cost for widely used systems \cite{luccioni_power_2024}. Green AI argues that efficiency should be a first-class evaluation criterion alongside accuracy \cite{schwartz_green_2020}. We follow that prescription: token efficiency is a co-primary endpoint of this study, not an afterthought. Finally, our fully scripted, seeded, and versioned pipeline responds to persistent reproducibility gaps in AI research \cite{gundersen_state_2018}.
+
+Against this backdrop, our experiment asks two precise empirical questions about this form of HAIC: \begin{enumerate}
+  \item Holding the requested changes constant, does delivering them as structured, line-anchored feedback yield better outcomes than an equivalent holistic prompt?
+  \item Does the answer depend on the capability of the model and on the size of the file being edited?
+\end{enumerate}
+
+Both questions are concerned about HAIC. The line-anchored arm carries a reviewer's localized judgment in the form modern code review already produces, so the experiment quantifies what that human review attention is worth to an AI editing workflow, in tokens and in validated correctness. The contribution is a controlled, paired measurement of one collaboration mechanism, the format in which human feedback reaches the model, rather than a study of the humans themselves.
+
+We show that line-anchored feedback cuts the frontier Claude models' generation cost by 22--58\% overall and by 24\%--80\% on files of 100 lines or more. This feedback also raises correctness where models have headroom. Further, an exploratory experiment under a function-patch contract, in which our harness rather than the model applies the edits, shows the correctness benefit grows when the application burden is lifted. All tasks, harness code, raw model outputs, and analyses are released for reproduction.
+
+
+\section{Methods}
+\label{sec:methods}
+
+We construct a content-matched, fully paired design that isolates feedback structure from feedback content, so the two arms differ only in delivery format. Each run is thus a minimal HAIC exchange: a reviewer's change list on the human side, a model on the AI side, and between them the delivery channel under study. We evaluate five local and two frontier models on a tiered, template-generated benchmark of model-building tasks spanning six file-size tiers, from under 10 to over 1{,}000 lines; on large files the model edits agentically, returning \texttt{SEARCH}/\texttt{REPLACE} blocks of its own choosing. We measure two co-primary outcomes. The first is \textbf{token efficiency}, the number of tokens the model generates to implement the changes --- the quantity an organization pays for, waits on, and burns energy over. The second is \textbf{correctness}, whether the model actually implements the requested changes.
+
+This section describes that experiment in the order it was built. We first define the two conditions and how content parity between them is enforced. We then describe the task bank and its six file-size tiers, the output contract governing how models return their edits, the seven models under study, the hardware and software environment, and the outcomes recorded for every run. We close with the statistical design: the pilot, the power analysis that set the sample size, the analysis plan, and the design safeguards behind the comparison.
+
+\subsection{Conditions and Content-Matched Control}
+\label{sec:conditions}
+Each task provides a flawed or incomplete base-R script (\texttt{seed.R}) and a canonical list of requested HAIC changes (\texttt{changes.json}). From this single source of truth we deterministically derive both arms (Fig.~\ref{fig:workflow}). The \textbf{treatment} input is a FileMark \texttt{feedback.md} export: each change is rendered as a comment anchored to its line span, quoting the selected source text, exactly as the extension produces it. The \textbf{control} input is a holistic plain-text prompt listing the same changes without line anchoring. A content-parity assertion guarantees that the two arms carry identical change items, so the only manipulated factor is the delivery format; a post-hoc audit of all 6{,}552 stored run prompts confirmed identical change-item counts in every control--treatment pair. The design is \textbf{paired}: every task instance is run under both arms for every model and replicate. In collaboration terms, the two arms deliver the same HAIC review judgment through different channels: anchored to its lines as code review produces it, or stripped of those anchors. The pairing prices the channel through which human feedback reaches the model while holding the feedback itself fixed.
+
+\subsection{Task Bank and Size Tiers}
+\label{sec:tasks}
+Tasks are generated by parameterized templates and committed for inspection. Small tasks are multi-issue composites covering common model-building work in base R \cite{rcore_r_2025}: linear and generalized linear modeling, train/test evaluation, missing-data handling, regression diagnostics, hand-coded $k$-fold cross-validation, and group aggregation with base graphics. Larger tasks are produced by a ``library'' generator that composes a coherent program from $K$ named analysis functions plus a driver (Fig.~\ref{fig:generator}); $K$ controls program length, placing the 30 generator-built instances across tiers T2--T6 by lines of code. Together with the six composite T1 tasks, each of the 36 instances lands in one of six \textbf{size tiers} (Table~\ref{tab:tiers}); the inert header padding used to top seeds up to tier line minima is quantified in Appendix~\ref{app:padding}. Each task carries a small, fixed set of injected flaws (two to five, set per template and growing only mildly with tier).  Thus, larger files chiefly make flaws harder to locate.  This is the regime where line anchoring should matter most. Injected flaws include omitted predictors, missing \texttt{na.rm} handling, wrong summary statistics, wrong standardization denominators, and wrong count thresholds.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.75\linewidth}{!}{\input{tikz_generator.tex}}
+  \Description{Flow diagram showing parameterized templates and a library generator producing the 36 task instances across six size tiers.}
+  \caption{Task-bank construction. The ``library'' generator composes a coherent program of $K$ named analysis functions plus a driver, with $K$ setting program length (tiers T2--T6); six standalone composite templates provide T1. Together they yield the 36 task instances of Table~\ref{tab:tiers}.}
+  \label{fig:generator}
+\end{figure}
+
+\begin{table}[t]
+\caption{Task-size tiers, task counts, and output contract.}
+\label{tab:tiers}
+\centering
+\begin{tabular}{lccl}
+\toprule
+Tier & Lines of code & Tasks & Model output contract \\
+\midrule
+T1 & $<$10 & 6 & full rewrite \\
+T2 & 10--50 & 6 & full rewrite \\
+T3 & 50--100 & 6 & full rewrite \\
+T4 & 100--500 & 6 & edit blocks (\texttt{SEARCH}/\texttt{REPLACE}) \\
+T5 & 500--1{,}000 & 6 & edit blocks (\texttt{SEARCH}/\texttt{REPLACE}) \\
+T6 & $\geq$1{,}000 & 6 & edit blocks (\texttt{SEARCH}/\texttt{REPLACE}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Output Contract}
+\label{sec:contract}
+The \textbf{output contract} is the form in which the model is instructed to return its answer. The contract depends on tier and is identical across arms within a tier. For small tiers (T1--T3) the model returns the entire corrected script. For large tiers (T4--T6) the model edits agentically: it returns one or more \texttt{SEARCH}/\texttt{REPLACE} edit blocks (the convention popularized by agentic editing tools) each consisting of a span of lines copied verbatim from the current script and the lines that should replace it. The harness applies each block by exact, unique, fixed-string match and validates the resulting full program. The model chooses what to touch and at what granularity; a response containing no applicable block is recorded as an execution error. The complete contract grammar and applier semantics are documented in the repository.
+
+This large-tier contract mirrors how FileMark exports are consumed in practice: the developer hands the \texttt{feedback.md} artifact to a coding assistant, and the assistant decides which edits to make and applies them itself. Regenerating an entire 1{,}000-line file per request is not how such files are edited in practice, and pilot runs showed local models degenerating when asked to do so. An exploratory contract in which the model instead returns whole corrected functions and our harness splices them into the file by name lifts the mechanical application burden from the model. This is reported in full in Appendix~\ref{app:patch}. The contract thus fixes the division of labor inside the collaboration: the human contributes anchored judgment, the assistant chooses and applies the edits, and the exploratory variant shifts only the mechanical application step from the AI collaborator to the tooling.
+
+Two design properties follow. First, because the contract is fixed within a tier and identical across arms, it cannot confound the treatment effect: every control--treatment pair shares its task, tier, and contract. Second, the contract does co-vary with tier, so tier main effects conflate file size with contract; the arm $\times$ tier interaction, which is built from within-tier paired contrasts, is unaffected. We return to this under threats to validity.
+
+\subsection{Models}
+\label{sec:models}
+We evaluate five local open-weight models and two hosted frontier models (Table~\ref{tab:models}). Local generation used temperature 0.4 with a fixed per-replicate seed. Hosted models were invoked through the Claude Code command-line interface by alias; because the interface records the resolved model identifier in every archived response, the versions actually analyzed are pinned rather than assumed. A post-hoc audit of all archived hosted responses confirmed the analyzed data are version-uniform: every Opus run resolved to \texttt{claude-opus-4-8} and every Sonnet run to \texttt{claude-sonnet-5}. (The alias drifted once during the study: 142 early runs resolved to \texttt{claude-sonnet-4-6} and were re-executed on \texttt{claude-sonnet-5}; the superseded responses are preserved in the repository and revisited in Appendix~\ref{app:patch}.)
+
+\begin{table}[t]
+\caption{Models under study.}
+\label{tab:models}
+\centering
+\begin{tabular}{llll}
+\toprule
+Model & Parameters & Class & Access \\
+\midrule
+\texttt{llama3.1} & 8B & general & local (Ollama) \\
+\texttt{qwen2.5-coder:14b} & 14B & code & local (Ollama) \\
+\texttt{gemma4:26b} & 26B & general & local (Ollama) \\
+\texttt{gemma3:27b} & 27B & general & local (Ollama) \\
+\texttt{qwen3-coder:30b} & 30B & code & local (Ollama) \\
+Claude Sonnet (\texttt{claude-sonnet-5}) & undisclosed & frontier & hosted (Claude CLI) \\
+Claude Opus (\texttt{claude-opus-4-8}) & undisclosed & frontier & hosted (Claude CLI) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Outcomes}
+\label{sec:outcomes}
+Each generated script executes in a time-limited sandbox and is graded by a task-specific validator that recomputes expected values from the executed objects (e.g., the stored adjusted $R^2$ must match \texttt{summary(model)} to within $10^{-6}$; a required plot file must exist and be non-empty). Fig.~\ref{fig:scoring} summarizes the scoring pipeline. We record: (1) \textbf{partial-credit score}, the fraction of a task's graded sub-checks passed; (2) binary \textbf{correctness} (all checks passed); (3) a three-level \textbf{run status} --- \texttt{error} (the returned edit could not be applied, or the program does not execute), \texttt{runs\_fail} (executes but fails validation), \texttt{correct}; (4) \textbf{output tokens}, the number of tokens the model generated, which is unaffected by prompt caching and therefore comparable across providers; and (5) \textbf{constraint adherence} (base R only, no external packages).
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.7\linewidth}{!}{\input{tikz_scoring.tex}}
+  \Description{Flow diagram of the scoring pipeline from generated script through sandbox execution to run status, partial-credit score, and binary correctness.}
+  \caption{Scoring pipeline. Every run yields a three-level run status, a partial-credit score, and binary correctness; both arms pass through the identical pipeline.}
+  \label{fig:scoring}
+\end{figure}
+
+\subsection{Experimental Environment}
+\label{sec:env}
+All local runs executed on a single workstation: Ubuntu 20.04.6 LTS, an Intel Core i7-12700K CPU, 64\,GB of system RAM, and an NVIDIA GeForce RTX 3090~Ti GPU with 24\,GB of VRAM. Local models were served by Ollama using its default quantized weights; the 24\,GB VRAM budget is what makes 26--30B-parameter models runnable locally, at the cost of quantization and bounded context. Hosted models were reached over the network via the Claude Code command-line interface. All orchestration, validation, and analysis used R 4.5.2 \cite{rcore_r_2025}.
+
+\subsection{Design, Power, and Analysis}
+\label{sec:power}
+A pilot covering every tier and model estimated effect sizes and within-cell variance. Because the study has two co-primary outcome families, we sized it for each separately at $\alpha = 0.05$ and power $0.80$. Detecting the pilot-estimated effect on the paired partial-credit score requires approximately 55 pairs per cell (\texttt{power.t.test} on the paired score differences), while detecting the pilot-estimated shift in binary correctness requires approximately 92 pairs per cell (\texttt{power.prop.test}; the binary endpoint is less statistically efficient because each pair contributes only agree/disagree information). We adopted the larger of the two, 92 pairs per cell, as our requirement; running 13 replicates over the 36-task bank yields 468 pairs per model (468 runs per arm), exceeding our requirement, for a total of 6{,}552 runs. Runs executed in two waves: the first (June 25 -- July 7, 2026) contained the small tiers, which both designs share, and the exploratory function-patch large-tier runs of Appendix~\ref{app:patch}, including the 142-run model-version re-execution (Section~\ref{sec:models}); the second (July 6--7, 2026) was the large-tier edit-block wave. The power analysis prespecified the sample size for the original function-patch design; the edit-block wave reuses the identical task bank, arms, seeds, and 13 replicates, so every cell retains the powered sample size. We designate the edit-block wave as the main experiment because its contract mirrors how coding assistants consume FileMark exports (Section~\ref{sec:contract}); the function-patch design, which the power analysis originally targeted, ran first and is reported as exploratory in Appendix~\ref{app:patch}.
+
+Rank-based (nonparametric) tests are primary for every pairwise contrast, because they hold regardless of distributional shape: paired Wilcoxon signed-rank tests \cite{wilcoxon_individual_1945} for output tokens and for per-tier score contrasts, and McNemar's test \cite{mcnemar_note_1947} for paired binary correctness. Parametric analogues are computed only as sensitivity checks. The single exception is the interaction structure, which has no standard nonparametric analogue: we fit one two-way ANOVA \cite{bhattacharyya_statistical_1977}, \texttt{score $\sim$ arm $\times$ tier}, and verify it with a rank-transform ANOVA on the same model. Because per-model and per-tier contrasts are families of related tests, we report Holm--Bonferroni-adjusted $p$-values \cite{holm_simple_1979} alongside unadjusted ones and claim significance only where the adjusted value survives (the procedure, its parameters, and the test families are detailed in Appendix~\ref{app:holm}). Assumption diagnostics observed in the data are reported with the corresponding results in Section~\ref{sec:results}.
+
+\subsection{Design Safeguards}
+\label{sec:safeguards}
+The comparison rests on the standard components of a well-designed experiment \cite{montgomery_design_2020}: a single controlled factor, blocking through pairing, replication, blind measurement, and prespecification with complete reporting. \emph{Single controlled factor}: both arms are generated from the same canonical change list, and a content-parity assertion in the generation code guarantees identical change items.  Only the HAIC delivery format differs. \emph{Blocking through pairing}: the design is fully paired; each (task, replicate, model) triple runs under both arms with the same seed, so task difficulty, model identity, and replicate-level noise cancel within pairs. \emph{Replication}: every (task, model) cell is run 13 times per arm, giving 468 pairs per model (Section~\ref{sec:power}). \emph{Blind, identical measurement}: one sandbox and one validator score both arms with no knowledge of condition. \emph{Prespecification and complete reporting}: the sample size was set by power analysis before the full runs, all 6{,}552 planned runs completed, infrastructure failures were re-run symmetrically under a balanced interleaving of arms, both output contracts are reported in full (the agentic contract here, the function-patch contract in Appendix~\ref{app:patch}), every planned comparison is reported with multiple-testing correction, and the complete pipeline, raw model outputs, and analysis code are released so these properties can be checked directly rather than taken on trust. Two qualifications bound the findings. First, the treatment is the HAIC FileMark format as a whole (i.e., line anchor, quoted span, and structured layout, which necessarily lengthen the input).  Thus, we attribute the effect to the HAIC format, not to any single ingredient. Second, the findings are scoped to this experiment: this task population and these models ( and, for the five local models, this hardware); for the hosted Claude models the analogous qualifier is the provider's serving infrastructure during the study window, which we neither control nor observe. Generalization is addressed under threats to validity.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.55\linewidth}{!}{\input{tikz_workflow.tex}}
+  \Description{Flow diagram showing one change list deriving both the control prompt and the FileMark treatment export, which feed the same model and validator.}
+  \caption{Experiment pipeline. Both arms are derived from the same \texttt{changes.json}, so only the feedback format differs between control and treatment.}
+  \label{fig:workflow}
+\end{figure}
+
+\section{Results}
+\label{sec:results}
+
+Line anchoring, the HAIC mechanism under study, improved both outcomes of this experiment. The frontier Claude models generated far fewer tokens under FileMark: 22.5\% fewer for Opus and 57.5\% fewer for Sonnet overall, rising to 24\%--80\% on files of 100 lines or more. Correctness rose where models had headroom. Pooled correctness improved by 2.0 percentage points, and three of five local models gained 5 to 7 points. The one quantified cost is Claude Sonnet, which lost 4.5 points of correctness to over-terse edits. On the large tiers, local-model outcomes were gated by whether a model could produce a valid edit block at all. The subsections that follow detail token efficiency, correctness, the arm-by-tier interaction, and contract compliance with failure modes.
+
+\subsection{Token Efficiency}
+\label{sec:tokens}
+
+Table~\ref{tab:tokens} reports paired output-token changes, and the largest and most consistent savings belong to the frontier models: \textbf{Claude Sonnet generated 57.5\% fewer tokens under FileMark} (1{,}282 to 545 mean output tokens; Wilcoxon $p = 5.6\times10^{-58}$) and \textbf{Claude Opus 22.5\% fewer} ($p = 2.2\times10^{-19}$).  There is no correctness cost for Opus, while there is a small, quantified cost for Sonnet (Section~\ref{sec:correctness}). In all, four of seven models generated significantly fewer tokens after Holm correction, while two --- \texttt{llama3.1} ($+6.0\%$) and \texttt{qwen2.5-coder:14b} ($+30.9\%$) --- generated significantly more and \texttt{gemma4:26b} ($-2.4\%$) did not move. The rank-based analysis plan (Section~\ref{sec:methods}) is vindicated by the data: the paired token differences are grossly non-normal (kurtosis 12; Shapiro--Wilk $p < 10^{-60}$), and the parametric sensitivity check --- paired $t$-tests on per-pair log-ratios (\texttt{R/diagnostics\_tokens.R} in the repository) --- confirms every Holm-significant token effect.
+
+\begin{table}[t]
+\caption{Paired output-token change under FileMark (negative = fewer tokens). Means are output tokens per run; $p_H$ is the Holm-adjusted Wilcoxon $p$ over the seven-model family. The near-identical frontier control means are coincidental (Opus 1{,}282.2, Sonnet 1{,}281.8).}
+\label{tab:tokens}
+\centering
+\begin{tabular}{lrrrll}
+\toprule
+Model & Control & FileMark & Change & Wilcoxon $p$ & $p_H$ \\
+\midrule
+claude-sonnet & 1282 & 545 & $-57.5\%$ & $5.6\times10^{-58}$ & $3.9\times10^{-57}$ \\
+claude-opus & 1282 & 994 & $-22.5\%$ & $2.2\times10^{-19}$ & $1.3\times10^{-18}$ \\
+qwen3-coder:30b & 2629 & 2147 & $-18.3\%$ & $4.3\times10^{-5}$ & $1.7\times10^{-4}$ \\
+gemma3:27b & 1747 & 1543 & $-11.7\%$ & $2.5\times10^{-6}$ & $1.2\times10^{-5}$ \\
+gemma4:26b & 3546 & 3462 & $-2.4\%$ & 0.25 & 0.25 \\
+llama3.1 & 450 & 477 & $+6.0\%$ & 0.0023 & 0.0051 \\
+qwen2.5-coder:14b & 691 & 905 & $+30.9\%$ & 0.0017 & 0.0051 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The efficiency gain interacts strongly with file size (Table~\ref{tab:tokens_tier}; the complete per-tier breakdown for all seven models is in Appendix~\ref{app:tiers}). On small tiers (T1--T3) there is nothing to save and Claude's token change is between $-9\%$ and $+12\%$. On T4--T6, where the model composes its own \texttt{SEARCH}/\texttt{REPLACE} blocks, the anchored export licenses compact, targeted edits: \textbf{Claude Sonnet's output drops by 74.7--80.3\% and Claude Opus's by 24.3--38.4\% on every tier of 100 lines or more}, and the median T4 output pooled across all seven models falls from 1{,}736 to 681 tokens per run. Among local models, on T4 --- the one large tier where the coder models comply (Section~\ref{sec:failure}) --- \texttt{qwen3-coder:30b} cuts its output by 84.6\%, while \texttt{llama3.1}'s T4 output balloons ($+166\%$): it almost never emits a valid edit block, and its unanchored ramblings are merely shorter than its anchored ones. \texttt{qwen2.5-coder:14b} produces longer failed output on T5--T6 ($+41\%$ to $+58\%$), where, like \texttt{llama3.1}, it never emits an applicable block. Fig.~\ref{fig:tokens} shows the per-model token distributions by arm. An efficiency result is only as good as the quality it preserves, which the remainder of this section quantifies: correctness rose where models had headroom, with one exception we measure precisely.
+
+\begin{table}[t]
+\caption{Paired output-token change by size tier for the frontier models (78 pairs per cell).}
+\label{tab:tokens_tier}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Tier (lines) & Sonnet & Opus \\
+\midrule
+T1 ($<$10) & $-8.8\%$ & $+11.8\%$ \\
+T2 (10--50) & $-3.0\%$ & $+8.9\%$ \\
+T3 (50--100) & $-5.2\%$ & $+6.2\%$ \\
+T4 (100--500) & $-80.3\%$ & $-38.4\%$ \\
+T5 (500--1000) & $-74.7\%$ & $-24.3\%$ \\
+T6 ($\geq$1000) & $-76.5\%$ & $-37.0\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig_tokens.png}
+  \Description{Box plots of output tokens by arm for each of the seven models; treatment boxes sit markedly lower for the two Claude models.}
+  \caption{Output-token usage by arm for each model (log-scaled axis for visualization only; all primary analyses are rank-based tests on untransformed token counts; lower is better). Panel annotations give paired Wilcoxon significance: *** $p<0.001$, ** $p<0.01$, * $p<0.05$.}
+  \label{fig:tokens}
+\end{figure}
+
+\subsection{Correctness}
+\label{sec:correctness}
+
+Table~\ref{tab:correctness} reports paired binary correctness. Pooled across all seven models, FileMark raised correctness from 0.630 to 0.650 ($+2.0$ percentage points; McNemar $p = 8.7 \times 10^{-6}$). Of the 207 \emph{discordant} pairs --- pairs in which exactly one of the two arms produced a fully correct script --- 136 favored the treatment and 71 favored the control. Three of five local models improved significantly after Holm correction --- \texttt{qwen3-coder:30b} ($+7.3$ points, with zero discordant pairs favoring control), \texttt{qwen2.5-coder:14b} ($+6.0$), and \texttt{llama3.1} ($+5.1$) --- while the two Gemma models did not move; Fig.~\ref{fig:correctness} shows the per-model rates with 95\% confidence intervals. The gains sit in different places: the coder models' gains concentrate on T4, the tier where they alone among local models satisfy the edit-block contract (Section~\ref{sec:failure}), while \texttt{llama3.1}'s gain comes from the small full-rewrite tiers. Claude Opus was perfect in both arms. Claude Sonnet paid for its dramatic token savings with a significant correctness dip (0.994 to 0.949; 3 vs.\ 24 discordant pairs, Holm-adjusted $p = 4.7\times10^{-4}$): its terse anchored edit blocks occasionally apply cleanly yet fail a validation check. This is the one place the two co-primary endpoints trade off, and Section~\ref{sec:failure} locates the failures.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.65\linewidth]{fig_correctness.png}
+  \Description{Bar chart of binary correctness rates by model and arm with 95 percent confidence intervals.}
+  \caption{Binary correctness by model and arm with 95\% confidence intervals.}
+  \label{fig:correctness}
+\end{figure}
+
+\begin{table}[t]
+\caption{Binary correctness by model and arm (468 pairs per model), with the FileMark rate listed first to match the $b$-then-$c$ ordering. $b$ and $c$ count the discordant pairs: those in which only the FileMark arm ($b$) or only the control arm ($c$) was correct. $p_H$ is the Holm-adjusted McNemar $p$ over the six-model family (Claude Opus, with no discordant pairs, has no defined test; Appendix~\ref{app:holm}).}
+\label{tab:correctness}
+\centering
+\begin{tabular}{lccrrll}
+\toprule
+Model & FileMark & Control & $b$ & $c$ & McNemar $p$ & $p_H$ \\
+\midrule
+qwen3-coder:30b & 0.667 & 0.594 & 34 & 0 & $1.5\times10^{-8}$ & $9.1\times10^{-8}$ \\
+qwen2.5-coder:14b & 0.652 & 0.592 & 32 & 4 & $6.8\times10^{-6}$ & $3.4\times10^{-5}$ \\
+llama3.1 & 0.438 & 0.387 & 30 & 6 & $1.3\times10^{-4}$ & $4.7\times10^{-4}$ \\
+gemma4:26b & 0.368 & 0.359 & 36 & 32 & 0.72 & 0.72 \\
+gemma3:27b & 0.474 & 0.483 & 1 & 5 & 0.22 & 0.44 \\
+claude-sonnet & 0.949 & 0.994 & 3 & 24 & $1.2\times10^{-4}$ & $4.7\times10^{-4}$ \\
+claude-opus & 1.000 & 1.000 & 0 & 0 & --- & --- \\
+\midrule
+\textbf{Pooled} & \textbf{0.650} & \textbf{0.630} & \textbf{136} & \textbf{71} & $\mathbf{8.7\times10^{-6}}$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The Arm $\times$ Tier Interaction}
+\label{sec:interaction}
+
+The score effect by file size appears in Table~\ref{tab:tier} and Fig.~\ref{fig:tier}. The per-tier paired contrasts show one positive effect that survives Holm correction, on \textbf{T4 (100--500 lines)}: 0.506 to 0.554 ($+0.048$; paired Wilcoxon $p = 5.1\times10^{-6}$, Holm-adjusted $3.1\times10^{-5}$), alongside a small negative contrast on T6 ($-0.012$, Holm-adjusted $0.030$) driven by the Sonnet trade-off; T1--T3 operate near ceiling in both arms. The omnibus two-way ANOVA does not detect an arm $\times$ tier interaction in this design ($F(5,6540) = 0.90$, $p = 0.48$; rank-transform $F = 1.83$, $p = 0.10$). The reason is visible in Section~\ref{sec:failure}: on large tiers, most local-model runs fail to produce an applicable edit block in either arm, flooring their scores identically and muting any score movement under anchoring; the paired T4 Wilcoxon still detects the effect because it is driven by the within-pair contrasts of the compliant runs. Under the exploratory function-patch contract, where the harness applies the edits and local models are not gated by the diff format, the interaction is strong ($F(5,6540) = 13.8$, $p = 2.0\times10^{-13}$, fit on the shared T1--T3 runs plus the patch-contract T4--T6 wave) and the T4 effect grows to $+0.191$ (Appendix~\ref{app:patch}). We note explicitly that the T5--T6 local-model collapse may be bounded by our hardware rather than by the models themselves: on a 24\,GB GPU, 26--30B models run quantized with limited context, and a larger-memory setup or full-precision serving might lift these cells (the hosted models, free of this constraint, remained at ceiling on T5--T6). Within this setup, line-anchored feedback pays off where flaws are hard to locate but the edit remains within the model's capacity.
+
+\begin{table}[t]
+\caption{Partial-credit score by size tier (546 pairs per tier, all models). $p_H$ is the Holm-adjusted Wilcoxon $p$ over the six-tier family.}
+\label{tab:tier}
+\centering
+\begin{tabular}{lcccll}
+\toprule
+Tier (lines) & Control & FileMark & $\Delta$ & Wilcoxon $p$ & $p_H$ \\
+\midrule
+T1 ($<$10) & 0.946 & 0.955 & $+0.009$ & 0.44 & 1.00 \\
+T2 (10--50) & 0.968 & 0.987 & $+0.019$ & 0.052 & 0.21 \\
+T3 (50--100) & 0.905 & 0.912 & $+0.007$ & 0.68 & 1.00 \\
+\textbf{T4 (100--500)} & \textbf{0.506} & \textbf{0.554} & $\mathbf{+0.048}$ & $\mathbf{5.1\times10^{-6}}$ & $\mathbf{3.1\times10^{-5}}$ \\
+T5 (500--1000) & 0.283 & 0.280 & $-0.003$ & 0.48 & 1.00 \\
+T6 ($\geq$1000) & 0.286 & 0.274 & $-0.012$ & 0.0060 & 0.030 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\linewidth]{fig_tier_effect.png}
+  \Description{Line chart of mean score by size tier for both arms; the treatment advantage peaks at tier T4 and both arms drop sharply at T5 and T6.}
+  \caption{Mean partial-credit score by file-size tier and arm. The FileMark advantage emerges at T4 and both arms collapse for local models at T5--T6.}
+  \label{fig:tier}
+\end{figure}
+
+\subsection{Contract Compliance, Failure-Mode Shift, and Constraint Adherence}
+\label{sec:failure}
+
+On large tiers the first hurdle is the contract itself: can the model emit a \texttt{SEARCH}/\texttt{REPLACE} block that applies at all? Table~\ref{tab:compliance} shows the answer separates the model classes sharply. Both Claude models are perfectly compliant (all 936 large-tier hosted responses applied; zero mechanical attrition). The two coder-tuned local models' compliance is a file-size cliff rather than a uniform rate: they apply nearly all of their T4 edits (\texttt{qwen3-coder} 1.00, \texttt{qwen2.5-coder} 0.87) and none at T5--T6, pooling to roughly one in three. The remaining three local models essentially never produce an applicable edit at any large tier: inspection of the raw responses shows \texttt{gemma3:27b} and \texttt{gemma4:26b} ignore the block grammar and return a full script, while \texttt{llama3.1} emits a malformed hybrid that drops the required \texttt{SEARCH} keyword and separators. Crucially, compliance is nearly identical across arms for every model: the diff format is a capability boundary orthogonal to the treatment, and anchoring neither helps nor hurts a model's ability to speak it.
+
+\begin{table}[t]
+\caption{Contract compliance on T4--T6: fraction of runs whose returned edit applied to the file (234 runs per cell).}
+\label{tab:compliance}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Model & Control & FileMark \\
+\midrule
+claude-opus & 1.00 & 1.00 \\
+claude-sonnet & 1.00 & 1.00 \\
+qwen3-coder:30b & 0.33 & 0.33 \\
+qwen2.5-coder:14b & 0.27 & 0.31 \\
+llama3.1 & 0.00 & 0.01 \\
+gemma3:27b & 0.00 & 0.00 \\
+gemma4:26b & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Where runs do comply, the three-level run status reveals how FileMark improves outcomes: it converts silent wrongness into either success or loud failure. For \texttt{qwen3-coder:30b}, the rate of \texttt{runs\_fail} --- code that executes but does the wrong thing --- fell from 0.073 under control to zero under FileMark, and for \texttt{qwen2.5-coder:14b} from 0.043 to 0.002 (rates over all 468 runs per arm, all tiers), while both models' \texttt{correct} rates rose (Fig.~\ref{fig:runstatus}). For downstream users this trade is favorable: a script that crashes is noticed, while a script that runs and silently reports the wrong statistic is not. The one adverse shift belongs to Claude Sonnet, whose \texttt{runs\_fail} rate rose from 0.006 to 0.051 --- the 24 treatment runs behind its correctness dip in Table~\ref{tab:correctness}: terse anchored blocks that applied cleanly but failed a validation check. Constraint adherence (base R only) was 100\% in every evaluable cell and did not differ by arm.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig_runstatus.png}
+  \Description{Grouped bar charts of error, runs-fail, and correct shares by arm for each of the seven models.}
+  \caption{Run status by model, with control and treatment side by side within each category (error / runs-fail / correct). FileMark shrinks the silent \texttt{runs\_fail} category for the coder-tuned local models.}
+  \label{fig:runstatus}
+\end{figure}
+
+\section{Discussion}
+
+\textbf{Two complementary benefits.} The central finding is that HAIC line-anchored feedback helps along whichever dimension has headroom. Frontier models, which already implement essentially every change, become substantially more economical, generating 22--58\% fewer tokens overall and 24\%--80\% fewer on files of 100 lines or more. Under the Green AI framing \cite{schwartz_green_2020}, and given that deployment-time inference dominates the lifetime cost of widely used models \cite{luccioni_power_2024, strubell_energy_2019}, a reduction of one-fifth to more than half of generated tokens is a practically important effect.  For an organization routing thousands of HAIC edit requests per day through a hosted model, the same feedback, differently formatted, does the same work for materially less compute, cost, and latency. Local open-weight models benefit on the other dimension instead where they have headroom, becoming more correct ($+5$ to $+7$ points for three of five): the coder models gain on the 100--500-line files where they can speak the agentic diff format --- with silent failures all but eliminated --- while \texttt{llama3.1}'s gain comes on the small full-rewrite tiers. And under the exploratory function-patch experiment, where the harness applies the edits, local-model correctness on 100+ line files roughly triples under anchoring (Appendix~\ref{app:patch}). The one cost is Claude Sonnet's 4.5-point correctness dip, the price of edits terse enough to save 75--80\% of large-file tokens (Table~\ref{tab:tokens_tier}); whether that trade is worth it depends on the deployment, and both sides of it are now quantified.
+
+\textbf{The human half of HAIC.} These results do not speak to fully autonomous ``vibe coding,'' where no human reviews the code at all: without a person marking what should change, there is no feedback to anchor. What they quantify is the value of human-in-the-loop review. A human's localized judgment, captured cheaply as inline anchors, measurably improves both what the model gets right and what it costs to run \cite{bacchelli_expectations_2013, vaithilingam_expectation_2022, barke_grounded_2023}. In this sense the experiment is evidence for keeping people in GAI-assisted development workflows, not as a compliance formality but because their targeted attention is worth tokens and correctness. Read this way, the paper's two research questions are concerned about a HAIC mechanism. The first prices the reviewer's contribution: the same human judgment, delivered anchored rather than holistically, saves 22--58\% of frontier output tokens and adds $+5$ to $+7$ correctness points for three of five local models. The second maps where the collaboration pays off: on files of 100 lines or more, and with models capable of acting on the anchors. This is HAIC at its most concrete: the human supplies the judgment about what should change, the AI supplies the labor of changing it, and the interface between them, the feedback format, determines both what the partnership costs and how often it succeeds.
+
+\textbf{Why the T4 sweet spot?} On tiny files, locating a flaw is trivial and both formats saturate. On 100--500-line files, localization is genuinely hard, but the edit remains within a capable model's competence. Thus, telling the model where to act (treatment) outperforms making it search (control), and simultaneously licenses it to regenerate less.  T4 is where Sonnet's token savings peak ($-80\%$) and where the pooled score effect is significant ($+0.048$). Under agentic editing, however, the sweet spot is gated by a prior capability: emitting a valid edit block at all. Models that clear that bar (Claude, the Qwen coders, etc.) collect the full benefit.  Models that do not (the Gemmas, \texttt{llama3.1}, etc., when enough local resources are sufficient) fail in both arms, and anchoring cannot supply the missing format. When the application burden is lifted (the function-patch contract of Appendix~\ref{app:patch}) the T4 score effect quadruples to $+0.191$ and every local model participates. The practical guidance for FileMark users follows directly: line-anchored exports are most valuable on moderately large files; with hosted frontier models they are valuable on files of 100 lines or more as a cost control; and with local models they pay off most when paired with tooling that applies the edits.  The user is still encouraged to use FileMark on larger files when using frontier models.  Recording anchors costs the reviewer no more effort there, and hosted frontier models convert them into their largest token savings. 
+
+\textbf{Model heterogeneity.} The models deviate from the pooled trend along two axes. The first is \emph{format capability}: three of five local models essentially cannot produce a valid \texttt{SEARCH}/\texttt{REPLACE} block (Table~\ref{tab:compliance}), so their large-tier outcomes measure contract compliance rather than the anchoring contrast --- a readiness gap for agentic editing that model cards do not advertise. In HAIC terms, format capability decides whether the AI half of the collaboration can act on the human's anchors at all. This gating also disciplines how the Gemma models' token numbers must be read. At first glance their per-tier changes look like broad FileMark savings (Appendix~\ref{app:tiers}), and \texttt{gemma3:27b}'s overall $-11.7\%$ reduction does survive Holm correction, as does \texttt{qwen3-coder:30b}'s $-18.3\%$. But almost all of gemma3's saving is earned on T4--T6, where it produces no applicable edit in either arm: anchoring makes even its failed output shorter --- a genuine cost reduction, but not evidence of valid editing. The same lens covers \texttt{gemma4:26b}'s apparent large-tier savings (e.g., $-50.4\%$ at T6), which sit in equally non-compliant cells. The second axis is \emph{verbosity}: \texttt{qwen2.5-coder:14b} pays a token premium under detailed instructions, and \texttt{gemma4:26b} shows no significant overall movement on either endpoint. Reporting per-model results, rather than only pooled effects, is therefore essential in studies of this kind \cite{liu_is_2023}.
+
+\textbf{Threats to validity.} Our tasks are synthetic, template-generated base-R programs.  Real codebases have richer structure, and effects may differ in other languages. The interaction is single-shot, whereas practitioners iterate \cite{barke_grounded_2023}; our results therefore price one HAIC exchange, not a full iterative loop. Local models ran quantized on a single 24\,GB GPU (Section~\ref{sec:env}); the T5--T6 local-model floor may therefore reflect hardware limits as much as model limits, and results in those cells could improve with larger-memory or full-precision serving. Hosted-model token counts come from the provider's reported usage; we mitigated caching distortions by analyzing output tokens only, which are cache-immune, and by pairing every comparison within task and replicate. Hosted models were accessed by alias, but every archived response records the resolved model identifier, and a post-hoc audit confirmed the analyzed data are version-uniform (Section~\ref{sec:models}).  142 early runs served by an older Sonnet were re-executed, and the superseded responses are preserved for the version-sensitivity analysis in Appendix~\ref{app:patch}. Finally, the output contract co-varies with tier: because the contract is identical across arms within every pair, it cannot confound the treatment effect.  However, tier main effects conflate file size with contract.  Our large-tier results measure anchored feedback combined with agentic self-application of the edits.
+
+\section{Conclusion}
+
+In this paired, content-matched experiment, structured line-anchored delivery (the format FileMark exports) improved HAIC code editing on two fronts --- efficiency and correctness. In the main experiment, the treatment cuts frontier generation cost sharply: 22.5\% (Claude Opus) and 57.5\% (Claude Sonnet) fewer output tokens overall, rising to 24\%--80\% on the agentically edited large files.  Four of seven models generate significantly fewer tokens after multiple-testing correction.  It also raises correctness where models have room to improve: $+2.0$ percentage points pooled, $+5$ to $+7$ points for three of five local models with silent failures all but eliminated for the coder models. The exploratory function-patch experiment shows the correctness benefit is larger still when tooling applies the edits: local-model correctness on 100+ line files roughly triples, and the 100--500-line score effect reaches $+0.19$. Within this experiment, feedback format was thus not a cosmetic choice but a lever on both the cost and the quality of GAI-assisted editing. For HAIC in software engineering, the implication is direct: a reviewer's localized judgment is a measurable resource, and delivering it in the line-anchored form code review already produces makes the collaboration cheaper for strong models and more correct for weak ones. Future work includes multi-turn interactions, real-world repositories, additional languages such as Python, C, and Julia, and a user study of FileMark in day-to-day review practice.
+
+\section*{Data and Code Availability}
+
+All templates, generated task instances, harness and analysis code, raw model outputs, results, and this paper's source are available at \url{https://github.com/billyl320/filemark_usage}. The study comprises 9{,}828 timestamped runs executed June 25 -- July 7, 2026: the 6{,}552-run main design (small tiers plus the large-tier agentic edit-block wave) and the 3{,}276-run exploratory function-patch experiment of Appendix~\ref{app:patch}, including a 142-run model-version uniformity re-execution (per-day counts for the main design, and per-wave timestamps for every run, are in the repository). The repository preserves the model-version audit and the superseded \texttt{claude-sonnet-4-6} responses alongside their replacements. The repository also contains the FileMark \texttt{.feedback.md} review exports produced while revising this paper (\texttt{old\_feedback/}).  The manuscript was itself edited through the tool under study, and those artifacts document each revision round to the best of our ability.
+
+\begin{acks}
+The following tools were used in this work: R, Ollama, Claude Code via VSCodium, Claude (Opus 4.8 and Fable 5) for experiment orchestration and manuscript preparation assistance, FileMark, \LaTeX{}, VSCodium, git, GitHub, Linux terminal commands (e.g., grep, cd, etc.), and Ubuntu Linux. Tools not mentioned were unintentionally omitted. The manuscript was itself revised using the feedback format under study: the author recorded review comments on each draft as FileMark feedback files and provided them to the AI assistant when requesting revisions; those exports are preserved in the repository. The author is the developer of the FileMark extension evaluated in this study.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{main}
+
+\appendix
+
+\section{The Holm--Bonferroni Procedure}
+\label{app:holm}
+
+For each family of related tests we control the familywise error rate at $\alpha = 0.05$ with the Holm--Bonferroni step-down procedure \cite{holm_simple_1979}, computed by base R's \texttt{p.adjust}. Let $m$ denote the number of tests in the family and $p_{(1)} \le p_{(2)} \le \cdots \le p_{(m)}$ the family's $p$-values sorted in ascending order, so that $p_{(k)}$ is the $k$-th smallest. The procedure rejects hypotheses sequentially, starting from $p_{(1)}$, for as long as
+\[ p_{(k)} \;\le\; \frac{\alpha}{m - k + 1}, \]
+and stops at the first $k$ for which the inequality fails; that hypothesis and all remaining ones are retained. This paper uses three families: the per-model output-token Wilcoxon tests ($m = 7$; Table~\ref{tab:tokens}), the per-model McNemar correctness tests ($m = 6$; Claude Opus, with zero discordant pairs, has no defined test and is excluded from the family, shown as ``---'' in Table~\ref{tab:correctness}), and the per-tier score Wilcoxon tests ($m = 6$; Table~\ref{tab:tier}). Adjusted values are reported as $p_H$ alongside the unadjusted $p$-values, and the paper claims significance only where $p_H < 0.05$.
+
+\section{The Function-Patch Contract: Anchoring with Tool-Side Edit Application}
+\label{app:patch}
+
+The main experiment's large-tier contract asks the model to decide and apply its own edits. This appendix reports an exploratory experiment that lifts the application burden from the model. Under the \textbf{function-patch contract}, the prompt instructs the model to return only the complete, corrected definitions of the functions it changed; the harness then replaces the same-named functions in the seed using base R's parser and validates the resulting full program (Fig.~\ref{fig:patch}). A returned patch that fails to parse, or matches no seed function, is an execution error. This contract represents a tool-mediated FileMark workflow: the developer or an editor integration applies the returned fixes, and the model only writes them. The wave ran first --- June 25 -- July 3, 2026, plus the July 7 model-version re-execution --- and fixed the power-prespecified design (Section~\ref{sec:power}): identical tasks, arms, seeds, and 13 replicates, giving 3{,}276 runs on T4--T6 (T1--T3 are shared with the main experiment).\footnote{One recorded run of this wave (\texttt{qwen2.5-coder:14b}, T5, replicate 2, treatment) reflects a first-day harness timeout that predates the policy of re-running infrastructure failures; it is retained as recorded (an execution error scoring zero). As a treatment-arm zero it can only bias against the reported effect.} Because this is an exploratory analysis, $p$-values in this appendix are reported nominally.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{0.75\linewidth}{!}{\input{tikz_patch.tex}}
+  \Description{Flow diagram of the function-patch contract: the model returns corrected functions and the harness splices them into the seed by name before validation.}
+  \caption{The function-patch contract. The model receives the full seed and the feedback (both arms); it returns only the corrected functions, which the harness applies to the seed by name before validation.}
+  \label{fig:patch}
+\end{figure}
+
+\textbf{Lifting the application burden unlocks the local models.} Table~\ref{tab:patch} reports the paired contrasts on the same T4--T6 cells as the main experiment. Compliance transforms: local models produce an applicable patch in 32--78\% of runs, versus 0--33\% for edit blocks (Claude is perfect under both contracts), although the weaker models splice less reliably under treatment (e.g., \texttt{gemma3:27b} 0.70 control vs.\ 0.47 treatment) because a failed targeted patch does not run at all while a failed holistic one often does. With the format barrier gone, anchoring's correctness benefit appears in every local model: \textbf{pooled across the five local models, large-file correctness roughly triples under FileMark} (0.097 to 0.279) --- tripling for \texttt{llama3.1} (0.115 to 0.342), \texttt{qwen2.5-coder} (0.099 to 0.339), and \texttt{qwen3-coder} (0.112 to 0.365), doubling for \texttt{gemma3:27b} (0.158 to 0.333), while \texttt{gemma4:26b} moves off zero (0.000 to 0.017) but stays near the floor. The pooled T4 score effect is $+0.191$ (0.674 to 0.865; Wilcoxon $p = 3.4\times10^{-36}$) --- four times the main experiment's $+0.048$ --- and, correspondingly, the arm $\times$ tier interaction that is absent under the agentic contract is strong here ($F(5,6540) = 13.8$, $p = 2.0\times10^{-13}$; rank-transform $F = 26.2$; fit on the shared T1--T3 runs plus the function-patch T4--T6 runs, 6{,}552 observations, matching the main design's degrees of freedom). Token savings persist for the frontier models (Opus $-39.3\%$, Sonnet $-55.5\%$, both $p \approx 10^{-40}$) at perfect correctness in both arms: Sonnet's correctness trade-off under the agentic contract does not occur when the harness applies its edits.
+
+\begin{table}[t]
+\caption{Function-patch wave, paired on the same T4--T6 cells as the main experiment (233--234 pairs per model). Tokens are mean output tokens per run; $p$ is a paired Wilcoxon signed-rank test on tokens (nominal).}
+\label{tab:patch}
+\centering
+\begin{tabular}{lrrrrrl}
+\toprule
+ & \multicolumn{3}{c}{Tokens} & \multicolumn{2}{c}{Correct} & \\
+Model & Ctrl & Treat & $\Delta$\% & Ctrl & Treat & $p$ \\
+\midrule
+claude-opus & 1{,}217 & 739 & $-39.3$ & 1.000 & 1.000 & $4.8\times10^{-40}$ \\
+claude-sonnet & 1{,}318 & 586 & $-55.5$ & 1.000 & 1.000 & $3.9\times10^{-40}$ \\
+gemma3:27b & 2{,}379 & 2{,}078 & $-12.7$ & 0.158 & 0.333 & $3.0\times10^{-6}$ \\
+gemma4:26b & 3{,}361 & 2{,}986 & $-11.2$ & 0.000 & 0.017 & $4.0\times10^{-10}$ \\
+llama3.1 & 595 & 456 & $-23.3$ & 0.115 & 0.342 & $6.8\times10^{-4}$ \\
+qwen2.5-coder:14b & 888 & 1{,}535 & $+72.9$ & 0.099 & 0.339 & $2.0\times10^{-6}$ \\
+qwen3-coder:30b & 3{,}550 & 3{,}751 & $+5.7$ & 0.112 & 0.365 & 0.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The same cells under both contracts.} Table~\ref{tab:editblock} restricts each contract to pairs in which both arms produced an applicable edit, isolating the anchoring contrast from compliance. For \texttt{claude-opus} the token reduction is essentially contract-invariant ($-39.3\%$ patch vs.\ $-34.0\%$ edit block). For \texttt{claude-sonnet} anchoring is amplified under agentic editing ($-55.5\%$ to $-77.4\%$): without anchors its self-chosen edits grow some 40\% beyond its function-patch baseline (1{,}856 vs.\ 1{,}318 mean tokens), whereas with the anchored export it emits compact, targeted blocks (420 tokens) --- at the correctness cost quantified in Section~\ref{sec:correctness}, which vanishes under the patch contract. (The Score columns here are partial credit on the T4--T6 compliant pairs; the 0.994-to-0.949 dip of Section~\ref{sec:correctness} is all-tier binary correctness --- the same phenomenon on a different scale.) The compliant subsets of the coder models show the same qualitative pattern (\texttt{qwen3-coder} $-84.6\%$ with score rising to 1.000), read as directional support only since they are self-selected by compliance.
+
+\begin{table}[t]
+\caption{Paired contract comparison on identical cells (T4--T6, 13 replicates), restricted to pairs where both arms produced an applicable edit under that contract. Tokens are mean output tokens per run; $p$ is a paired Wilcoxon signed-rank test (nominal).}
+\label{tab:editblock}
+\centering
+\begin{tabular}{llrrrrrrl}
+\toprule
+ & & & \multicolumn{3}{c}{Tokens} & \multicolumn{2}{c}{Score} & \\
+Model & Contract & $n$ & Ctrl & Treat & $\Delta$\% & Ctrl & Treat & $p$ \\
+\midrule
+opus & patch & 234 & 1{,}217 & 739 & $-39.3$ & 1.000 & 1.000 & $4.8\times10^{-40}$ \\
+opus & edit block & 234 & 1{,}862 & 1{,}230 & $-34.0$ & 1.000 & 1.000 & $1.8\times10^{-31}$ \\
+sonnet & patch & 234 & 1{,}318 & 586 & $-55.5$ & 1.000 & 1.000 & $3.9\times10^{-40}$ \\
+sonnet & edit block & 234 & 1{,}856 & 420 & $-77.4$ & 0.994 & 0.937 & $3.9\times10^{-40}$ \\
+qwen3-coder & patch & 128 & 1{,}807 & 1{,}706 & $-5.6$ & 0.413 & 0.682 & 0.15 \\
+qwen3-coder & edit block & 78 & 4{,}416 & 681 & $-84.6$ & 0.830 & 1.000 & $4.4\times10^{-12}$ \\
+qwen2.5-coder & patch & 124 & 591 & 1{,}027 & $+73.8$ & 0.474 & 0.685 & $6.5\times10^{-3}$ \\
+qwen2.5-coder & edit block & 60 & 177 & 194 & $+9.5$ & 0.879 & 1.000 & $4.0\times10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:runstatus_patch} shows the run-status composition under this contract: for every local model, FileMark converts a large share of silent \texttt{runs\_fail} outcomes into either \texttt{correct} runs or loud errors --- the same failure-mode shift as the main experiment, now with all five local models participating.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig_runstatus_patch.png}
+  \Description{Grouped bar charts of run status by arm for each model under the function-patch contract; correct shares rise under treatment for every local model.}
+  \caption{Run status by model under the exploratory function-patch contract (T4--T6 wave), with control and treatment side by side within each category. With the harness applying the edits, every local model's \texttt{correct} share rises under FileMark.}
+  \label{fig:runstatus_patch}
+\end{figure}
+
+We also note a scope limitation. The function-patch contract is a specialized solution tied to R programming: the harness can splice edits only because our seeds are organized as named, top-level R function definitions. While the result is important, we deliberately report it as exploratory so that it does not dilute the paper's more general agentic findings. What it suggests is that specialized, tool-side patching helps --- and that this deserves testing across ecosystems with their own natural edit units, such as Stata for econometric linear models or Python and Julia for agent-based modeling, before being treated as general.
+
+\textbf{Version sensitivity.} The model-version audit (Section~\ref{sec:models}) yielded a natural experiment: the 142 cells of this wave originally served by \texttt{claude-sonnet-4-6} exist under both Sonnet generations --- the archived originals and their \texttt{claude-sonnet-5} replacements. On these identical cells, the newer Sonnet generates $116.8\%$ more tokens under the holistic control (398 to 864 mean output tokens) but only $35.0\%$ more under the anchored treatment (366 to 494; both Wilcoxon $p < 3\times10^{-13}$), with correctness at ceiling under both versions. The newer, more verbose generation thus widens the anchoring savings --- consistent with the finding that the treatment licenses a targeted edit precisely where a model would otherwise regenerate broadly.
+
+Taken together, the two contracts bound the role of edit application. Anchoring saves tokens under both; its correctness benefit for local models is real under both but is gated by format compliance under the agentic contract and fully expressed under tool-side application, where local-model correctness on 100+ line files roughly triples. For practitioners running local models, pairing FileMark exports with tooling that applies the returned fixes is the highest-value configuration this study identifies.
+
+\section{Complete Per-Tier Token Breakdown}
+\label{app:tiers}
+
+Table~\ref{tab:tokens_tier_full} expands the main experiment's paired output-token changes to every model $\times$ tier cell (77--78 pairs per cell), complementing the frontier-model subset in Table~\ref{tab:tokens_tier}. Large-tier entries for the low-compliance local models must be read through the compliance lens of Section~\ref{sec:failure}, in both directions. A model that fails to emit an applicable \texttt{SEARCH}/\texttt{REPLACE} block still generates tokens, so its token change tracks the length of unusable output: \texttt{llama3.1}'s $+166\%$ at T4 is more verbose failure, and the Gemma models' broadly negative rows (e.g., \texttt{gemma4:26b}'s $-50.4\%$ at T6) are terser failure --- cheaper, but not evidence of useful editing. Entries carry their face-value meaning only where output is valid: the small tiers for all models, every tier for the two Claude models, and T4 for the two coder models; every T5--T6 entry for the five local models tracks unusable output. Read this way, \texttt{gemma3:27b}'s Holm-significant overall $-11.7\%$ (Table~\ref{tab:tokens}) is a genuine cost reduction, but it is earned almost entirely on its non-compliant large-tier cells --- cheaper failure, not valid editing (Section~\ref{sec:failure}).
+
+\begin{table}[t]
+\caption{Paired output-token change by model and size tier, main experiment (77--78 pairs per cell; negative = fewer tokens under FileMark).}
+\label{tab:tokens_tier_full}
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & T1 & T2 & T3 & T4 & T5 & T6 \\
+\midrule
+claude-sonnet & $-8.8$ & $-3.0$ & $-5.2$ & $-80.3$ & $-74.7$ & $-76.5$ \\
+claude-opus & $+11.8$ & $+8.9$ & $+6.2$ & $-38.4$ & $-24.3$ & $-37.0$ \\
+qwen3-coder:30b & $-8.9$ & $0.0$ & $-0.5$ & $-84.6$ & $-6.9$ & $+20.9$ \\
+gemma3:27b & $-10.6$ & $-0.5$ & $+0.2$ & $-8.4$ & $-6.7$ & $-21.2$ \\
+gemma4:26b & $+31.4$ & $-18.2$ & $-1.1$ & $+0.2$ & $-3.6$ & $-50.4$ \\
+llama3.1 & $+0.6$ & $+1.0$ & $+2.2$ & $+166.4$ & $+18.2$ & $-43.1$ \\
+qwen2.5-coder:14b & $+0.8$ & $0.0$ & $-0.1$ & $-16.9$ & $+57.9$ & $+41.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Seed Padding and Tier Composition}
+\label{app:padding}
+
+Tier membership is defined by lines of code, but the library generator grows programs in whole-function steps of $K$.  When the assembled header, functions, and driver land short of a tier's minimum line count, the generator inserts inert comment lines (\texttt{\# (analysis library continues)}) into the seed's header region, where they cannot disturb flaw-line locations or function structure (\texttt{R/lib\_templates.R}). This appendix quantifies that padding so the tier construct can be judged precisely; the numbers are computed from the released seeds by \texttt{R/figures.R} (\texttt{results/stats\_seed\_lines.csv}).
+
+Table~\ref{tab:seed_lines} gives the five-number summary of seed length per tier, for total lines and for code-only lines (total minus padding), across the six seeds of each tier; Fig.~\ref{fig:seed_lines} shows the distributions. Lengths are nearly deterministic by design, so the distributions are intentionally tight. Padding is zero for T1--T4, 1.2\% of lines at T5, and 13.5\% at T6. The growth between tiers is real analysis code: T5 seeds contain 55 analysis functions and T6 seeds 95 ($\approx$514 vs.\ $\approx$874 code lines) --- the localization search space grows by 73\% from T5 to T6 regardless of padding. One nuance is worth stating plainly: T6 crosses its nominal ``$\geq$1{,}000 lines'' boundary only with the padding included; its genuine code alone would sit at the top of T5's range. Because the padding is a single contiguous, trivially skippable block, is identical in both arms of every pair, and contributes only to raw file length, it cannot confound the paired treatment effect.  Thus, the effective difficulty driver on large tiers is the number of candidate functions a model must search.
+
+\begin{table}[t]
+\caption{Seed length by tier (six seeds per tier): five-number summaries of total lines and code-only lines (total minus padding), with mean padding per seed. Computed from the released seeds (\texttt{results/stats\_seed\_lines.csv}).}
+\label{tab:seed_lines}
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{Total lines} & \multicolumn{5}{c}{Code-only lines} & \multicolumn{2}{c}{Padding} \\
+Tier & Min & $Q_1$ & Med & $Q_3$ & Max & Min & $Q_1$ & Med & $Q_3$ & Max & Lines & \% \\
+\midrule
+T1 & 4 & 4 & 4 & 5 & 5 & 4 & 4 & 4 & 5 & 5 & 0 & 0.0 \\
+T2 & 36 & 36 & 37 & 39 & 39 & 36 & 36 & 37 & 39 & 39 & 0 & 0.0 \\
+T3 & 64 & 64 & 64 & 64 & 64 & 64 & 64 & 64 & 64 & 64 & 0 & 0.0 \\
+T4 & 179 & 180 & 182 & 182 & 182 & 179 & 180 & 182 & 182 & 182 & 0 & 0.0 \\
+T5 & 520 & 520 & 520 & 520 & 520 & 514 & 514 & 514 & 514 & 514 & 6 & 1.2 \\
+T6 & 1010 & 1010 & 1010 & 1010 & 1010 & 874 & 874 & 874 & 874 & 874 & 136 & 13.5 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\linewidth]{fig_seed_lines.png}
+  \Description{Box plots of seed lengths per tier on a log scale showing tight within-tier distributions.}
+  \caption{Seed length by size tier (six seeds per tier; log-scaled axis for display). Within-tier spread is intentionally minimal: task length is controlled by the generator.}
+  \label{fig:seed_lines}
+\end{figure}
+
+\subsection*{Are the six tasks in a tier the same question?}
+
+The near-constant seed lengths within a tier prompt a fair validity question: are a tier's six tasks effectively one question repeated, which would overstate the per-tier sample size? We audited this directly (\texttt{R/audit\_task\_distinctness.R}), defining a \emph{question} as the pair (seed program, requested change set) and measuring both exact identity, via MD5 hashes, and structural overlap, via the Jaccard index of padding-free code lines \cite{jaccard_distribution_1912}. \textbf{All 36 seeds are distinct} (36/36 unique hashes), so no two of the 36 tasks pose the same (seed, change-set) question, and each tier's six tasks carry six distinct themes (Table~\ref{tab:distinct}; T6, for instance, spans sensor calibration, a clinical trial, a marketing funnel, sales forecasting, sensor drift, and genomics QC). The requested change sets are themselves 35/36 distinct; the sole exception is one T2 pair (\texttt{t2\_lib\_01}, \texttt{t2\_lib\_06}) that shares an identical two-edit instruction set applied to two different seed programs, so even those two remain different questions.
+
+What the tasks do share is deliberate. By construction the tasks are variants drawn from one parameterized family, so within a tier they reuse a common structural skeleton --- the data generator, the driver, and block types from a fixed pool. This produces substantial line-level overlap: mean pairwise Jaccard $0.57$--$0.80$ on tiers T2--T6 (near zero only on the tiny T1 files), and the most similar pairs reach $0.86$--$0.94$ --- near-duplicate seeds that differ mainly in the injected flaw and the dataset theme (Table~\ref{tab:distinct}, ``Jac.\ max''). The injected flaws are likewise drawn from a finite taxonomy (omitted predictor, missing \texttt{na.rm}, wrong summary statistic, wrong standardization denominator, wrong threshold), so the same type of flaw, and often the same instruction text, recurs across tasks: of 129 change items only 26 feedback strings are distinct (20\%). Each instance is nonetheless bound to a different function, line, and themed dataset, and on the short tiers a few tasks even share a flawed-line position set (Table~\ref{tab:distinct}, T1--T3), an artifact of there being few candidate lines in a short file. This uniformity of structure with variation of content is what lets file size stand alone as the tier construct; each task remains a distinct problem, but they are deliberately near-relatives, not independent draws. The intentional repetition in the design is the 13 replicates per task --- the same question re-asked, which is what a replicate is, and which the paired analysis treats as such --- whereas the six tasks within a tier are distinct questions, not repeats of one another.
+
+\begin{table}[t]
+\caption{Within-tier task distinctness (six tasks per tier), from \texttt{R/audit\_task\_distinctness.R}. ``Change sets'' counts distinct requested-edit instruction sets (array content only, excluding task metadata); ``flaw-pos.'' counts distinct sets of flawed line numbers (below six only on short files, where candidate lines are few); the Jaccard columns give the mean and maximum pairwise similarity of padding-free code lines within the tier.}
+\label{tab:distinct}
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+Tier & Seeds & Change sets & Themes & Flaw-pos. & Jac.\ mean & Jac.\ max \\
+\midrule
+T1 & 6/6 & 6/6 & 6/6 & 3/6 & 0.06 & 0.29 \\
+T2 & 6/6 & 5/6 & 6/6 & 3/6 & 0.57 & 0.94 \\
+T3 & 6/6 & 6/6 & 6/6 & 5/6 & 0.80 & 0.89 \\
+T4 & 6/6 & 6/6 & 6/6 & 6/6 & 0.67 & 0.86 \\
+T5 & 6/6 & 6/6 & 6/6 & 6/6 & 0.59 & 0.91 \\
+T6 & 6/6 & 6/6 & 6/6 & 6/6 & 0.57 & 0.93 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

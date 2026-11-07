@@ -1,0 +1,30 @@
+% tikz_workflow_r1.tex: experiment pipeline, revision R1 (R2.4, R3.7).
+% Two rows read as a snake (top row left to right, bottom row right to left) instead of
+% the submitted single tall column, which filled most of a page; natural size.
+\begin{tikzpicture}[
+    font=\small\bfseries,
+    >={Stealth[length=2.6mm]},
+    node distance=4mm and 5mm,
+    box/.style={draw, line width=0.5pt, rounded corners=2pt, align=center,
+                inner sep=3pt, minimum height=9mm, fill=gray!5, text=black,
+                text width=27mm},
+    armbox/.style={box, fill=green!8, text width=24mm, minimum height=7mm},
+    arr/.style={->, line width=1pt, black!70}
+  ]
+  \node[box] (tmpl) {parameterized\\templates\\(tiers T1--T6)};
+  \node[box, right=of tmpl, fill=blue!6] (tasks) {36 tasks:\\\texttt{seed.R} $+$\\\texttt{changes.json}};
+  \node[armbox, right=6mm of tasks, yshift=6mm] (ctl) {CONTROL\\holistic list};
+  \node[armbox, right=6mm of tasks, yshift=-6mm] (trt) {TREATMENT\\FileMark export};
+  \node[box, right=6mm of tasks, xshift=31mm, fill=orange!8] (models) {7 models, paired:\\Ollama $\times$5,\\Claude $\times$2};
+  \node[box, below=10mm of models, fill=gray!12, text width=44mm] (gen) {output contract,\\same in both arms:\\T1--T3 rewrite,\\T4--T6 edit blocks};
+  \node[box, left=of gen, fill=red!6, text width=34mm] (val) {sandboxed run $+$\\graded validation $\Rightarrow$\\correctness, tokens};
+  \node[box, left=of val, text width=30mm] (analysis) {task-level\\analysis};
+  \draw[arr] (tmpl) -- (tasks);
+  \draw[arr] (tasks.east) -- (ctl.west);
+  \draw[arr] (tasks.east) -- (trt.west);
+  \draw[arr] (ctl.east) -- (models.west);
+  \draw[arr] (trt.east) -- (models.west);
+  \draw[arr] (models) -- (gen);
+  \draw[arr] (gen) -- (val);
+  \draw[arr] (val) -- (analysis);
+\end{tikzpicture}

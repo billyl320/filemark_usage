@@ -1,0 +1,34 @@
+% tikz_timeline_r1.tex: timeline of every run and analysis and where its results appear
+% (FileMark round 2, comments 8 and 25; redrawn compactly in round 4 for the length pass, at the
+% same font size, with wider boxes and shorter event texts). Dates from results/run_accounting.md,
+% the run timestamps, and docs/REVISION_LOG.md in filemark_usage.
+\begin{tikzpicture}[
+    font=\footnotesize,
+    >={Stealth[length=2.2mm]},
+    ev/.style={draw, line width=0.4pt, rounded corners=2pt, fill=gray!6, align=left,
+               text width=76mm, inner sep=2.5pt, anchor=west},
+    loc/.style={align=left, text width=30mm, anchor=west},
+    day/.style={anchor=east, align=right, font=\footnotesize\bfseries},
+    phase/.style={anchor=west, font=\small\bfseries}
+  ]
+  \draw[line width=1pt, black!55, ->] (0, 0.15) -- (0, -11.3);
+  \node[phase] at (-2.0, 0.5) {Original study, June and July 2026};
+  \node[anchor=west, font=\footnotesize\itshape] at (8.45, 0.5) {Results in};
+  \newcommand{\event}[4]{%
+    \fill[black!70] (0, #1) circle (2.2pt);
+    \node[day] at (-0.2, #1) {#2};
+    \node[ev] at (0.25, #1) {#3};
+    \node[loc] at (8.45, #1) {#4};}
+  \event{-0.45}{Jun 25}{Pilot: 42 pairs (one task per tier, one replicate, seven models) set the sample size.}{Section~\ref{sec:power}}
+  \event{-1.45}{Jun 25--Jul 5}{Main experiment on T1--T3 (full rewrites) and the function-patch wave on T4--T6, 3{,}276 runs each.}{Sections~\ref{sec:tokens}--\ref{sec:interaction}, Appendix~\ref{app:patch}}
+  \event{-2.45}{Jul 6--7}{Main experiment on T4--T6 (edit blocks), 3{,}276 runs, completing its 6{,}552 runs.}{Sections~\ref{sec:tokens}--\ref{sec:failure}}
+  \event{-3.45}{July}{First analysis: run-level tests on truncated local prompts and first-block scoring.}{Superseded, Appendix~\ref{app:truncation}}
+  \node[phase] at (-2.0, -4.4) {Revision, October 2026};
+  \event{-5.35}{Oct 9}{Plans committed, truncation found, and all 9{,}828 runs re-scored under both scorings.}{Sections~\ref{sec:outcomes}--\ref{sec:power}}
+  \event{-6.35}{Oct 9--12}{Local re-runs with a 32{,}768-token window, 4{,}836 runs: the corrected data.}{All local results, Appendix~\ref{app:truncation}}
+  \event{-7.35}{Oct 9--14}{Hosted drift check (72 calls, passed Oct 10) and hosted new arms (1{,}044 calls).}{Appendix~\ref{app:claude_r1}}
+  \event{-8.35}{Oct 12--13}{Local new arms: decomposition, misplaced anchors, and contract control, 2{,}610 runs.}{Sections~\ref{sec:decomp}--\ref{sec:contractctl}}
+  \event{-9.35}{Oct 14}{Pre-registered task-level analysis of all runs.}{Section~\ref{sec:results}, Appendices~\ref{app:patch}, \ref{app:tiers}, \ref{app:power}}
+  \event{-10.4}{Oct 22--31}{Checks added after the results: hierarchical models, interaction tests, both token estimands, and scale and tokenizer checks.}{Section~\ref{sec:power}, Appendices~\ref{app:splitplot}, \ref{app:hier}}
+  \node[anchor=north, font=\footnotesize\itshape, black!60] at (0, -11.35) {time};
+\end{tikzpicture}

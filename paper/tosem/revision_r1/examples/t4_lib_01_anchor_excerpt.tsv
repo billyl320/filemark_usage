@@ -1,0 +1,15 @@
+line	code	anchor
+34	analyze_block_3 <- function(d) {	
+35	  # group-wise summary of y by factor g	
+36	  gm <- tapply(d$y, d$g, median)       # [block 3]	accurate anchor (main treatment)
+37	  counts <- table(d$g)	
+38	  list(gm = gm, counts = counts)	return line
+39	}	
+40		
+41	analyze_block_4 <- function(d) {	anchor 5 lines off
+162	# ---- driver ----	
+163	set.seed(42)	
+164	d <- make_data()	
+165	res_1 <- analyze_block_1(d)	
+166	res_2 <- analyze_block_2(d)	
+167	res_3 <- analyze_block_3(d)	caller line

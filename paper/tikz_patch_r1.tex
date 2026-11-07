@@ -1,0 +1,19 @@
+% tikz_patch_r1.tex: function-patch contract, revision R1 (R2.4).
+% A horizontal chain at natural size (the submitted vertical chain was scaled up 1.98x).
+\begin{tikzpicture}[
+    font=\small\bfseries,
+    >={Stealth[length=2.4mm]},
+    node distance=4mm and 5mm,
+    box/.style={draw, line width=0.5pt, rounded corners=2pt, align=center,
+                inner sep=3pt, minimum height=14mm, fill=gray!5, text=black,
+                text width=27mm},
+    arr/.style={->, line width=1pt, black!70}
+  ]
+  \node[box, fill=blue!6] (seed) {seed: $K$ named\\functions $+$ driver\\(4 flawed)};
+  \node[box, right=of seed, fill=green!8, text width=33mm] (model) {model gets seed $+$\\feedback, returns only\\the corrected functions};
+  \node[box, right=of model, fill=orange!8] (splice) {harness replaces\\same-named\\functions (R parser)};
+  \node[box, right=of splice, fill=red!6] (val) {full program\\executed and\\validated};
+  \draw[arr] (seed) -- (model);
+  \draw[arr] (model) -- (splice);
+  \draw[arr] (splice) -- (val);
+\end{tikzpicture}

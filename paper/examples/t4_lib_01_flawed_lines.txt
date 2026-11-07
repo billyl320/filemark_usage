@@ -1,0 +1,4 @@
+  36    gm <- tapply(d$y, d$g, median)       # [block 3]
+  68    mu <- mean(d$x3)                     # [block 7]
+ 131    cnt <- sum(d$x1 > 0)                 # [block 15]
+ 138    m <- lm(y ~ x1, data = d)            # [block 16]

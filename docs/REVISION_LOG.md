@@ -699,3 +699,20 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   each (vermillion, orange, bluish green), the hues of the paper's anchor table, shapes unchanged;
   main figure 4.5 in, tier figure 4.4 in, Sonnet figure 5.0 in tall at the same text size.
 - Citation audit addendum (`paper/citation_audit.md`): Carr and Pickle 2010.
+
+## 2026-11-07: author's review round 6; public repository prepared for the push (no new results)
+
+- `paper/`: the arXiv v1 files moved to `paper/arxiv_v1/` (tex, bib, pdf, TikZ, plots); `paper/main.tex`
+  regenerated from the TOSEM revision source in the IEEE format of the preprint by
+  `filemark_tosem/tools/make_arxiv.py` (kept in `paper/tosem/revision_r1/tools/`), built to 31 pages
+  with 0 errors and 0 undefined references; `paper/tosem/submitted/` and `paper/tosem/revision_r1/`
+  hold the manuscript as submitted to TOSEM and as revised, with PDFs, the marked-up diff, and the
+  manuscript checkers. The letters, the decision records, and the author's comments on the decision
+  letter are not in this repository.
+- `old_feedback/`: the seven FileMark exports of the author's review rounds on the TOSEM manuscript
+  (July 2026 and rounds 1 to 6 of the revision) added, with `old_feedback/README.md` as the index of
+  every export in the folder.
+- `README.md` rewritten for the revision (title, headline results, design, layout, key files,
+  reproduction, citation). `paper/citation_audit.md`: Kwon et al. 2023 and the re-verification of the
+  whole reference list.
+- Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.

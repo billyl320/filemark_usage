@@ -1,0 +1,18 @@
+% tikz_patch.tex — large-tier (T4–T6) output contract, \input by main.tex.
+\begin{tikzpicture}[
+    font=\small\bfseries,
+    >={Stealth[length=2.4mm]},
+    node distance=4mm and 5mm,
+    box/.style={draw, line width=0.5pt, rounded corners=2pt, align=center,
+                inner sep=4pt, minimum height=9mm, fill=gray!5, text=black,
+                text width=50mm},
+    arr/.style={->, line width=1pt, black!70}
+  ]
+  \node[box, fill=blue!6] (seed) {Seed: $K$ named functions $+$ driver\\(e.g., 520 lines, 4 flawed functions)};
+  \node[box, below=of seed, fill=green!8] (model) {Model receives seed $+$ feedback\\(both arms), returns ONLY the\\corrected function definitions};
+  \node[box, below=of model, fill=orange!8] (splice) {Harness replaces same-named\\functions in the seed (base-R parser)};
+  \node[box, below=of splice, fill=red!6] (val) {Full program executed\\and validated as usual};
+  \draw[arr] (seed) -- (model);
+  \draw[arr] (model) -- (splice);
+  \draw[arr] (splice) -- (val);
+\end{tikzpicture}

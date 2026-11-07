@@ -227,3 +227,28 @@ Verified on 2026-10-31 before being added to `main_r1.bib`.
 | Key | Reference | Verified | Used for |
 |---|---|---|---|
 | carr_micromaps_2010 | Carr, D. B. and Pickle, L. W. (2010). Visualizing Data Patterns with Micromaps. Chapman and Hall/CRC. DOI 10.1201/ebk1420075731 | Crossref record (title, authors, publisher, year) on 2026-11-05 | Color choices of the anchor table and the misplaced-anchor figure (few hues, light fills, strong marks, colorblind-safe, the same hue for the same arm across displays) |
+
+## Addendum 2026-11-07 (FileMark round 6): a source for sequential generation, and a full re-check
+
+| Key | Reference | Verified | Used for |
+|---|---|---|---|
+| kwon_pagedattention_2023 | Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J., Zhang, H., and Stoica, I. (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention. Proceedings of the 29th Symposium on Operating Systems Principles (SOSP), pp. 611-626, ACM. DOI 10.1145/3600006.3613165 | Crossref record on 2026-11-07 (title, nine authors, container, pages, year, publisher, event location Koblenz) | Introduction: a model generates output tokens one at a time, so they set the time a call takes (the paper describes autoregressive, token-by-token decoding as the memory-bound phase of serving) |
+
+Re-verification of the whole reference list on 2026-11-07, before the resubmission:
+- 44 cited entries with a DOI were checked against their Crossref records by script (year, volume,
+  pages, first author, author count, title). All match. Crossref gaps that are not errors: first page
+  only for wilcoxon_individual_1945 and kenward_small_1997, one author listed for killip_icc_2004
+  (the journal page lists three), no pages for gundersen_state_2018 (pages from Semantic Scholar),
+  subtitles held in a separate field for hoenig_abuse_2001 and bloom_mde_1995.
+- lamberti_ai_policy_2024: the arXiv DOI is registered with DataCite, not Crossref; the DataCite
+  record matches (title, author, 2024).
+- URL-only entries fetched live: the FileMark marketplace page, Aider's edit-formats page (still
+  describes the SEARCH/REPLACE blocks), the Anthropic pricing page, and the R project page answer
+  200 with matching titles; OpenReview (chen_frugalgpt_2024, jimenez_swebench_2024) answers with a
+  browser check, so those two rest on the dblp and proceedings records noted above.
+- Relevance pass over every citation in context: three sentences claimed more than their source
+  shows and were reworded (bacchelli_expectations_2013 in the Introduction, twice; luccioni_power_2024
+  in the Introduction), and liu_is_2023 was dropped from a Discussion sentence on per-model reporting
+  that it does not support (it stays in the Introduction).
+- Four entries remain in `main_r1.bib` uncited (mcnemar_note_1947, bhattacharyya_statistical_1977,
+  chung_nondegenerate_2013, gelman_weakly_2008), kept as the record of earlier analyses.
