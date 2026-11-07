@@ -8,6 +8,7 @@ Python:
 
     ~/.local/bin/uv run --no-project python tools/check_paper.py                 # tosem_main_r1
     ~/.local/bin/uv run --no-project python tools/check_paper.py --tex tosem_main_hai.tex --metrics-only
+    ~/.local/bin/uv run --no-project python tools/check_paper.py --tex response_to_reviewers.tex --letter
 
 Every problem prints as   LEVEL  check  file:line  message   (E fails the build, W never
 does, X is an intentional exception recorded by a "% lindsay: <reason>" comment).
@@ -75,6 +76,11 @@ Author's rules (FileMark rounds 1 and 2, 2026-10-22 and 2026-10-23), all E:
   caption-experiment  the caption of a float that reports results (a data figure, or a
                    table with a decimal number or a percent sign) names its experiment
                    (EXPERIMENTS below)
+Letters (--letter; author's review of the letters, 2026-11-07): the prose rules only (sentence
+metrics and long-sentence, dash, semicolon, abbreviation, duplicate, inline-list, pvalue-density,
+pvalue-decision) on the response and cover letters, with the referees' quoted text (quote) and
+centered blocks (center) skipped and list items (enumerate) checked; the table, caption,
+hypothesis-setup, and build rules do not apply to a letter.
 Not used for TOSEM (see REVISION_PLAN.md): fixed section order, Which/What/How
 Discussion headings, section word budgets other than the abstract, page limit,
 plain-space units, the orchestration figure manifest and Experiment 1/2 captions.
@@ -148,6 +154,8 @@ def body_lines(path):
         opened, closed = len(env_open.findall(c)), len(env_close.findall(c))
         if depth or opened:
             depth = max(0, depth + opened - closed)
+            out.append((i, "", raw, section)); continue
+        if re.match(r"\s*\\(begin|end)\{(enumerate|itemize|description)\}\s*$", c):   # a list boundary is not prose (letters round 1)
             out.append((i, "", raw, section)); continue
         if re.match(r"\s*\\(title|author|orcid|affiliation|department|institution|city|state|country|email|"
                     r"ccsdesc|keywords|maketitle|bibliographystyle|bibliography|end\{document\}|"
@@ -861,13 +869,29 @@ def check_pdf(rep, pdf, rel_pdf, metrics):
 
 
 def main():
+    global SKIP_ENV
     ap = argparse.ArgumentParser(description="TOSEM manuscript checks")
     ap.add_argument("--tex", default="tosem_main_r1.tex")
     ap.add_argument("--bib", default=None, help="default: the file named by \\bibliography{} in the .tex, else main.bib")
     ap.add_argument("--metrics-only", action="store_true", help="print writing metrics only (for a baseline)")
     ap.add_argument("--only", default=None, help="comma-separated rule names to run without the build checks "
                     "(for example pvalue-decision for the response letter)")
+    ap.add_argument("--letter", action="store_true", help="a response or cover letter: prose rules only, "
+                    "referee quotes and centered blocks skipped, list items checked")
     a = ap.parse_args()
+    if a.letter:
+        SKIP_ENV = tuple(e for e in SKIP_ENV if e != "enumerate") + ("quote", "center")
+        path = os.path.join(ROOT, a.tex); rel = a.tex; rep, metrics = Report(), {}
+        check_sentences(rep, path, rel, metrics); check_dash(rep, path, rel); check_semicolon(rep, path, rel)
+        check_abbreviation(rep, path, rel); check_duplicates(rep, path, rel); check_pvalue_decision(rep, path, rel)
+        check_inline_lists(rep, path, rel); check_pvalue_density(rep, path, rel)
+        rows = sorted(set(rep.rows), key=lambda r: ({"E": 0, "W": 1, "X": 2}[r[0]], r[1], r[2]))
+        for lv, ck, loc, msg in rows: print("%s  %-14s  %s  %s" % (lv, ck, loc, msg))
+        print("sentences %d | mean words %.1f | over 40 words %d | longest %d" % (
+            metrics.get("sentences", 0), metrics.get("mean_words", 0), metrics.get("over_40", 0), metrics.get("longest", 0)))
+        n_e = sum(1 for r in rows if r[0] == "E")
+        print("LETTER %s: %s" % (rel, "OK" if n_e == 0 else "FAIL (E %d)" % n_e))
+        return 1 if n_e else 0
     if a.only:
         path = os.path.join(ROOT, a.tex); rep = Report(); rules = set(a.only.split(","))
         table = {"pvalue-decision": check_pvalue_decision, "table-group": check_tables, "table-shade": check_tables,
