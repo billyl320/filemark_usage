@@ -2332,3 +2332,28 @@
  claude-sonnet T4-T6           1.3   -41.8   -40.4         0.60
  claude-sonnet T4-T6           1.5   -39.3   -37.5         0.63
 
+### [B47] Minimum detectable effect of output tokens (main experiment, 36 tasks) on the log scale and as a percent increase and a percent decrease (the MDE is symmetric on the log scale), with the observed typical-task log change and its ratio to the MDE
+# source: results/power/r1_lenient_power.csv; results/token_estimands/main.csv
+             model  mde_log mde_up_pct mde_down_pct typ_log_change typ_pct
+       claude-opus 0.138120       14.8         12.9     -0.1587900   -14.7
+     claude-sonnet 0.333850       39.6         28.4     -0.7024600   -50.5
+        gemma3:27b 0.042133        4.3          4.1     -0.0041177    -0.4
+        gemma4:26b 0.112710       11.9         10.7     -0.1062600   -10.1
+   llama3.1:latest 0.251060       28.5         22.2     -0.0805680    -7.7
+ qwen2.5-coder:14b 0.139260       14.9         13.0     -0.0828010    -7.9
+   qwen3-coder:30b 0.257720       29.4         22.7     -0.1827500   -16.7
+ ratio_to_mde
+     1.149700
+     2.104100
+     0.097732
+     0.942770
+     0.320910
+     0.594580
+     0.709090
+
+### [B48] The t-quantile constants of the MDE formula (alpha 0.05 two-sided, power 0.80) and the two-sided p at which an estimate equals its MDE: with the observed standard deviation, the comparison of a tested effect with its MDE restates its p-value
+# source: qt and pt (base R)
+ n_tasks  t_975    t_80  t_sum p_two_sided
+      36 2.0301 0.85201 2.8821   0.0067074
+      18 2.1098 0.86328 2.9731   0.0085299
+

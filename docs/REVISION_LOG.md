@@ -741,3 +741,20 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   response and cover letters, referee quotes skipped) and no longer counts list boundaries as words
   (paper mean 20.2 words per sentence; the submitted baseline stays at 25.1).
 - Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.
+
+## 2026-11-10: author's review of the letters, round 2; the power analysis characterized (no new results)
+
+- `R/paper_numbers_r1.R`: ledger blocks B47 (the output-token MDE per model on the log scale and as a
+  percent increase and decrease, with the observed typical-task log change and its ratio to the MDE) and
+  B48 (the t-quantile constants of the MDE formula and the two-sided p at which an estimate equals its
+  MDE); `results/paper_numbers_r1.txt` regenerated (49 blocks, the earlier blocks unchanged).
+- `tosem_main_r1.tex`: the a priori power calculation described as what it was (pairs sized under
+  independence, the 36 tasks its input and never sized), the planned power declared inapplicable to the
+  task-level tests, and the minimum detectable effects characterized as a sensitivity analysis from the
+  observed standard deviation that restates the p-value of a tested effect; design effects 2.4 to 12.4
+  (not 2 to 10.3); Section 2.1.8's replication and prespecification components corrected; Table 20's
+  caption names the scoring. 47 pages, 44 without the bibliography; ledger 843 of 843.
+- `paper/main.tex` and `paper/main.pdf` (arXiv v2, 31 pages) and the `paper/tosem/revision_r1/` copies
+  (source, PDF, marked-up diff, checker) regenerated.
+- Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.
+
