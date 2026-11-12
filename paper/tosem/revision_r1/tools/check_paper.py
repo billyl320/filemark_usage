@@ -41,7 +41,9 @@ Author's rules (FileMark rounds 1 and 2, 2026-10-22 and 2026-10-23), all E:
                    without "evidence to" is an error (the author's wording rule)
   hypothesis-setup every (sub)subsection or appendix section that reports a p-value shows,
                    before it, a display with H_0 and H_1 on separate lines, followed by "where"
-                   defining the parameters
+                   defining the parameters, or (round 7, 2026-11-12) a prose line that refers to a
+                   labelled hypothesis display (\\eqref{eq:...} or (\\ref{eq:...}), the label set inside
+                   the display) and defines its parameters with "where" on that line or the next
   pvalue-density   (round 4) results stay high level: a main-text paragraph reports at most
                    three p-values (E); an appendix paragraph more than four is a W
   page-budget      (round 4, W) pages without the bibliography above 45, the cap of the
@@ -688,7 +690,7 @@ def units(lines):
 def check_hypothesis_setup(rep, path, rel):
     lines = read(path).split("\n"); starts = units(lines)
     unit_of = lambda n: max([u for u in starts if u <= n], default=0)
-    displays = []
+    displays, labels = [], set()
     k = 0
     while k < len(lines):
         if re.match(r"\s*\\begin\{(align\*?|gather\*?|equation\*?)\}", lines[k]):
@@ -704,8 +706,17 @@ def check_hypothesis_setup(rep, path, rel):
                 if not nxt.lstrip().startswith("where"):
                     rep.add("E", "hypothesis-setup", "%s:%d" % (rel, j + 1), "a hypothesis display must be followed by \"where\" defining its parameters")
                 displays.append((k + 1, unit_of(k + 1)))
+                labels.update(re.findall(r"\\label\{([^}]+)\}", body))
             k = j
         k += 1
+    # round 7: a prose reference to a labelled display counts as the section's setup when it defines its parameters
+    for i, l in enumerate(lines):
+        c = code(l)
+        refs = [m for m in re.finditer(r"\\(?:eqref|ref)\{([^}]+)\}", c) if m.group(1) in labels]
+        if not refs: continue
+        nxt = next((x for x in lines[i + 1:] if x.strip()), "")
+        if re.search(r"\bwhere\b", c) or nxt.lstrip().startswith("where"):
+            displays.append((i + 1, unit_of(i + 1)))
     for start, s in raw_sentences(path):
         if not p_sides(s): continue
         u = unit_of(start)

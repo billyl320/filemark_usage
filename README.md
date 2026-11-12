@@ -16,7 +16,7 @@ order. A parity assertion at generation time and an audit of every stored prompt
 every control and treatment pair.
 
 The paper, *Code-Anchored Review Feedback Improves Correctness and Lowers Hosted Editing Cost on
-Large Files*, is under review at ACM Transactions on Software Engineering and Methodology
+Large R Files*, is under review at ACM Transactions on Software Engineering and Methodology
 (TOSEM-2026-0909, special section on Human-AI Collaboration in Software Engineering). Its revision
 (R1, November 2026) corrected two flaws of the original study, moved the analysis to the task level,
 and added three experiments. The numbers below come from the revision. The original study
@@ -212,7 +212,7 @@ exports round by round, for the original paper, the manuscript submitted to TOSE
 ## Citation
 
 Paper: *Code-Anchored Review Feedback Improves Correctness and Lowers Hosted Editing Cost on Large
-Files*, William Franz Lamberti, 2026 (under review at ACM TOSEM). Preprint: arXiv:2607.12713 [cs.SE],
+R Files*, William Franz Lamberti, 2026 (under review at ACM TOSEM). Preprint: arXiv:2607.12713 [cs.SE],
 https://doi.org/10.48550/arXiv.2607.12713 (version 1 carries the earlier title; `paper/main.pdf` is
 the revised text in the same format).
 
@@ -220,7 +220,7 @@ the revised text in the same format).
 @misc{lamberti_codeanchored_2026,
   author        = {Lamberti, William Franz},
   title         = {Code-Anchored Review Feedback Improves Correctness and Lowers
-                   Hosted Editing Cost on Large Files},
+                   Hosted Editing Cost on Large R Files},
   year          = {2026},
   eprint        = {2607.12713},
   archivePrefix = {arXiv},

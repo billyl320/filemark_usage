@@ -758,3 +758,17 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   (source, PDF, marked-up diff, checker) regenerated.
 - Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.
 
+## 2026-11-12: author's review round 7 (manuscript, 9 comments) and letters round 3 (3 comments); no new results
+
+- Title (author's hand edit): "Code-Anchored Review Feedback Improves Correctness and Lowers Hosted
+  Editing Cost on Large R Files"; the README's title and citation block follow; arXiv v2 regenerated
+  (31 pages).
+- `tosem_main_r1.tex`: the three hypothesis families (arm contrast, aggregate change, tier effect) are
+  stated once in Section 2.1.7 as numbered displays with interpretations and referred to by number from
+  every Results subsection and from Appendices A.2, A.4, B, E, and F (nine local displays removed); the
+  June power calculation is named (`power.t.test`, `power.prop.test`) and set aside in 2.1.7, 2.1.8, and
+  Appendix I; the Discussion's token range ("12% to 21%") is removed so that the Discussion restates no
+  result number. 47 pages, 44 without the bibliography; ledger 843 of 843.
+- `paper/tosem/revision_r1/` copies (source, PDF, marked-up diff) and `tools/check_paper.py`
+  (hypothesis-setup accepts references to labelled displays) refreshed; manifest passes.
+
