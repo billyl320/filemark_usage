@@ -772,3 +772,19 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
 - `paper/tosem/revision_r1/` copies (source, PDF, marked-up diff) and `tools/check_paper.py`
   (hypothesis-setup accepts references to labelled displays) refreshed; manifest passes.
 
+
+## 2026-11-13: author's review round 8 (manuscript, 3 comments); no new results
+
+- `tosem_main_r1.tex`: Section 2.1.7 (now "Design and Analysis") opens with the design and the run
+  timeline; the June sizing calculation is summarized in one sentence after the independence argument and
+  described in full in Appendix I (the pilot's composition, the targets, the two formulas, the
+  two-replicate recommendation, the 13 replicates as a choice above it); the ratio of the arms' totals in
+  the aggregate-change hypotheses is written $\gamma$ (a Greek letter not used elsewhere in the paper);
+  the aggregate change is defined once, in its hypothesis item, the two-estimate paragraph follows the
+  families it compares, and the tier-test paragraph no longer restates the tier hypothesis; every
+  reference to a hypothesis display reads "Hypotheses (n)"; the abstract's conclusion says "on large R
+  files" like the title; the acknowledgments name the funding department. 47 pages, 44 without the
+  bibliography; ledger 843 of 843.
+- `paper/main.tex` and `paper/main.pdf` (arXiv v2, 31 pages) and the `paper/tosem/revision_r1/` copies
+  (source, PDF, marked-up diff) regenerated.
+- Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.
