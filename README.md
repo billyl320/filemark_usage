@@ -16,10 +16,8 @@ order. A parity assertion at generation time and an audit of every stored prompt
 every control and treatment pair.
 
 The paper, *Code-Anchored Review Feedback Improves Correctness and Lowers Hosted Editing Cost on
-Large R Files*, is under review at ACM Transactions on Software Engineering and Methodology
-(TOSEM-2026-0909, special section on Human-AI Collaboration in Software Engineering). Its revision
-(R1, November 2026) corrected two flaws of the original study, moved the analysis to the task level,
-and added three experiments. The numbers below come from the revision. The original study
+Large R Files*, was revised in November 2026 (revision R1). The revision corrected two flaws of the
+original study, moved the analysis to the task level, and added three experiments. The numbers below come from the revision. The original study
 (July 2026, arXiv v1, under the title *Line-Anchored Feedback Cuts Token Costs and Improves
 Correctness in AI Code Editing*) is kept in full: its data, its analysis, and its manuscript.
 
@@ -94,8 +92,8 @@ docs/         EDITBLOCK_VALIDATION.md (edit-block grammar, applier semantics, re
               runs); REVISION_LOG.md (append-only log of every revision step, with checksums)
 logs/         live harness stdout for every batch (timestamps, rate-limit stops, resumes)
 paper/        main.tex: the revised paper in the IEEE format of the arXiv preprint, generated from the
-              TOSEM source by paper/tosem/revision_r1/tools/make_arxiv.py; arxiv_v1/: the July paper;
-              tosem/: the manuscript as submitted to TOSEM and as revised; citation_audit.md
+              manuscript source by paper/tosem/revision_r1/tools/make_arxiv.py; arxiv_v1/: the July paper;
+              tosem/: the manuscript in ACM format, the July 2026 version and the revision; citation_audit.md
 old_feedback/ FileMark .feedback.md review exports of every round in which the author reviewed a
               draft of the paper, with README.md as the index: the manuscript was edited with the
               tool under study
@@ -196,7 +194,7 @@ re-run recipe.
 Every draft of the paper was reviewed by the author in FileMark: comments anchored to lines of the
 LaTeX source, exported as `.feedback.md`, and handed to an AI assistant (Claude, through Claude
 Code) that applied them and recorded how each was resolved. `old_feedback/README.md` indexes the
-exports round by round, for the original paper, the manuscript submitted to TOSEM, and its revision.
+exports round by round, for the original paper, the July 2026 manuscript, and its revision.
 
 ## Provenance notes
 
@@ -212,7 +210,7 @@ exports round by round, for the original paper, the manuscript submitted to TOSE
 ## Citation
 
 Paper: *Code-Anchored Review Feedback Improves Correctness and Lowers Hosted Editing Cost on Large
-R Files*, William Franz Lamberti, 2026 (under review at ACM TOSEM). Preprint: arXiv:2607.12713 [cs.SE],
+R Files*, William Franz Lamberti, 2026. Preprint: arXiv:2607.12713 [cs.SE],
 https://doi.org/10.48550/arXiv.2607.12713 (version 1 carries the earlier title; `paper/main.pdf` is
 the revised text in the same format).
 

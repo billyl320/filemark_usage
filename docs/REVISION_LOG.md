@@ -1,4 +1,4 @@
-# Revision log: TOSEM-2026-0909 major revision (R1)
+# Revision log: the manuscript's major revision (R1, 2026)
 
 Append-only. One entry per step: date, what was done, exact commands, counts,
 checksums, and outcome, including failed or abandoned steps. Entries are never edited
@@ -12,8 +12,8 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
 
 ## 2026-10-09: freeze the pre-revision record
 
-- Repository state referenced by the TOSEM-2026-0909 submission: commit `43a08c58`
-  (2026-07-15), tagged `tosem-0909-submitted` (annotated, local; not yet pushed).
+- Repository state when the original paper was finalized: commit `43a08c58`
+  (2026-07-15), tagged locally (annotated; not pushed).
   The paper repository is tagged the same way at `296d1b7`.
 - Manifest: `results/MANIFEST_pre_r1.sha256`, SHA-256 of every file under `results/`,
   `tasks/`, and `logs/` (40,837 files; no AppleDouble or `.DS_Store` files present),
@@ -703,13 +703,13 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
 ## 2026-11-07: author's review round 6; public repository prepared for the push (no new results)
 
 - `paper/`: the arXiv v1 files moved to `paper/arxiv_v1/` (tex, bib, pdf, TikZ, plots); `paper/main.tex`
-  regenerated from the TOSEM revision source in the IEEE format of the preprint by
+  regenerated from the manuscript source in the IEEE format of the preprint by
   `filemark_tosem/tools/make_arxiv.py` (kept in `paper/tosem/revision_r1/tools/`), built to 31 pages
   with 0 errors and 0 undefined references; `paper/tosem/submitted/` and `paper/tosem/revision_r1/`
-  hold the manuscript as submitted to TOSEM and as revised, with PDFs, the marked-up diff, and the
+  hold the manuscript's July 2026 version and its revision, with PDFs, the marked-up diff, and the
   manuscript checkers. The letters, the decision records, and the author's comments on the decision
   letter are not in this repository.
-- `old_feedback/`: the seven FileMark exports of the author's review rounds on the TOSEM manuscript
+- `old_feedback/`: the seven FileMark exports of the author's review rounds on the manuscript
   (July 2026 and rounds 1 to 6 of the revision) added, with `old_feedback/README.md` as the index of
   every export in the folder.
 - `README.md` rewritten for the revision (title, headline results, design, layout, key files,

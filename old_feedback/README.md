@@ -2,9 +2,9 @@
 
 Every draft of the paper was reviewed by the author in [FileMark](https://marketplace.visualstudio.com/items?itemName=billyl320.filemark), the tool under study. The author reads the draft, records comments anchored to lines of the LaTeX source (sometimes with a quoted span), and exports them as a `.feedback.md` file. That export is handed to an AI assistant (Claude, through Claude Code) with the request to apply the comments; the assistant applies each one, runs the manuscript checkers, and records how every comment was resolved. The author's own hand edits to the source precede each round and are committed separately, before the round is applied. The exports are kept here unchanged, so the process can be followed round by round. Line numbers inside an export refer to the source file at the time of export, which the file's header names. Two files carry no round number, `main.feedback.md` and `REVISION_EXPERIMENTS.feedback.md`: each is a later export of comments already archived under a numbered name, identical to it apart from the export time, and is kept so that every export the author made is here.
 
-## TOSEM revision R1 (`tosem_main_r1.tex`, October to November 2026)
+## Revision R1 of the manuscript (`tosem_main_r1.tex`, October to November 2026)
 
-The manuscript revised for ACM TOSEM (TOSEM-2026-0909) after the referees' reports. `paper/tosem/revision_r1/` holds the source and the PDF.
+The manuscript as revised after the reviewers' reports. `paper/tosem/revision_r1/` holds the source and the PDF.
 
 | Export | Date | Reviewed file | Comments | What the round changed |
 |---|---|---|---|---|
@@ -18,9 +18,9 @@ The manuscript revised for ACM TOSEM (TOSEM-2026-0909) after the referees' repor
 | `tosem_main_r1.feedback_8.md` | 2026-11-13 | `tosem_main_r1.tex` | 3 | the sizing calculation's component moved to the power appendix with the design section reworked, gamma for the ratio of the arms' totals, the aggregate change defined once |
 | `tosem_main_r1.feedback_9.md` | 2026-11-14 | `tosem_main_r1.tex` | 1 | the Aider aside removed from the output-contract section, the format's citation kept |
 
-## Manuscript submitted to TOSEM (`tosem_main_hai.tex`, July 2026)
+## The July 2026 manuscript (`tosem_main_hai.tex`)
 
-The version the referees read. `paper/tosem/submitted/` holds the source and the PDF.
+The version the reviewers read. `paper/tosem/submitted/` holds the source and the PDF.
 
 | Export | Date | Reviewed file | Comments | What the round changed |
 |---|---|---|---|---|

@@ -1,4 +1,4 @@
-# Revision R1 new experiments (TOSEM-2026-0909): design document
+# Revision R1 new experiments: design document
 
 Status: APPROVED by the author on 2026-10-09 (this commit is the final form; the
 only change still allowed is the pre-specified local sensitivity addendum in

@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# paper_numbers_r1.R: the claim ledger for revision R1 of the TOSEM paper. Every number
+# paper_numbers_r1.R: the claim ledger for revision R1 of the paper. Every number
 # the revised manuscript cites comes from a labelled block of results/paper_numbers_r1.txt,
 # generated here from committed outputs only (no model calls, no new analysis). A
 # quantitative sentence in tosem_main_r1.tex carries "% block Bn" naming its block.

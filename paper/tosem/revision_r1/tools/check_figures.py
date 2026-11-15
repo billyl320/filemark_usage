@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_figures.py: Cleveland's graph-construction rules for the TOSEM revision's data
+"""check_figures.py: Cleveland's graph-construction rules for the manuscript revision's data
 figures, adapted from orchestration/paper/tools/check_figures.py. The FileMark figures
 are all drawn by one script (filemark_usage/R/figures.R), so it is split into device
 segments (a png( or open_png( call through its dev.off()), and each segment is checked

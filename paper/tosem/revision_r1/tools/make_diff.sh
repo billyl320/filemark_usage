@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# make_diff.sh: marked-up changes PDF for the TOSEM revision (submitted
+# make_diff.sh: marked-up changes PDF for the manuscript revision (the July 2026
 # tosem_main_hai.tex against tosem_main_r1.tex), for upload with the revision.
 # Tables and TikZ pictures are compared as whole units (marking inside them breaks
 # \cmidrule and loops pdflatex; the acks environment too, since the comment package needs its

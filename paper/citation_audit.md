@@ -60,7 +60,7 @@ with the paper's causal-inference framing (no longer cited). New entry `montgome
 VERIFIED against the Wiley product page (9781119492443) and VitalSource (copyright 2020).
 Cited as the experimental-design framing of the renamed Design Safeguards subsection.
 
-**Addendum 2026-10-09 (revision R1 of TOSEM-2026-0909, metadata only):** the revision cites
+**Addendum 2026-10-09 (revision R1, metadata only):** the revision cites
 `filemark_tosem/main_r1.bib`, a copy of `main.bib` (which stays as cited by the submitted
 manuscript). Thirteen BibTeX metadata warnings were resolved by adding fields taken from
 authoritative records, fetched on this date; no author, title, or year changed.

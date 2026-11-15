@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""check_paper.py: build and writing checks for the TOSEM manuscript, one line per problem.
+"""check_paper.py: build and writing checks for the manuscript, one line per problem.
 
-Adapted for revision R1 of TOSEM-2026-0909 from orchestration/paper/tools/check_paper.py
+Adapted for revision R1 of the manuscript from orchestration/paper/tools/check_paper.py
 (writing rules from Lindsay, Scientific Writing = Thinking in Words). Python 3.8+ stdlib
 only; the PDF checks call pdfinfo and pdftotext (poppler-utils). Run with uv-managed
 Python:
@@ -47,7 +47,7 @@ Author's rules (FileMark rounds 1 and 2, 2026-10-22 and 2026-10-23), all E:
   pvalue-density   (round 4) results stay high level: a main-text paragraph reports at most
                    three p-values (E); an appendix paragraph more than four is a W
   page-budget      (round 4, W) pages without the bibliography above 45, the cap of the
-                   Human-AI Collaboration special section (total pages minus the span from
+                   venue's page cap (total pages minus the span from
                    the REFERENCES page to the first appendix page)
   inline-list      a prose paragraph with three or more run-in labels (\\emph{..}: ,
                    \\textbf{..}: , (1), (i)) must be an itemize or enumerate
@@ -83,7 +83,7 @@ metrics and long-sentence, dash, semicolon, abbreviation, duplicate, inline-list
 pvalue-decision) on the response and cover letters, with the referees' quoted text (quote) and
 centered blocks (center) skipped and list items (enumerate) checked; the table, caption,
 hypothesis-setup, and build rules do not apply to a letter.
-Not used for TOSEM (see REVISION_PLAN.md): fixed section order, Which/What/How
+Not used for this manuscript (see REVISION_PLAN.md): fixed section order, Which/What/How
 Discussion headings, section word budgets other than the abstract, page limit,
 plain-space units, the orchestration figure manifest and Experiment 1/2 captions.
 The claim ledger and the Cleveland figure rules are added when paper_numbers.txt and
@@ -881,7 +881,7 @@ def check_pdf(rep, pdf, rel_pdf, metrics):
 
 def main():
     global SKIP_ENV
-    ap = argparse.ArgumentParser(description="TOSEM manuscript checks")
+    ap = argparse.ArgumentParser(description="manuscript checks")
     ap.add_argument("--tex", default="tosem_main_r1.tex")
     ap.add_argument("--bib", default=None, help="default: the file named by \\bibliography{} in the .tex, else main.bib")
     ap.add_argument("--metrics-only", action="store_true", help="print writing metrics only (for a baseline)")

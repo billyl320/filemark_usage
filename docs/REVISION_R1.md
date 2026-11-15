@@ -1,4 +1,4 @@
-# Revision R1 pre-registration (TOSEM-2026-0909)
+# Revision R1 pre-registration
 
 Addendum to the original design, committed before any revision model run or
 re-score. Nothing in the original design documents is edited. Plan:
@@ -8,7 +8,7 @@ specified separately in `docs/REVISION_EXPERIMENTS.md`, committed before those r
 
 Data retention rule (author, 2026-10-09): nothing from the original study is deleted,
 moved, or overwritten. The pre-revision state is fingerprinted in
-`results/MANIFEST_pre_r1.sha256` (40,837 files) and tagged `tosem-0909-submitted`.
+`results/MANIFEST_pre_r1.sha256` (40,837 files) and tagged locally.
 
 ## 1. Why this addendum
 
