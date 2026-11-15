@@ -46,8 +46,8 @@ Author's rules (FileMark rounds 1 and 2, 2026-10-22 and 2026-10-23), all E:
                    the display) and defines its parameters with "where" on that line or the next
   pvalue-density   (round 4) results stay high level: a main-text paragraph reports at most
                    three p-values (E); an appendix paragraph more than four is a W
-  page-budget      (round 4, W) pages without the bibliography above 45, the cap of the
-                   venue's page cap (total pages minus the span from
+  page-budget      (round 4, W) pages without the bibliography above 45, the venue's
+                   cap (total pages minus the span from
                    the REFERENCES page to the first appendix page)
   inline-list      a prose paragraph with three or more run-in labels (\\emph{..}: ,
                    \\textbf{..}: , (1), (i)) must be an itemize or enumerate
