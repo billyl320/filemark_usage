@@ -127,21 +127,87 @@ The design is \textbf{paired}: every task instance runs under both arms for ever
   \centering
   \begin{minipage}[t]{0.45\linewidth}
     \footnotesize\textbf{(a) Original code:} the four flawed lines of \texttt{seed.R} (seed line numbers)
-    \VerbatimInput[fontsize=\scriptsize, frame=single, breaklines]{examples/t4_lib_01_flawed_lines.txt}
+    \begin{Verbatim}[fontsize=\scriptsize, frame=single, breaklines]
+  36    gm <- tapply(d$y, d$g, median)       # [block 3]
+  68    mu <- mean(d$x3)                     # [block 7]
+ 131    cnt <- sum(d$x1 > 0)                 # [block 15]
+ 138    m <- lm(y ~ x1, data = d)            # [block 16]
+    \end{Verbatim}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.53\linewidth}
     \footnotesize\textbf{(b) Control, prompt lines 201--207}
-    \VerbatimInput[fontsize=\scriptsize, frame=single, breaklines]{examples/t4_lib_01_control_tail.txt}
+    \begin{Verbatim}[fontsize=\scriptsize, frame=single, breaklines]
+Please make the following changes to the script:
+
+1. Compute group means of y by g (mean, not median).
+2. Compute the mean of x3 with na.rm = TRUE so it is not NA.
+3. Count observations with x1 > 1 (not > 0).
+4. Include x2 in the linear model (y ~ x1 + x2) for this block.
+
+    \end{Verbatim}
   \end{minipage}
 
   \medskip
   \begin{minipage}[t]{0.49\linewidth}
     \footnotesize\textbf{(c) Treatment, prompt lines 201--228}
-    \VerbatimInput[fontsize=\scriptsize, frame=single, breaklines, breakafter=/, breakaftersymbolpre={}, firstline=1, lastline=28]{examples/t4_lib_01_treatment_tail.txt}
+    \begin{Verbatim}[fontsize=\scriptsize, frame=single, breaklines, breakafter=/, breakaftersymbolpre={}]
+# Feedback: seed.R
+File: `/home/billy/Documents/Projects/research/filemark_usage/tasks/t4_lib_01/seed.R`
+Exported: deterministic (generated)
+
+---
+
+## Comment 1 (line 36)
+
+**Selected text:**
+```
+gm <- tapply(d$y, d$g, median)       # [block 3]
+```
+
+**Feedback:** This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).
+
+---
+
+## Comment 2 (line 68)
+
+**Selected text:**
+```
+mu <- mean(d$x3)                     # [block 7]
+```
+
+**Feedback:** x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+
+---
+
+    \end{Verbatim}
   \end{minipage}\hfill
   \begin{minipage}[t]{0.49\linewidth}
     \footnotesize\textbf{(c, continued) lines 229--251}
-    \VerbatimInput[fontsize=\scriptsize, frame=single, breaklines, breakafter=/, breakaftersymbolpre={}, firstline=29, lastline=51]{examples/t4_lib_01_treatment_tail.txt}
+    \begin{Verbatim}[fontsize=\scriptsize, frame=single, breaklines, breakafter=/, breakaftersymbolpre={}]
+## Comment 3 (line 131)
+
+**Selected text:**
+```
+cnt <- sum(d$x1 > 0)                 # [block 15]
+```
+
+**Feedback:** The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).
+
+---
+
+## Comment 4 (line 138)
+
+**Selected text:**
+```
+m <- lm(y ~ x1, data = d)            # [block 16]
+```
+
+**Feedback:** This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.
+
+---
+
+
+    \end{Verbatim}
   \end{minipage}
   \caption{Both prompts for task \texttt{t4\_lib\_01} (edit-block contract), exactly as sent, with long lines wrapped for printing at a hooked arrow ($\hookrightarrow$) that is not part of the prompt. Prompt lines 1--200 (instructions, answer format, and the full 179-line script) are byte-identical in both arms and for every model, so panels (b) and (c) are the whole difference.}
   \label{fig:prompts}
@@ -1152,21 +1218,150 @@ T3 & 6/6 & 6/6 & 6/6 & 5/6 & 0.80 & 0.89 \\
 The original study sent 108 distinct prompts, 72 of them in the main experiment, and the revision experiments added 174, for 282 in all. A prompt depends only on the task, the arm, and the output contract, never on the model or the replicate, and all of them are in the repository (\texttt{tasks/} and each run's \texttt{prompt.txt}). This appendix prints one pair in full: task \texttt{t2\_lib\_01} under the full-rewrite contract. Prompt lines 1--51 are identical in both arms. The two prompts differ only from line 52 on. As in Fig.~\ref{fig:prompts}, a hooked arrow ($\hookrightarrow$) at the start of a printed line marks a long line wrapped to fit the page. The arrow is a typesetting aid, not a character of the prompt.
 
 \medskip\noindent\textbf{Shared prompt lines 1--51 (both arms).}
-\VerbatimInput[fontsize=\scriptsize, frame=single, breaklines]{examples/t2_lib_01_shared_prefix.txt}
+\begin{Verbatim}[fontsize=\scriptsize, frame=single, breaklines]
+You are an expert R programmer. You are given an R script that is flawed or incomplete, followed by requested changes.
+
+Requirements:
+- use base R only: no library() or require() calls, and no external packages (no ggplot2, dplyr, tidyverse, data.table, caret, etc.)
+- preserve the variable and function names referenced in the requests
+- Return the COMPLETE corrected script (every line), ready to run with Rscript.
+
+Respond with ONLY the R code in a single ```r code block, and nothing else.
+
+--- Current script (seed.R) ---
+# Analysis library: sensor calibration
+# Base R only. make_data() builds the dataset; analyze_block_* compute results;
+# the driver at the bottom runs every block and stores its result in res_<i>.
+
+make_data <- function(n = 150) {
+  x1 <- rnorm(n)
+  x2 <- runif(n, -1, 1)
+  x3 <- rnorm(n, 5, 2)
+  x3[seq(1, n, by = 10)] <- NA            # inject missingness
+  x4 <- as.numeric(rpois(n, 3))
+  g  <- factor(sample(c('a','b','c'), n, replace = TRUE))
+  y  <- 1.5 * x1 - 0.8 * x2 + 0.3 * x4 + rnorm(n)
+  data.frame(y, x1, x2, x3, x4, g)
+}
+
+analyze_block_1 <- function(d) {
+  # two-predictor linear model and its in-sample RMSE
+  m <- lm(y ~ x1, data = d)            # [block 1]
+  preds <- predict(m)
+  resid <- d$y - preds
+  rmse  <- sqrt(mean(resid^2))
+  r2    <- summary(m)$r.squared
+  list(rmse = rmse, r2 = r2, n = nrow(d))
+}
+
+analyze_block_2 <- function(d) {
+  # average of x3, which contains missing values
+  mu <- mean(d$x3)                     # [block 2]
+  sdv <- sd(d$x3, na.rm = TRUE)
+  rng <- range(d$x3, na.rm = TRUE)
+  list(mu = mu, sdv = sdv, rng = rng)
+}
+
+
+# ---- driver ----
+set.seed(42)
+d <- make_data()
+res_1 <- analyze_block_1(d)
+res_2 <- analyze_block_2(d)
+
+--- Requested changes ---
+\end{Verbatim}
 
 \noindent\begin{minipage}[t]{0.40\linewidth}
   \footnotesize\textbf{Control, lines 52--56}
-  \VerbatimInput[fontsize=\scriptsize, frame=single, breaklines]{examples/t2_lib_01_control_tail.txt}
+  \begin{Verbatim}[fontsize=\scriptsize, frame=single, breaklines]
+Please make the following changes to the script:
+
+1. Include x2 in the linear model (y ~ x1 + x2) for this block.
+2. Compute the mean of x3 with na.rm = TRUE so it is not NA.
+
+  \end{Verbatim}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.58\linewidth}
   \footnotesize\textbf{Treatment, lines 52--80}
-  \VerbatimInput[fontsize=\scriptsize, frame=single, breaklines, breakafter=/, breakaftersymbolpre={}]{examples/t2_lib_01_treatment_tail.txt}
+  \begin{Verbatim}[fontsize=\scriptsize, frame=single, breaklines, breakafter=/, breakaftersymbolpre={}]
+# Feedback: seed.R
+File: `/home/billy/Documents/Projects/research/filemark_usage/tasks/t2_lib_01/seed.R`
+Exported: deterministic (generated)
+
+---
+
+## Comment 1 (line 18)
+
+**Selected text:**
+```
+m <- lm(y ~ x1, data = d)            # [block 1]
+```
+
+**Feedback:** This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.
+
+---
+
+## Comment 2 (line 28)
+
+**Selected text:**
+```
+mu <- mean(d$x3)                     # [block 2]
+```
+
+**Feedback:** x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.
+
+---
+
+
+  \end{Verbatim}
 \end{minipage}
 
 \medskip
 For the task of Fig.~\ref{fig:prompts}, \texttt{t4\_lib\_01}, the change list both arms are rendered from is reproduced below. Its 200 shared prompt lines are in the repository (\url{results/runs/claude_sonnet__t4_lib_01__rep01__control__editblock/prompt.txt}).
 
-\VerbatimInput[fontsize=\scriptsize, frame=single, breaklines]{examples/t4_lib_01_changes.json.txt}
+\begin{Verbatim}[fontsize=\scriptsize, frame=single, breaklines]
+{
+  "task_id": "t4_lib_01",
+  "template_id": "t4_lib",
+  "tier": "T4",
+  "task_type": "library",
+  "plotting": false,
+  "output_mode": "patch",
+  "n_seed_lines": 182,
+  "task_instruction": "",
+  "changes": [
+    {
+      "start_line": 36,
+      "end_line": 36,
+      "feedback": "This should report group MEANS, not medians. Use tapply(d$y, d$g, mean).",
+      "control_item": "Compute group means of y by g (mean, not median).",
+      "selected_text": "gm <- tapply(d$y, d$g, median)       # [block 3]"
+    },
+    {
+      "start_line": 68,
+      "end_line": 68,
+      "feedback": "x3 contains NA, so mean(d$x3) is NA. Use mean(d$x3, na.rm = TRUE) so mu is finite.",
+      "control_item": "Compute the mean of x3 with na.rm = TRUE so it is not NA.",
+      "selected_text": "mu <- mean(d$x3)                     # [block 7]"
+    },
+    {
+      "start_line": 131,
+      "end_line": 131,
+      "feedback": "The threshold is wrong: count x1 > 1 (not x1 > 0). Use sum(d$x1 > 1).",
+      "control_item": "Count observations with x1 > 1 (not > 0).",
+      "selected_text": "cnt <- sum(d$x1 > 0)                 # [block 15]"
+    },
+    {
+      "start_line": 138,
+      "end_line": 138,
+      "feedback": "This model omits predictor x2. Change it to lm(y ~ x1 + x2, data = d) so the fit uses both predictors.",
+      "control_item": "Include x2 in the linear model (y ~ x1 + x2) for this block.",
+      "selected_text": "m <- lm(y ~ x1, data = d)            # [block 16]"
+    }
+  ]
+}
+\end{Verbatim}
 
 Table~\ref{tab:cues} counts, over all 129 change items, the cues each arm's text carries. The counts come from regular expressions over the texts in \texttt{changes.json}, with the matched evidence saved per item (\texttt{results/content\_audit\_items.csv}) and checked by hand. The ``as sent'' column adds what the FileMark comment carries around the treatment text: a line label, the quoted line, and, from T2 on, the \texttt{[block N]} tag inside that line. In 78 of the 110 single-line items the flawed line has look-alike lines in its script (same assigned name and called function, median four), which a search by content must tell apart.
 

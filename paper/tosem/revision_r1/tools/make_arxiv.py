@@ -13,7 +13,9 @@ What changes between the two formats (the text does not):
 - floats: every table becomes table* and every figure figure*, because every table is wider than an
   IEEE column (272 to 555 pt against 252 pt) and the data figures are drawn 5.4 in wide;
 - \\begin{acks} becomes an unnumbered section, \\appendix becomes \\appendices, the bibliography style
-  becomes IEEEtran, and \\nolinkurl becomes \\url so long paths break in the narrow column.
+  becomes IEEEtran, and \\nolinkurl becomes \\url so long paths break in the narrow column;
+- every \\VerbatimInput of a prompt example becomes a Verbatim environment holding the file's text, so the
+  arXiv source needs no separate .txt files (arXiv's processing left them out of the v2 build, 2026-11-15).
 
     python3 tools/make_arxiv.py            # writes the files
     python3 tools/make_arxiv.py --check    # parses and reports, writes nothing
@@ -94,6 +96,47 @@ def preamble_block(src):
     return "\n".join(out).rstrip() + "\n"
 
 
+def split_opts(opts):
+    """Split a fancyvrb option list on top-level commas."""
+    parts, depth, cur = [], 0, ""
+    for ch in opts:
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+        if ch == "," and depth == 0:
+            parts.append(cur.strip()); cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        parts.append(cur.strip())
+    return parts
+
+
+def inline_examples(body):
+    """Replace \\VerbatimInput[opts]{examples/NAME} with a Verbatim environment holding the file's lines
+    (sliced by firstline and lastline, which are then dropped from the options)."""
+    def repl(m):
+        indent, opts, name = m.group(1), m.group(2) or "", m.group(3)
+        lines = open(os.path.join(TOSEM, name), encoding="utf-8").read().split("\n")
+        if lines and lines[-1] == "":
+            lines.pop()
+        keep, first, last = [], 1, len(lines)
+        for opt in split_opts(opts):
+            key, _, val = opt.partition("=")
+            if key.strip() == "firstline":
+                first = int(val)
+            elif key.strip() == "lastline":
+                last = int(val)
+            else:
+                keep.append(opt)
+        lines = lines[first - 1:last]
+        assert lines and not any("\\end{Verbatim}" in l for l in lines), name
+        head = indent + "\\begin{Verbatim}" + ("[" + ", ".join(keep) + "]" if keep else "")
+        return head + "\n" + "\n".join(lines) + "\n" + indent + "\\end{Verbatim}"
+    return re.sub(r"^([ \t]*)\\VerbatimInput(?:\[([^\]]*)\])?\{(examples/[^}]+)\}[ \t]*$", repl, body, flags=re.M)
+
+
 def convert(src):
     body = src[src.index("\\begin{document}") + len("\\begin{document}"):src.index("\\end{document}")]
 
@@ -127,6 +170,7 @@ def convert(src):
     body = body.replace("\\end{table}", "\\end{table*}")
     body = body.replace("\\includegraphics[width=0.985\\linewidth]", "\\includegraphics[width=0.8\\textwidth]")
     body = body.replace("\\begin{adjustbox}{max width=\\linewidth}", "\\begin{adjustbox}{max width=\\textwidth}")
+    body = inline_examples(body)
 
     body = body.replace("\\begin{acks}\n", "\\section*{Acknowledgments}\n").replace("\\end{acks}\n", "")
     body = body.replace("\\bibliographystyle{ACM-Reference-Format}", "\\bibliographystyle{IEEEtran}")
@@ -160,7 +204,7 @@ def main():
     check = "--check" in sys.argv
     src = open(SRC, encoding="utf-8").read()
     out = convert(src)
-    for cmd in ("\\Description", "\\ccsdesc", "CCSXML", "\\begin{figure}", "\\begin{table}", "\\begin{acks}", "\\orcid", "\\affiliation"):
+    for cmd in ("\\Description", "\\ccsdesc", "CCSXML", "\\begin{figure}", "\\begin{table}", "\\begin{acks}", "\\orcid", "\\affiliation", "\\VerbatimInput"):
         assert cmd not in out, "leftover %s" % cmd
     n_fig = out.count("\\begin{figure*}"); n_tab = out.count("\\begin{table*}")
     print("converted: %d characters, %d figures, %d tables" % (len(out), n_fig, n_tab))

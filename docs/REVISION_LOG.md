@@ -802,3 +802,12 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   artifact that `.gitignore` keeps out of the tree; every file in it is tracked under `paper/`. `paper/main.tex`, `paper/main.pdf`, and the
   `paper/tosem/revision_r1/` copies regenerated.
 - Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.
+
+## 2026-11-14: arXiv v2 source made self-contained; no new results
+
+- arXiv's processing of the first v2 upload failed on every `\VerbatimInput` of a prompt example
+  (`FancyVerb Error`: the `examples/*.txt` files were absent from its build). `make_arxiv.py` now inlines
+  each example as a `Verbatim` environment, so `paper/main.tex` references no external text file. The
+  regenerated PDF's text is identical to the previous build (31 pages, 0 errors). The upload bundle is
+  rebuilt with 14 files (class, source, bibliography, five tikz inputs, six figures) and compiles from a
+  clean directory with pdflatex alone.
