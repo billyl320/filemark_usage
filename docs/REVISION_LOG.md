@@ -788,3 +788,17 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
 - `paper/main.tex` and `paper/main.pdf` (arXiv v2, 31 pages) and the `paper/tosem/revision_r1/` copies
   (source, PDF, marked-up diff) regenerated.
 - Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.
+
+## 2026-11-14: author's review round 9 (manuscript, 1 comment) and the submission package; no new results
+
+- `tosem_main_r1.tex`: Section 2.1.3 names the Aider coding assistant only as the source of the
+  SEARCH/REPLACE format; the two sentences describing the tool are removed. 47 pages, 44 without the
+  bibliography; ledger 843 of 843.
+- `old_feedback/`: the exports of rounds 7 to 9 (`tosem_main_r1.feedback_7.md` to `_9.md`) added with
+  their index rows, so the archive the paper's Data and Code Availability section describes is complete.
+- The arXiv v2 source bundle was built as `paper/filemark_arxiv_v2.tar.gz` (IEEEtran.cls, main.tex,
+  main.bbl, five tikz inputs, six figures, seven example prompt files) and compiles from a clean directory
+  with pdflatex alone (31 pages, 0 errors, 0 undefined references). Like the v1 bundle it is a local upload
+  artifact that `.gitignore` keeps out of the tree; every file in it is tracked under `paper/`. `paper/main.tex`, `paper/main.pdf`, and the
+  `paper/tosem/revision_r1/` copies regenerated.
+- Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.

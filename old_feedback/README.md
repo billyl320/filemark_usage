@@ -14,6 +14,9 @@ The manuscript revised for ACM TOSEM (TOSEM-2026-0909) after the referees' repor
 | `tosem_main_r1.feedback_4.md` | 2026-10-31 | `tosem_main_r1.tex` | 14 | Design and Results each split into main experiment and revision experiments, high-level results prose, cost-component, anchor, and contrast tables, Claude Sonnet as the representative diagnostic model, length pass |
 | `tosem_main_r1.feedback_5.md` | 2026-11-05 | `tosem_main_r1.tex` | 14 | terms defined at first use, one general statement of the hypotheses, arms table with output contracts, color-coded anchor table, tier-group table as a portrait panel table, Discussion and appendix clarifications |
 | `tosem_main_r1.feedback_6.md` | 2026-11-07 | `tosem_main_r1.tex` | 1 | a source for the output-token sentence of the Introduction, then an adversarial read of the whole paper, a re-verification of every reference, and a check of the response letter against the revised text |
+| `tosem_main_r1.feedback_7.md` | 2026-11-12 | `tosem_main_r1.tex` | 9 | the three hypothesis families stated once as numbered displays and referred to by number from every Results subsection, the June power calculation named and set aside, the Discussion freed of result numbers |
+| `tosem_main_r1.feedback_8.md` | 2026-11-13 | `tosem_main_r1.tex` | 3 | the sizing calculation's component moved to the power appendix with the design section reworked, gamma for the ratio of the arms' totals, the aggregate change defined once |
+| `tosem_main_r1.feedback_9.md` | 2026-11-14 | `tosem_main_r1.tex` | 1 | the Aider aside removed from the output-contract section, the format's citation kept |
 
 ## Manuscript submitted to TOSEM (`tosem_main_hai.tex`, July 2026)
 
