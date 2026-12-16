@@ -811,3 +811,14 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
   regenerated PDF's text is identical to the previous build (31 pages, 0 errors). The upload bundle is
   rebuilt with 14 files (class, source, bibliography, five tikz inputs, six figures) and compiles from a
   clean directory with pdflatex alone.
+
+## 2026-12-16: final version after acceptance; no new results
+
+- The paper was accepted for publication in ACM Transactions on Software Engineering and Methodology on
+  2026-12-10. The final version narrows three passages to the tasks studied at a referee's request (the
+  Discussion paragraph on the reviewer's half of HAIC, the Transfer paragraph of Section 5, one Conclusion
+  sentence) and drops the review line numbers; nothing else changed. 47 pages, 44 without the bibliography;
+  ledger 843 of 843.
+- `paper/tosem/revision_r1/` copies, the marked-up diff, and `paper/main.tex` with `paper/main.pdf` (arXiv
+  version, 31 pages) regenerated; the READMEs state the acceptance.
+- Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.

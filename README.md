@@ -16,8 +16,10 @@ order. A parity assertion at generation time and an audit of every stored prompt
 every control and treatment pair.
 
 The paper, *Code-Anchored Review Feedback Improves Correctness and Lowers Hosted Editing Cost on
-Large R Files*, was revised in November 2026 (revision R1). The revision corrected two flaws of the
-original study, moved the analysis to the task level, and added three experiments. The numbers below come from the revision. The original study
+Large R Files*, is accepted for publication in ACM Transactions on Software Engineering and Methodology
+(accepted December 2026; the DOI will be added when ACM assigns it). Its revision (R1, November 2026)
+corrected two flaws of the original study, moved the analysis to the task level, and added three
+experiments. The numbers below come from the revision. The original study
 (July 2026, arXiv v1, under the title *Line-Anchored Feedback Cuts Token Costs and Improves
 Correctness in AI Code Editing*) is kept in full: its data, its analysis, and its manuscript.
 
@@ -210,7 +212,8 @@ exports round by round, for the original paper, the July 2026 manuscript, and it
 ## Citation
 
 Paper: *Code-Anchored Review Feedback Improves Correctness and Lowers Hosted Editing Cost on Large
-R Files*, William Franz Lamberti, 2026. Preprint: arXiv:2607.12713 [cs.SE],
+R Files*, William Franz Lamberti, accepted for publication in ACM Transactions on Software Engineering and
+Methodology, 2026 (DOI to follow). Preprint: arXiv:2607.12713 [cs.SE],
 https://doi.org/10.48550/arXiv.2607.12713 (version 1 carries the earlier title; `paper/main.pdf` is
 the revised text in the same format).
 
@@ -223,7 +226,8 @@ the revised text in the same format).
   eprint        = {2607.12713},
   archivePrefix = {arXiv},
   primaryClass  = {cs.SE},
-  doi           = {10.48550/arXiv.2607.12713}
+  doi           = {10.48550/arXiv.2607.12713},
+  note          = {Accepted for publication in ACM Transactions on Software Engineering and Methodology}
 }
 ```
 
