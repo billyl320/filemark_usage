@@ -822,3 +822,10 @@ The revision plan lives in the paper repository (`filemark_tosem/REVISION_PLAN.m
 - `paper/tosem/revision_r1/` copies, the marked-up diff, and `paper/main.tex` with `paper/main.pdf` (arXiv
   version, 31 pages) regenerated; the READMEs state the acceptance.
 - Results untouched: `sha256sum -c --quiet results/MANIFEST_pre_r1.sha256` passes.
+
+## 2026-12-18: final version, second pass; no new results
+
+- The Discussion and Section 5 state that the reviewer was simulated (the comments were rendered from each
+  task's change list); the timeline figure gains its December 2026 entry, and its pilot event no longer says
+  the pilot set the sample size. Copies, the marked-up diff, and the arXiv source regenerated; the README's
+  citation gives 2027 as the publication year. Results untouched: the manifest passes.

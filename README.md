@@ -213,7 +213,7 @@ exports round by round, for the original paper, the July 2026 manuscript, and it
 
 Paper: *Code-Anchored Review Feedback Improves Correctness and Lowers Hosted Editing Cost on Large
 R Files*, William Franz Lamberti, accepted for publication in ACM Transactions on Software Engineering and
-Methodology, 2026 (DOI to follow). Preprint: arXiv:2607.12713 [cs.SE],
+Methodology, 2027 (DOI to follow). Preprint: arXiv:2607.12713 [cs.SE],
 https://doi.org/10.48550/arXiv.2607.12713 (version 1 carries the earlier title; `paper/main.pdf` is
 the revised text in the same format).
 
@@ -227,7 +227,7 @@ the revised text in the same format).
   archivePrefix = {arXiv},
   primaryClass  = {cs.SE},
   doi           = {10.48550/arXiv.2607.12713},
-  note          = {Accepted for publication in ACM Transactions on Software Engineering and Methodology}
+  note          = {Accepted for publication in ACM Transactions on Software Engineering and Methodology, to appear 2027}
 }
 ```
 
